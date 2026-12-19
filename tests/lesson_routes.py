@@ -14,6 +14,21 @@ with sync_playwright() as pw:
     page.context.set_offline(True)
     page.reload(wait_until="networkidle")
     page.wait_for_selector(".hero-card")
+    page.fill('#globalSearch','ما فتئ')
+    page.select_option('#findGrade','g5')
+    page.select_option('#findUnit','g5.u02')
+    page.select_option('#findStrand','strand.syntax')
+    assert page.locator('#findResults .lesson-row').count()==1
+    page.click('#findResults .lesson-row')
+    page.wait_for_selector('[data-sister]')
+    assert page.locator('[data-sister]').count()==13
+    page.click('[data-sister="2"]')
+    page.fill('#globalSearch','كَأَنَّ')
+    page.select_option('#findGrade','g4')
+    page.select_option('#findUnit','g4.u06')
+    assert 'إن وأخواتها' in page.locator('#findResults h3').first.inner_text()
+    page.click('#clearFind')
+    assert page.locator('[data-sister="2"]').get_attribute('aria-pressed')=='true'
     ids = page.evaluate("""async () => (await (await import('/src/catalog.mjs')).loadCurriculum()).lessons.map(l=>l.id)""")
     assert len(ids) == 746
     for start in range(0,len(ids),40):

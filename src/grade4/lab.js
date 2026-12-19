@@ -1,3 +1,4 @@
+import {familyTerms} from '../guide.js';
 import {framesFor} from './contrasts.js';
 import {analyse, fieldsFor, labels} from './analysis.js';
 import {normalizeArabicSearch as normalize} from '../engine/arabic-normalize.js';
@@ -26,7 +27,7 @@ export function mountIndex(root,data,progress,grade='g4') {
   const paint=()=>{
     const term=normalize(search.value);
     const list=lessons.filter(l=>(!unit.value||unit.value===l.unitRef)&&(!strand.value||strand.value===l.strandRef)
-      &&normalize([l.label,...(data.variantsByLesson.get(l.id)||[]).map(v=>v.label),analyse(l.id).sentence,data.R[l.strandRef].label,data.R[l.unitRef].label].join(' ')).includes(term));
+      &&normalize([l.label,familyTerms(l.label),...(data.variantsByLesson.get(l.id)||[]).map(v=>v.label),analyse(l.id).sentence,data.R[l.strandRef].label,data.R[l.unitRef].label].join(' ')).includes(term));
     root.querySelector('[role=status]').textContent=list.length+' من '+lessons.length+' درسًا';
     root.lastElementChild.innerHTML=units.map(u=>{
       const selected=list.filter(l=>l.unitRef===u.id);

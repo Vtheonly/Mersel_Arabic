@@ -1,3 +1,4 @@
+import {familyQuiz} from '../guide.js';
 import {framesFor} from './contrasts.js';
 import {content} from './content.js';
 import {analyse, fieldsFor} from './analysis.js';
@@ -28,7 +29,7 @@ export function addUpperYears(registry) {
     const seed = parseInt(id.slice(-4),16);
     const quiz = [{q:question,opts:seed%2 ? [answer,other] : [other,answer],ans:answer,
       ok:'أحسنت! '+answer,bad:note}];
-    const target = id.startsWith('g5.') && strand==='syntax' &&
+    const target = strand==='syntax' &&
       words.find(w=>['مجزوم','منصوب'].includes(w.state) && w.role.includes('فعل') || /نائب فاعل|معطوف|فاعل|مستثنى|مفعول مطلق/.test(w.role) && /حذف|الألف|الواو/.test(w.mark));
     const focus = target || words.findLast(w=>w.state !== 'مبنيّ') || words[0];
     fieldsFor(focus,seed).forEach(({label,options,answer}) => quiz.push({
@@ -57,7 +58,7 @@ export function addUpperYears(registry) {
       }));
       module.discover.unshift(...scenes);
     }
-    if (id.startsWith('g4.') && previous && previous.id !== 'root') {
+    if (previous && previous.id !== 'root') {
       module.discover = previous.id==='past' ? [...previous.discover,...module.discover] :
         [...module.discover,...previous.discover];
       module.understand = {rule:note,compare:[...previous.understand.compare,...module.understand.compare]};
@@ -65,6 +66,7 @@ export function addUpperYears(registry) {
       // Preserve the four established conjugation questions and their saved score scale.
       if(previous.id==='past') module.quiz=previous.quiz;
     }
+    module.quiz.push(...familyQuiz(title));
     registry[id]=module;
   }
 }

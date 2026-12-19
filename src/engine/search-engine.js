@@ -1,3 +1,4 @@
+import {familyTerms,familyFor} from '../guide.js';
 import { boundedDistance, normalizeArabicSearch, stripDiacritics } from './arabic-normalize.js';
 
 export function buildSearchIndex(curriculum, findModuleFn, getCoverageFn) {
@@ -49,6 +50,7 @@ export function buildSearchIndex(curriculum, findModuleFn, getCoverageFn) {
 
     const exampleText = mod
       ? [
+          mod.lessonData?.note || '',
           ...(mod.observe?.words || []).map(w => w.text),
           ...(mod.discover || []).flatMap(s => (s.words || []).map(w => w.text))
         ].join(' ')
@@ -65,10 +67,11 @@ export function buildSearchIndex(curriculum, findModuleFn, getCoverageFn) {
       strandLabel: strand.label,
       coverageStatus: cov?.status || (mod ? 'ready-review' : 'guided-practice'),
       moduleTitle: mod?.title || null,
+      members:(familyFor(lesson.label)||[]).map(x=>stripDiacritics(x.name)),
       exactTitle: lesson.label.trim(),
       plainTitle: stripDiacritics(lesson.label),
       normTitle: normalizeArabicSearch(lesson.label),
-      normMeta: normalizeArabicSearch([grade.label, unit.label, ...unitAliases, strand.label, ...tags, ...ops, ...variants, mod?.title || ''].join(' ')),
+      normMeta: normalizeArabicSearch([grade.label, unit.label, ...unitAliases, strand.label, ...tags, ...ops, ...variants, familyTerms(lesson.label), mod?.title || ''].join(' ')),
       normExamples: normalizeArabicSearch(exampleText),
       tokens: Array.from(new Set(
         normalizeArabicSearch([lesson.label, ...tags, ...variants, unit.label].join(' '))
@@ -97,6 +100,7 @@ export function searchCurriculum(index, query, filters = {}, studentLessons = {}
 
   const filteredDocs = index.docs.filter(d => {
     if (filters.gradeId && d.gradeId !== filters.gradeId) return false;
+    if (filters.unitId && d.unitId !== filters.unitId) return false;
     if (filters.strandId && d.strandId !== filters.strandId) return false;
     if (filters.coverageStatus && d.coverageStatus !== filters.coverageStatus) return false;
     if (filters.masteryStatus) {
@@ -122,6 +126,10 @@ export function searchCurriculum(index, query, filters = {}, studentLessons = {}
     let score = 0;
     const reasons = [];
 
+    if(doc.members.includes(plain)){
+      score+=150;
+      reasons.push('من أخوات الناسخ');
+    }
     if (doc.exactTitle.includes(raw)) {
       score += doc.exactTitle === raw ? 120 : 90;
       reasons.push('تطابق مباشر في العنوان');

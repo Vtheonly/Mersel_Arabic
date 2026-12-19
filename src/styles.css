@@ -739,3 +739,29 @@ details.info-box[open] summary { margin-bottom: 8px; }
 @media (min-width: 960px) {
   .toast-banner { bottom: 20px; inset-inline-start: 116px; }
 }
+
+/* The finder shares the page width and leaves room for the navigation rail. */
+.finder { width:100%;max-width:1080px;margin:0 auto;padding:10px 14px 0 }
+.finder .search-bar {margin:0}
+.finder [hidden], .app-main[hidden] {display:none!important}
+#findFilters:not([hidden]) {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));gap:8px;align-items:end;padding-block:8px}
+#findFilters label {min-width:0;font-size:.88rem;font-weight:700}
+#findFilters select {display:block;width:100%;border:1px solid var(--line-strong);border-radius:12px;background:white;padding:6px;min-height:44px}
+#findResults {padding:10px 0 calc(var(--bnav-h) + 40px)}
+#findResults .grade-list {margin-block:10px}
+@media(min-width:960px){.finder{padding-inline:120px 28px}}
+.lesson-guide {padding:14px;border:1px solid #aad9d2;background:linear-gradient(145deg,#f2fffa,#f5f7ff);border-radius:18px;margin-bottom:14px;line-height:1.9;overflow-wrap:anywhere}
+.lesson-guide h2,.lesson-guide h3 {font-size:1.05rem;color:#155952}
+.lesson-guide h3,.lesson-guide p {margin-block:8px}
+.lesson-guide .chip-row {display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.lesson-guide [aria-pressed=true] {background:#12695e;color:white}
+.guide-scene {background:white;padding:12px;margin:10px 0;border-radius:14px;border:1px solid #d9eae5}
+.guide-scene b,.guide-scene small {display:block}
+.guide-scene b {font-size:1.2rem;color:#164943}
+.guide-tiles {display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.guide-tile {border-radius:12px;padding:8px;text-align:center;background:#edf4f5}
+.guide-tile.lit {background:#fff1cf;border:2px solid #bd7506;color:#714807}
+@media(prefers-reduced-motion:no-preference){
+ .lesson-guide:not(.still) .guide-scene > b,.lesson-guide:not(.still) .lit {animation:guideEnter .45s ease-out both}
+ @keyframes guideEnter {from {transform:translateY(-9px) scale(.94);opacity:.35}to{transform:translateY(0) scale(1);opacity:1}}
+}

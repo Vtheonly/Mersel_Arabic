@@ -41,6 +41,10 @@ with sync_playwright() as p:
             const {words}=analyse(id);
             route('#labs/irab/'+id);
             const module=lookup(id);
+            if(!q('#guideMount .lesson-guide'))throw Error('Missing lab guide '+id);
+            q('[data-guide-next]').click();
+            q('[data-guide-next]').click();
+            if(!q('.guide-scene').textContent.trim())throw Error('Missing explanation '+id);
             if(module.lessonData.frames){
               module.lessonData.frames.forEach(([,text],i)=>{
                 q('[data-frame="'+i+'"]').click();
@@ -65,13 +69,30 @@ with sync_playwright() as p:
             }
             if(document.documentElement.scrollWidth>innerWidth)throw Error('Lab width '+id);
             route('#lesson/'+id);
+            if(!q('[data-intro] .lesson-guide'))throw Error('Missing intro '+id);
+            const family=all('[data-sister]');
+            const expected=module.title==='كان وأخواتها'?13:module.title==='إن وأخواتها'?6:0;
+            if(family.length!==expected)throw Error('Incomplete family '+id);
+            for(let i=0;i<expected;i++){
+              all('[data-sister]')[i].click();
+              q('[data-guide-next]').click();
+              q('[data-guide-next]').click();
+              if(!q('.guide-tile.lit')||document.documentElement.scrollWidth>innerWidth)throw Error('Guide '+id+i);
+            }
             q('[data-predict]').click();
             q('[data-st="1"]').click();
             q('#stNext').click();
             if(!q('[data-sj="1"].active'))throw Error('Step '+id);
             if(document.documentElement.scrollWidth>innerWidth)throw Error('Lesson width '+id);
             q('[data-st="3"]').click();
-            if(!q('.g4-lab'))throw Error(id);
+            if(!q('.g4-lab')||!q('#stageBody details .lesson-guide'))throw Error(id);
+            if(expected){
+              if(all('[data-tg]').length!==20)throw Error('missing controls '+id);
+              for(let i=1;i<=19;i++){
+                all('[data-tg]')[i].click();
+                if(!q('#applyMount .spotlight'))throw Error('transform '+id+i);
+              }
+            }
             q('#goQuiz').click();
             module.quiz.forEach((question,i)=>{
               all('[data-qi="'+i+'"]').find(b=>b.textContent===question.ans).click();

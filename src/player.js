@@ -1,3 +1,4 @@
+import {governors,mountGuide} from './guide.js';
 import {mountIrab, mountWorkshop} from './grade4/lab.js';
 import { renderActivePassiveLab, renderPrepPhraseLab, renderFiveVerbsMoodLab, renderRootWidgetV2, renderMatchWidgetV2 } from './visualizations/domain-labs.js';
 import { PAST_PRONOUNS } from './lessons.js';
@@ -136,27 +137,33 @@ export function renderTransformWidget(container, opts = {}) {
   function paint() {
     const [sN, sA, pN, pA] = NOUN_FORMS[state.gen][state.num];
     let tiles = [], msg = '';
-    if (state.gov === 'kana' || state.gov === 'sara') {
-      const kv = state.gov === 'sara' ? (state.gen === 'f' ? 'صَارَتِ' : 'صَارَ') : state.gen === 'f' ? 'كَانَتِ' : 'كَانَ';
+    const gov=governors.find(item=>item.id===state.gov);
+    if (gov?.verb) {
+      const kv=state.gen==='f'?gov.fem:gov.name;
       tiles = [
         { t: kv, r: '★ ناسخ', c: 'role-part' },
         { t: sN, r: '◆ اسم الناسخ', c: 'role-topic' },
         { t: pA, r: '◈ خبر منصوب', c: 'role-pred spotlight' }
       ];
       msg = `دخلت «${kv}» فبقي الاسم مرفوعاً ونُصب الخبر: ${pA}`;
-    } else if (state.gov === 'inna') {
+    } else if (gov) {
       tiles = [
-        { t: 'إِنَّ', r: '★ ناسخ', c: 'role-part' },
+        { t: gov.name, r: '★ ناسخ', c: 'role-part' },
         { t: sA, r: '◆ اسم منصوب', c: 'role-topic spotlight' },
         { t: pN, r: '◈ خبر مرفوع', c: 'role-pred' }
       ];
-      msg = `دخلت «إِنَّ» فنصبت اسمها الأول وبقي الخبر مرفوعاً!`;
+      msg = `دخلت «${gov.name}» فنصبت اسمها الأول وبقي الخبر مرفوعاً!`;
     } else {
       tiles = [
         { t: sN, r: '◆ مبتدأ مرفوع', c: 'role-topic' },
         { t: pN, r: '◈ خبر مرفوع', c: 'role-pred' }
       ];
       msg = 'جملة اسمية أصلية: كلا الركنين مرفوع.';
+    }
+    if(gov) {
+      const context={anna:'عَلِمْتُ',lakinna:'الدَّرْسُ صَعْبٌ،',dama:'أَفْرَحُ'}[gov.id];
+      if(context)tiles.unshift({t:context,r:'سياق الجملة',c:'role-part'});
+      msg=gov.meaning+' · '+msg+' '+gov.condition;
     }
     if (state.gen === 'f' && state.num === 'pl' && state.gov !== 'none') {
       msg += ' (لاحظ الكسرة في جمع المؤنث السالم بدل الفتحة!)';
@@ -169,7 +176,7 @@ export function renderTransformWidget(container, opts = {}) {
         <div class="fb-box hint" style="margin-bottom:10px">${esc(msg)}</div>
         <div style="display:grid;gap:8px">
           <div class="chip-row">
-            ${[['none', 'بلا أداة'], ['kana', 'كَانَ'], ['sara', 'صَارَ'], ['inna', 'إِنَّ']].map(([v, l]) => `<button type="button" class="btn sm ${state.gov === v ? 'active' : ''}" data-tg="${v}">${l}</button>`).join('')}
+            ${[['none', 'بلا أداة'], ...governors.map(g=>[g.id,g.name])].map(([v, l]) => `<button type="button" class="btn sm ${state.gov === v ? 'active' : ''}" data-tg="${v}">${l}</button>`).join('')}
           </div>
           <div class="chip-row">
             ${[['sg', 'مفرد'], ['du', 'مثنى'], ['pl', 'جمع']].map(([v, l]) => `<button type="button" class="btn sm ${state.num === v ? 'active' : ''}" data-tn="${v}">${l}</button>`).join('')}
@@ -461,6 +468,7 @@ export function mountLessonPlayer(root, { module, records, canonicalLesson, save
     if (st.key === 'observe') {
       body.innerHTML = `
         <div class="stage-shell">
+           ${module.lessonData?'<div data-intro></div>':''}
           <div class="stage-top"><strong>👀 ألاحظ</strong><span class="chip muted">تأمّل المثال</span></div>
           <div class="stage-canvas">
             <div class="q-banner">${esc(module.observe.prompt)}</div>
@@ -471,6 +479,7 @@ export function mountLessonPlayer(root, { module, records, canonicalLesson, save
           ${module.lessonData?'<div id="g4Workshop"></div>':`<div class="coach-bar"><p class="coach-text">${esc(module.observe.note)}</p></div>`}
           <div class="stage-controls"><button type="button" class="btn primary block" id="goNextSt">أكتشف التغيّر ←</button></div>
         </div>`;
+      if(module.lessonData) mountGuide(body.querySelector('[data-intro]'),module.lessonData,settings);
       if(module.lessonData) disposeStage=mountWorkshop(body.querySelector('#g4Workshop'),module.lessonData,draft);
       body.querySelector('#goNextSt').addEventListener('click', () => { stageIdx = 1; stepIdx = 0; paint(); });
     }
@@ -580,6 +589,11 @@ export function mountLessonPlayer(root, { module, records, canonicalLesson, save
       else if (a.type === 'match') renderMatchWidgetV2(mount);
       else if (a.type === 'sequence') renderSequenceWidget(mount);
       if(module.lessonData){
+        const help=document.createElement('details');
+        help.className='info-box';
+        help.innerHTML='<summary>كيف أطبّق؟ أراجع الشرح خطوةً خطوة</summary><div></div>';
+        mount.before(help);
+        mountGuide(help.lastElementChild,module.lessonData,settings);
         const lab=document.createElement('div');
         mount.append(lab);
         disposeStage=mountIrab(lab,canonicalLesson.id,settings);

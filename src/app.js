@@ -1,8 +1,10 @@
+import {mountGuide} from './guide.js';
+import {mountFinder} from './finder.js';
 import {mountIndex, mountIrab} from './grade4/lab.js';
-import { buildSearchIndex, searchCurriculum } from './engine/search-engine.js';
+
 import { mountAnimatedLessonStage, resolveLessonAnimation } from './engine/lesson-animator.js';
 import { mountPractice } from './engine/practice.js';
-let searchIndex;
+let closeFinder;
 const activityLabels = {
   'concept-animated': 'مثال تفاعلي',
   'letter-pair-custom': 'مختبر الحروف',
@@ -134,21 +136,9 @@ function renderCurriculum(parts) {
   setActiveTab('curriculum');
   const [, gId, uId, stId] = parts;
 
-  const renderSearchResults = q => {
-    searchIndex ??= buildSearchIndex(data, findInteractiveLessonForCanonicalId);
-    const { results, ambiguityNotices, total } = searchCurriculum(searchIndex, q);
-    return ambiguityNotices.map(a => `<div class="card warn">«${esc(a.label)}» لها أكثر من قراءة. ${esc(a.evidence)}
-      ${a.label === 'كتب' ? '<a href="#labs/ambiguity">جرّب القراءات</a>' : ''}</div>`).join('') +
-      `<p class="muted">عدد النتائج: ${total}</p><div class="grade-list">${results.map(({doc, fuzzy}) =>
-        (fuzzy ? '<small>نتيجة تقريبية</small>' : '') + lessonCardHTML(doc.lesson)).join('') || 'لا توجد دروس مطابقة.'}</div>`;
-  };
-
   if (!gId) {
     setHeader({ title: 'المنهاج الكامل', sub: `${data.grades.length} سنوات · ${data.units.length} مقطعاً` });
     mainEl.innerHTML = `
-      <div class="search-bar">
-        <input id="globalSearch" type="search" placeholder="ابحث في كل الدروس (${data.lessons.length})…" aria-label="بحث في المنهاج">
-      </div>
       <div id="currBody">
         <p class="muted" style="margin-bottom:10px">اختر سنتك الدراسية لاتباع التسلسل التربوي (السنة ← المقطع ← المجال ← الدرس):</p>
         <div class="grade-list">
@@ -167,11 +157,6 @@ function renderCurriculum(parts) {
           }).join('')}
         </div>
       </div>`;
-    const body = mainEl.querySelector('#currBody');
-    const orig = body.innerHTML;
-    mainEl.querySelector('#globalSearch').addEventListener('input', e => {
-      body.innerHTML = e.target.value.trim() ? renderSearchResults(e.target.value) : orig;
-    });
     return;
   }
 
@@ -358,7 +343,8 @@ function renderLabs(sub = 'menu', id) {
       mainEl.innerHTML = `<div class="chip-row g4-heading"><a class="btn sm" href="${indexHash}">كلّ دروس ${year}</a>
         <a class="btn sm primary" href="#lesson/${esc(id)}">الشرح والتدريب ←</a></div>
         <h1>${esc(lesson.label)}</h1><p class="muted">${esc(data.R[lesson.unitRef].label)} · ${esc(data.R[lesson.strandRef].label)} · مثال تدريبي</p>
-        <div id="labMount"></div>`;
+        <div id="guideMount"></div><div id="labMount"></div>`;
+      mountGuide(mainEl.querySelector('#guideMount'),findInteractiveLessonForCanonicalId(id).lessonData,state.settings);
       cleanupActive=mountIrab(mainEl.querySelector('#labMount'),id,state.settings);
     } else {
       setHeader({ title: 'مختبر الإعراب', sub: 'دروس السنة '+year, backHash: '#labs' });
@@ -485,6 +471,7 @@ function renderProgress() {
 function route() {
   // Hash navigation may fire while curriculum and progress are still loading.
   if (!data || !state) return;
+  closeFinder?.();
   if (cleanupActive) { cleanupActive(); cleanupActive = null; }
   const hash = (location.hash || '#home').replace(/^#/, '');
   const parts = hash.split('/').filter(Boolean);
@@ -560,6 +547,7 @@ window.addEventListener('offline', refreshNetBadge);
   try {
     [data, state] = await Promise.all([loadCurriculum('./data/parts'), loadState()]);
     applyMotionAndSpeed();
+    closeFinder=mountFinder(mainEl,data,findInteractiveLessonForCanonicalId,lessonCardHTML,esc);
     route();
     await registerSW();
     refreshNetBadge();
