@@ -5,7 +5,7 @@ const port=Number(process.env.PORT||4173)
 createServer(async (req,res)=>{
   const path=new URL(req.url,'http://localhost').pathname.slice(1).replace(/\/$/,'/index.html')||'index.html'
   const type=types[path.split('.').pop()]
-  if(!type || !/^(index\.html|sw\.js|src\/[\w.-]+|data\/(engine\.mjs|parts\/[\w-]+\.json))$/.test(path)){
+  if(!type || !/^(index\.html|sw\.js|src\/[\w.-]+|interactive\/[\w./-]+|data\/(engine\.mjs|parts\/[\w-]+\.json))$/.test(path)){
     res.writeHead(404).end();return
   }
   try{
