@@ -75,6 +75,11 @@ export const contrasts = new Map(rows.map(row=>{
 
 import {grade5Frames} from '../grade5/contrasts.js';
 export function framesFor(id,title) {
+  if(id==='g4.u07.reading.e9c1d1120e6b')return [
+    ['الفتح على الصاد','غَاصَ'],
+    ['تاء التأنيث الساكنة','غَاصَتْ'],
+    ['الكسر عند الوصل','غَاصَتِ المَرْكَبَةُ']
+  ];
   if(id.startsWith('g5.'))return grade5Frames.get(title);
   if(id.startsWith('g4.u04.oral')&&title==='ألفاظ النسبة')return [['المكان','الجبل'],['النسبة','جبليّ'],['المؤنّث','جبليّة']];
   if(id.startsWith('g4.u06.oral')&&title==='ظروف المكان')return [['أين؟','جلس الرسّام'],['الموقع','بين الأشجار'],['موقع آخر','قرب النهر']];

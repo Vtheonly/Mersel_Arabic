@@ -18,6 +18,10 @@ with sync_playwright() as p:
     page.wait_for_selector('.g4-link')
     ids=page.locator('.g4-link').evaluate_all("links=>links.map(a=>a.hash.split('/').pop())")
     assert len(set(ids))==len(ids)==expected
+    if fifth:
+        for alias in ['علّمتني الحياة','عصير الخضروات والفاكهة']:
+            page.fill('.g4-filter input',alias)
+            assert page.locator('.g4-link').count() >= 1,alias
     page.fill('.g4-filter input','الْمُضَارِع')
     assert 0 < page.locator('.g4-link').count() < expected
     page.fill('.g4-filter input','')

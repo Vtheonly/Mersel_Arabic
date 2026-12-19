@@ -38,3 +38,12 @@ test('Every oral, syntax, spelling and morphology topic has three comparison fra
     for(const frame of frames) assert(frame.length===2 && frame.every(Boolean),id);
   }
 });
+
+test('The vowel on the feminine suffix does not replace the past-tense mark',()=>{
+  const id='g4.u07.reading.e9c1d1120e6b';
+  const [verb]=analyse(id).words;
+  assert.equal(verb.mark,'الفتح');
+  assert.match(verb.reason,/صَ قبل التاء/);
+  assert.match(verb.reason,/التقاء الساكنين/);
+  assert.deepEqual(lookup(id).lessonData.frames.map(f=>f[1]),['غَاصَ','غَاصَتْ','غَاصَتِ المَرْكَبَةُ']);
+});
