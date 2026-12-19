@@ -349,3 +349,45 @@ body.reduce-motion .anim-stage {
 #appMain .chip, #appMain .wtile, #appMain .w-text, #appMain .w-badge, #appMain .btn {
   max-width: 100%; white-space: normal; overflow-wrap: anywhere;
 }
+
+/* Fourth-year workshop */
+.g4-filter h1, .g4-lab h2, .g4-workshop h3 { font-size: 1.14rem; margin-block: .5rem; }
+.g4-filter input, .g4-filter select, .g4-workshop textarea {
+  width: 100%; min-width: 0; border: 1px solid var(--line-strong);
+  padding: .65rem; background: white; border-radius: 12px; font: inherit; margin-block: .5rem;
+}
+.g4-filter > div, .g4-link, .g4-sentence { display:flex; gap: .6rem; align-items:center; }
+.g4-link { justify-content:space-between; padding: .8rem .25rem; border-top:1px solid var(--line); font-weight:700; }
+.g4-link small { color:var(--brand); }
+.g4-link:hover, .g4-link:focus-visible { background:#e3f8f3; }
+.g4-heading { margin-bottom: 12px; }
+.g4-note { font-size:1.12rem; line-height:2; margin-block: .75rem; }
+.g4-workshop [hidden] { display:none; }
+.g4-player .loupe { flex-wrap:wrap; justify-content:center; text-align:center; }
+.g4-player .loupe-glyph { width:auto; height:auto; border-radius:14px; padding:.4rem .8rem; line-height:1.7; font-size:1.55rem; }
+.g4-player .q-banner { position:static; transform:none; white-space:normal; }
+.g4-player .stage-canvas { padding:1rem .5rem; }
+.g4-player .wtile.spotlight { animation: wordRise var(--anim-dur) both; }
+.g4-player .loupe { animation: revealMark var(--anim-dur) both; }
+.g4-player .card .card { padding: .55rem; box-shadow:none; }
+.g4-sentence { flex-wrap:wrap; justify-content:center; padding-block:1rem; }
+.g4-sentence .btn { font-family:var(--font-script); font-size:1.5rem; line-height:1.75; }
+.g4-sentence .active { background: var(--brand); animation:wordRise var(--anim-fast) both; }
+.g4-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.4rem; margin-bottom:1rem; }
+.g4-steps > div { display:grid; gap:.4rem; padding:.65rem .25rem; border-radius:12px; text-align:center; background:#f1f5f4; border:1px solid var(--line); }
+.g4-steps .revealed { color:#075949; background:#ddf6ed; }
+.g4-steps .revealed:nth-child(2) { color:#194e99; background:#eaf3ff; }
+.g4-steps .revealed:last-child { color:#884500; background:#fff1d8; }
+.g4-steps .revealed strong { animation: revealMark var(--anim-dur) both; }
+.g4-proof { border-inline-start:4px solid var(--brand); padding:.7rem; margin-bottom:1rem; animation: proofSlide var(--anim-dur) both; }
+.g4-try { margin-top:1rem; padding-top:1rem; border-top:1px dashed var(--line-strong); scroll-margin-top:6rem; }
+.g4-lab button { min-height:44px; }
+.g4-try .skel-opt { max-width:100%; white-space:normal; }
+@keyframes wordRise { from { transform:translateY(6px) scale(.94) } to { transform:translateY(-3px) } }
+@keyframes revealMark { from { opacity:.35; transform:scale(.82) } to { opacity:1; transform:scale(1) } }
+@keyframes proofSlide { from { transform:translateX(16px); opacity:.2 } to { transform:none; opacity:1 } }
+@media(max-width:440px) {
+  .g4-steps { grid-template-columns:1fr; }
+  .g4-steps > div { grid-template-columns:1fr 1.2fr; align-items:center; }
+  .g4-filter > div { flex-direction:column; gap:0; }
+}

@@ -12,9 +12,11 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/audit-coverage.mjs
+      - run: node --test tests/grade4.test.mjs
       - run: pip install playwright
       - run: |
           node server.mjs &
           export CHROMIUM_PATH="$(which google-chrome)"
+          python -u tests/grade4.py
           python -u tests/lesson_routes.py
           python -u tests/browser.py

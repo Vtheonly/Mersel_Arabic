@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import fs from 'node:fs';
+import {content} from '../src/grade4/content.js';
+import {analyse,fieldsFor} from '../src/grade4/analysis.js';
+import {findInteractiveLessonForCanonicalId as lookup} from '../src/lessons.js';
+
+test('Every fourth-year entry has an authored lesson, word analyses and a scored quiz',()=>{
+  const {records} = JSON.parse(fs.readFileSync('data/parts/grade4.json'));
+  const ids=Object.keys(records).filter(id=>records[id].kind==='lesson');
+  assert.deepEqual(Object.keys(content).sort(),ids.sort());
+  assert.equal(ids.length,154);
+  const endings={'الضمّة الظاهرة':/[ٌُ]$/,'الفتحة الظاهرة':/[ًَ]ا?$|[َ][كه][َُ]$/,'الكسرة الظاهرة':/[ٍِ]$/};
+  let total=0;
+  for (const id of ids){
+    const lesson=lookup(id);
+    const {title,words,sentence,note}=analyse(id);
+    assert.equal(title,records[id].label);
+    assert.equal(words.length,content[id][2].length);
+    assert.equal(words.map(w=>w.text).join(' '),sentence);
+    assert(note && lesson.discover.length>=words.length && lesson.quiz.length>=4,id);
+    for(const q of lesson.quiz) assert(q.opts.includes(q.ans)&&q.ok&&q.bad,id);
+    for(const w of words){
+      total++;
+      assert(w.role && w.state && w.mark && w.reason);
+      if(endings[w.mark])assert(endings[w.mark].test(w.text),w.text);
+      for(const f of fieldsFor(w,total))assert(new Set(f.options).size===3&&f.options.includes(f.answer));
+    }
+  }
+  assert.equal(total,410);
+});

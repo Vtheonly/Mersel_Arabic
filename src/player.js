@@ -1,3 +1,4 @@
+import {mountIrab, mountWorkshop} from './grade4/lab.js';
 import { renderActivePassiveLab, renderPrepPhraseLab, renderFiveVerbsMoodLab, renderRootWidgetV2, renderMatchWidgetV2 } from './visualizations/domain-labs.js';
 import { PAST_PRONOUNS } from './lessons.js';
 
@@ -404,6 +405,8 @@ export function renderSequenceWidget(container) {
 }
 
 export function mountLessonPlayer(root, { module, records, canonicalLesson, savedProgress, settings, onSaveResult, onUpdateSettings, nextLink }) {
+  const draft = {};
+  let disposeStage;
   let stageIdx = 0;
   let stepIdx = 0;
   let showWhy = false;
@@ -426,6 +429,8 @@ export function mountLessonPlayer(root, { module, records, canonicalLesson, save
   };
 
   function paint() {
+    disposeStage?.();
+    disposeStage = null;
     const st = STAGES[stageIdx];
     const htmlTop = `
       <div class="card mint" style="margin-bottom:10px">
@@ -463,9 +468,10 @@ export function mountLessonPlayer(root, { module, records, canonicalLesson, save
               ${module.observe.words.map(w => `<div class="wtile ${w.cls}"><span class="w-text">${esc(w.text)}</span>${w.role ? `<span class="w-badge">${esc(w.role)}</span>` : ''}</div>`).join('')}
             </div>
           </div>
-          <div class="coach-bar"><p class="coach-text">${esc(module.observe.note)}</p></div>
+          ${module.fourth?'<div id="g4Workshop"></div>':`<div class="coach-bar"><p class="coach-text">${esc(module.observe.note)}</p></div>`}
           <div class="stage-controls"><button type="button" class="btn primary block" id="goNextSt">أكتشف التغيّر ←</button></div>
         </div>`;
+      if(module.fourth) disposeStage=mountWorkshop(body.querySelector('#g4Workshop'),module.fourth,draft);
       body.querySelector('#goNextSt').addEventListener('click', () => { stageIdx = 1; stepIdx = 0; paint(); });
     }
 
@@ -573,6 +579,11 @@ export function mountLessonPlayer(root, { module, records, canonicalLesson, save
       else if (a.type === 'root') renderRootWidgetV2(mount);
       else if (a.type === 'match') renderMatchWidgetV2(mount);
       else if (a.type === 'sequence') renderSequenceWidget(mount);
+      if(module.fourth){
+        const lab=document.createElement('div');
+        mount.append(lab);
+        disposeStage=mountIrab(lab,canonicalLesson.id,settings);
+      }
       body.querySelector('#goQuiz').addEventListener('click', () => { stageIdx = 4; paint(); });
     }
 
@@ -595,7 +606,10 @@ export function mountLessonPlayer(root, { module, records, canonicalLesson, save
           ${quizChecked ? `<button type="button" class="btn warm block" style="margin-top:8px" id="goMasterBtn">عرض نتيجة الإتقان ←</button>` : ''}
         </div>`;
       body.querySelectorAll('[data-qi]').forEach(b => b.addEventListener('click', () => {
-        quizAnswers[Number(b.dataset.qi)] = b.dataset.qo; quizChecked = false; paint();
+        quizAnswers[Number(b.dataset.qi)] = b.dataset.qo; quizChecked = false; resultSaved=null; paint();
+        body.querySelectorAll('[data-qi]').forEach(option=>{
+          if(option.dataset.qi===b.dataset.qi && option.dataset.qo===b.dataset.qo)option.focus({preventScroll:true});
+        });
       }));
       body.querySelector('#checkQuizBtn').addEventListener('click', async () => {
         if (quizChecked || Object.keys(quizAnswers).length < module.quiz.length) return;
@@ -637,5 +651,5 @@ export function mountLessonPlayer(root, { module, records, canonicalLesson, save
   }
 
   paint();
-  return () => stopAuto();
+  return () => { stopAuto(); disposeStage?.(); };
 }

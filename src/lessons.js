@@ -726,3 +726,6 @@ INTERACTIVE_LESSONS.five_verbs.discover.push(
     {id:'after',text:'لَمْ يَرْمِ',role:'مجزوم',cls:'role-verb spotlight'}],
     explain:'هنا حُذفت الياء لأنّ الفعل معتلّ الآخر. بقيت الكسرة دليلاً عليها.' }
 );
+
+import { addFourthYear } from './grade4/modules.js';
+addFourthYear(INTERACTIVE_LESSONS);

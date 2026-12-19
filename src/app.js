@@ -1,3 +1,4 @@
+import {mountIndex, mountIrab} from './grade4/lab.js';
 import { buildSearchIndex, searchCurriculum } from './engine/search-engine.js';
 import { mountAnimatedLessonStage, resolveLessonAnimation } from './engine/lesson-animator.js';
 import { mountPractice } from './engine/practice.js';
@@ -183,6 +184,7 @@ function renderCurriculum(parts) {
     mainEl.innerHTML = `
       <div class="breadcrumb"><a href="#curriculum">المنهاج</a> / <span>${esc(grade.label)}</span></div>
       <p class="muted" style="margin-bottom:10px">${esc(grade.focus)}</p>
+      ${gId==='g4'?'<a class="btn primary block g4-heading" href="#labs/irab">كلّ دروس الرابعة في مختبر الإعراب ←</a>':''}
       <div class="grade-list">
         ${units.map(u => {
           const uLessons = data.lessons.filter(l => l.unitRef === u.id);
@@ -220,7 +222,7 @@ function renderCurriculum(parts) {
             <span class="nc-badge" style="font-size:0.9rem">${sl.length}</span>
             <span class="nc-body">
               <strong>${esc(st.label)}</strong>
-              <small>${ready ? `${ready} بشرح كامل والباقي تدريبات` : 'أمثلة وتدريبات تفاعلية'}</small>
+              <small>${ready===sl.length ? 'جميع الدروس تفاعلية' : ready ? `${ready} بشرح كامل والباقي تدريبات` : 'أمثلة وتدريبات تفاعلية'}</small>
             </span>
             <span aria-hidden="true">←</span>
           </a>`;
@@ -289,6 +291,10 @@ function renderLesson(lessonId) {
   const playerSlot = document.createElement('div');
   const metaSlot = document.createElement('div');
   mainEl.innerHTML = `<div class="breadcrumb"><a href="#curriculum/${esc(unit.gradeRef)}">${esc(grade.label)}</a> / <a href="#curriculum/${esc(unit.gradeRef)}/${esc(rec.unitRef)}">${esc(unit.label)}</a> / <span>${esc(strand.label)}</span></div>`;
+  if (mod?.fourth) {
+    mainEl.insertAdjacentHTML('beforeend', `<a class="btn block g4-heading" href="#labs/irab/${esc(lessonId)}">مختبر الإعراب · حلّل كلمات الدرس ←</a>`);
+    playerSlot.className = 'g4-player';
+  }
   mainEl.appendChild(playerSlot);
   mainEl.appendChild(metaSlot);
 
@@ -339,12 +345,23 @@ function renderLesson(lessonId) {
     </details>`;
 }
 
-function renderLabs(sub = 'menu') {
+function renderLabs(sub = 'menu', id) {
   setActiveTab('labs');
   if (sub === 'irab') {
-    setHeader({ title: 'مختبر الإعراب', sub: 'جرّب الإعراب خطوةً بخطوة', backHash: '#labs' });
-    mainEl.innerHTML = `<div class="card mint"><p class="muted">اختر كلمة من الجملة وابنِ إعرابها جزءاً جزءاً. نحفظ إجاباتك الصحيحة ونصحّح الجزء الخطأ فقط.</p></div><div id="labMount"></div>`;
-    renderSkeletonWidget(mainEl.querySelector('#labMount'), 'tilmidh');
+    const lesson = id?.startsWith('g4.') && data.R[id]?.kind === 'lesson' ? data.R[id] : null;
+    if (lesson) {
+      setHeader({title: lesson.label, sub: 'مختبر الإعراب · الرابعة', backHash:'#labs/irab'});
+      mainEl.innerHTML = `<div class="chip-row g4-heading"><a class="btn sm" href="#labs/irab">كلّ دروس الرابعة</a>
+        <a class="btn sm primary" href="#lesson/${esc(id)}">الشرح والتدريب ←</a></div>
+        <h1>${esc(lesson.label)}</h1><p class="muted">${esc(data.R[lesson.unitRef].label)} · ${esc(data.R[lesson.strandRef].label)} · مثال تدريبي</p>
+        <div id="labMount"></div>`;
+      cleanupActive=mountIrab(mainEl.querySelector('#labMount'),id,state.settings);
+    } else {
+      setHeader({ title: 'مختبر الإعراب', sub: 'دروس السنة الرابعة', backHash: '#labs' });
+      mainEl.innerHTML = '<div id="gradeLab"></div><details class="info-box"><summary>تمارين إضافية · التلميذ والتلميذان وواجبات</summary><div id="labMount"></div></details>';
+      mountIndex(mainEl.querySelector('#gradeLab'),data,state.lessons);
+      renderSkeletonWidget(mainEl.querySelector('#labMount'), 'tilmidh');
+    }
     return;
   }
   if (sub === 'playground') {
@@ -394,7 +411,7 @@ function renderLabs(sub = 'menu') {
   setHeader({ title: 'المختبر التفاعلي', sub: 'تعلّم بالتجربة المباشرة' });
   mainEl.innerHTML = `
     <div class="grid-2">
-      <a class="nav-card" href="#labs/irab"><span class="nc-badge" style="background:#1565c0">🔍</span><span class="nc-body"><strong>هيكل الإعراب التفاعلي</strong><small>تحليل جزئي ذكي يحفظ إجاباتك الصحيحة</small></span></a>
+      <a class="nav-card" href="#labs/irab"><span class="nc-badge" style="background:#1565c0">🔍</span><span class="nc-body"><strong>مختبر الإعراب · السنة الرابعة</strong><small>اختر الدرس ثم حلّل كلّ كلمة خطوة بخطوة</small></span></a>
       <a class="nav-card" href="#labs/playground"><span class="nc-badge" style="background:#6b41b3">🧪</span><span class="nc-body"><strong>مختبر الجمل والنسخ</strong><small>كان وإنّ · مفرد ومثنى وجمع · تراجع وإعادة</small></span></a>
       <a class="nav-card" href="#labs/ambiguity"><span class="nc-badge" style="background:#a65f06">🌳</span><span class="nc-body"><strong>مختبر الغموض («كتب»)</strong><small>كيف يحسم السياق القراءة دون تخمين</small></span></a>
       <a class="nav-card" href="#labs/early"><span class="nc-badge" style="background:#127d5a">🔤</span><span class="nc-body"><strong>الحروف والصغار (س1–س2)</strong><small>المدود · مواضع الحرف · الشمسية والقمرية</small></span></a>
@@ -470,7 +487,7 @@ function route() {
   if (head === 'home') renderHome();
   else if (head === 'curriculum') renderCurriculum(parts);
   else if (head === 'lesson' && parts[1]) renderLesson(decodeURIComponent(parts[1]));
-  else if (head === 'labs') renderLabs(parts[1] || 'menu');
+  else if (head === 'labs') renderLabs(parts[1] || 'menu', parts[2]);
   else if (head === 'progress') renderProgress();
   else renderHome();
   window.scrollTo({ top: 0 });
