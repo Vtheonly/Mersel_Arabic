@@ -1,1 +1,9 @@
-const CACHE='mersel-interactive-v2';const SHELL=['./','./index.html','./assets/css/styles.css','./assets/js/app.js','./assets/js/catalog.js','./manifest.webmanifest','./icon.svg','../data/engine.mjs','../src/catalog.mjs',...['core','analysis','variants','grade1','grade2','grade3','grade4','grade5'].map(n=>'../data/parts/'+n+'.json')];self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});self.addEventListener('activate',e=>{e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('mersel-interactive-')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})())});self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;e.respondWith((async()=>{const cache=await caches.open(CACHE);const hit=await cache.match(e.request);if(hit)return hit;try{const response=await fetch(e.request);if(response.ok)cache.put(e.request,response.clone());return response}catch{return hit||Response.error()}})())});
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    for (const k of await caches.keys()) {
+      if (k.startsWith('mersel-interactive-')) await caches.delete(k);
+    }
+    await self.registration.unregister();
+  })());
+});

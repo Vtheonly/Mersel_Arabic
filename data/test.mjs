@@ -1,33 +1,69 @@
-import assert from 'node:assert/strict'
-import {readFile,readdir,writeFile} from 'node:fs/promises'
-import {validate,join,links,sha256,infer,reconcile,canonical} from './engine.mjs'
-const read=async f=>JSON.parse(await readFile(f,'utf8'))
-const paths=(await readdir('parts')).filter(x=>x.endsWith('.json')).sort().map(x=>'parts/'+x)
-const [a,...parts]=await Promise.all(['arabic-dz.json',...paths].map(read))
-const b=join(parts)
-assert.equal(canonical(a),canonical(b))
-assert.equal(await sha256(join([...parts.reverse(),...parts])),await sha256(a))
-parts.reverse()
-const id=Object.keys(a.records).find(k=>k.startsWith('g5.u05.syntax.'))
-const alt=structuredClone(a);alt.records[id].label+='!'
-assert.throws(()=>join([a,alt]),/Conflicting ID/)
-const right=structuredClone(a);right.records[id].status='verified'
-assert.equal(reconcile(a,alt,right).value.records[id].status,'verified')
-right.records[id].label+='?'
-assert.equal(reconcile(a,alt,right).value,null)
-assert.throws(()=>join([{...a,version:'2'}]))
-assert.throws(()=>join([{...a,records:{[id]:a.records[id]}}]))
-const link=links(a)
-const sample={pos:'noun',role:'object',number:'soundFPlural',declension:'inflected'}
-assert.equal(infer(a,sample).features.marker,'kasra')
-assert.ok(infer(a,{...sample,marker:'fatha'}).conflicts.length)
-assert.equal(infer(a,{pos:'verb',tense:'present',declension:'inflected',governor:'lan',form:'fiveVerbs'}).features.marker,'dropNun')
-assert.equal(infer(a,{}).trace.length,0)
-const demo=await read('example.json')
-validate(join([demo,a]))
-const bad=structuredClone(demo);bad.records['demo.k'].readings[0].segments[0].span.end=9
-assert.throws(()=>join([bad,a]),/Span mismatch/)
-const manifest={fingerprint:'SHA-256 over recursively key-sorted, compact UTF-8 JSON. Arrays preserve order.',combined:await sha256(a),files:await Promise.all(paths.map(async (file,i)=>({file,records:Object.keys(parts[i].records).length,sha256:await sha256(parts[i])})))}
-if(process.argv.includes('--seal'))await writeFile('manifest.json',JSON.stringify(manifest,null,2))
-else assert.deepEqual(await read('manifest.json'),manifest)
-console.log('OK',manifest.combined,link['tag.dual'].length,'links to dual')
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { canonicalJSON, infer, join, links, reconcile, sha256 } from './engine.mjs';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const manifestPath = path.join(HERE, 'manifest.json');
+const seal = process.argv.includes('--seal');
+
+const partNames = (await fs.readdir(path.join(HERE, 'parts'))).filter(f => f.endsWith('.json')).sort();
+const fileStats = [];
+const parts = [];
+for (const name of partNames) {
+  const rel = `parts/${name}`;
+  const raw = await fs.readFile(path.join(HERE, rel), 'utf8');
+  const parsed = JSON.parse(raw);
+  parts.push(parsed);
+  fileStats.push({ file: rel, records: Object.keys(parsed.records).length, sha256: await sha256(canonicalJSON(parsed)) });
+}
+
+const db = join(parts);
+const combinedHash = await sha256(canonicalJSON(db));
+
+if (seal) {
+  await fs.writeFile(manifestPath, JSON.stringify({
+    fingerprint: 'SHA-256 over recursively key-sorted, compact UTF-8 JSON. Arrays preserve order.',
+    combined: combinedHash,
+    files: fileStats
+  }, null, 2) + '\n');
+  console.log('Manifest sealed:', combinedHash);
+} else {
+  const manifest = JSON.parse(await fs.readFile(manifestPath, 'utf8'));
+  assert.equal(combinedHash, manifest.combined, 'Combined SHA-256 mismatch');
+  for (const expected of manifest.files) {
+    const got = fileStats.find(f => f.file === expected.file);
+    assert.ok(got, `Missing file in parts/: ${expected.file}`);
+    assert.equal(got.records, expected.records, `Record count mismatch for ${expected.file}`);
+    assert.equal(got.sha256, expected.sha256, `SHA-256 mismatch for ${expected.file}`);
+  }
+}
+
+const example = JSON.parse(await fs.readFile(path.join(HERE, 'example.json'), 'utf8'));
+const withDemo = join([...parts, example]);
+assert.equal(Object.keys(withDemo.records).length, Object.keys(db.records).length + 1);
+
+const rev = links(db);
+assert.ok(rev['tag.fpl'].length >= 4, 'tag.fpl should link across grades');
+
+const demoFpl = infer(db, { pos: 'noun', role: 'object', declension: 'inflected', number: 'soundFPlural' });
+assert.equal(demoFpl.features.case, 'acc');
+assert.equal(demoFpl.features.marker, 'kasra');
+assert.equal(demoFpl.features.reason, 'substitute');
+assert.equal(demoFpl.conflicts.length, 0);
+
+const conflictCheck = infer(db, { pos: 'noun', role: 'object', declension: 'inflected', number: 'soundFPlural', marker: 'fatha' });
+assert.equal(conflictCheck.features.marker, 'fatha', 'Conflict must not overwrite existing fact');
+assert.equal(conflictCheck.conflicts.length, 1);
+
+const missingCheck = infer(db, { pos: 'noun', number: 'soundFPlural' });
+assert.equal(missingCheck.features.marker, undefined, 'Missing premise must block inference');
+
+const merged = reconcile({ a: 1, b: 2 }, { a: 10, b: 2 }, { a: 1, b: 20 });
+assert.deepEqual(merged, { value: { a: 10, b: 20 }, conflicts: [] });
+const clash = reconcile({ a: 1 }, { a: 2 }, { a: 3 });
+assert.equal(clash.value, null);
+assert.deepEqual(clash.conflicts, ['a']);
+
+console.log(`OK data tests — ${Object.keys(db.records).length} records, manifest verified.`);

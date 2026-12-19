@@ -1,14 +1,77 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#125b54">
-<title>مُرسَل — تعلّم اللغة العربية بالتجربة والحركة</title>
-<meta http-equiv="refresh" content="0;url=./interactive/">
-<link rel="canonical" href="./interactive/">
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fbfaf4;color:#143a37;font:1.25rem/1.8 Tahoma,Arial,sans-serif;text-align:center;padding:24px}a{color:#12695e;font-weight:bold}</style>
-<script>location.replace(new URL('./interactive/',location.href).href)</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#12695e">
+  <meta name="description" content="مُرسَل — تطبيق تفاعلي يعمل دون اتصال لتعلّم منهاج اللغة العربية للتعليم الابتدائي الجزائري.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="مُرسَل">
+  <title>مُرسَل — اللغة العربية للتعليم الابتدائي</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./src/styles.css">
 </head>
-<body><main><h1>مُرسَل</h1><p>جارٍ فتح الدروس التفاعلية…</p><p><a href="./interactive/">اضغط هنا لفتح الدروس</a></p></main></body>
+<body>
+  <div class="app-shell">
+    <header class="topbar" id="topbar">
+      <button type="button" class="icon-circle" id="backBtn" aria-label="رجوع" hidden>→</button>
+      <a class="brand" href="#home" aria-label="الرئيسية">
+        <img src="./icons/icon.svg" alt="" width="32" height="32">
+        <span class="brand-text">
+          <strong id="headerTitle">مُرسَل</strong>
+          <small id="headerSub">الابتدائي الجزائري</small>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <span class="offline-dot" id="netBadge" title="حالة الاتصال" aria-live="polite">جارٍ التجهيز</span>
+        <span class="star-pill" id="starPill" aria-label="النجوم المكتسبة">⭐ <span>0</span></span>
+      </div>
+    </header>
+
+    <main class="app-main" id="appMain" tabindex="-1">
+      <div class="loading-box" id="bootScreen">
+        <img src="./icons/icon.svg" alt="" width="56" height="56">
+        <p>جارٍ تحميل منهاج اللغة العربية…</p>
+      </div>
+    </main>
+
+    <nav class="bottom-nav" aria-label="التنقّل الرئيسي" id="bottomNav">
+      <a href="#home" class="bnav-item" data-tab="home">
+        <span class="bnav-ico" aria-hidden="true">🏠</span>
+        <span>الرئيسية</span>
+      </a>
+      <a href="#curriculum" class="bnav-item" data-tab="curriculum">
+        <span class="bnav-ico" aria-hidden="true">📚</span>
+        <span>المنهاج</span>
+      </a>
+      <a href="#labs" class="bnav-item" data-tab="labs">
+        <span class="bnav-ico" aria-hidden="true">🧪</span>
+        <span>المختبر</span>
+      </a>
+      <a href="#progress" class="bnav-item" data-tab="progress">
+        <span class="bnav-ico" aria-hidden="true">📊</span>
+        <span>تقدّمي</span>
+      </a>
+    </nav>
+  </div>
+
+  <div class="toast-banner" id="updateToast" role="status" aria-live="polite" hidden>
+    <span>يتوفّر تحديث جديد للتطبيق.</span>
+    <button type="button" class="btn primary sm" id="reloadUpdateBtn">تحديث الآن</button>
+  </div>
+
+  <div class="toast-banner install" id="installToast" role="region" aria-label="تثبيت التطبيق" hidden>
+    <span>ثبّت «مُرسَل» على هاتفك للتعلّم السريع دون إنترنت.</span>
+    <div style="display:flex;gap:6px">
+      <button type="button" class="btn primary sm" id="installAppBtn">تثبيت</button>
+      <button type="button" class="btn sm" id="dismissInstallBtn" aria-label="إغلاق">×</button>
+    </div>
+  </div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
 </html>

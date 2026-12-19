@@ -1,0 +1,152 @@
+{
+  "source": "Pasted text(10).txt",
+  "source_sha256": "a1b682f2f9276b49d04b31c94e69d85bb17ce023ecb4b6669b5cce378508f8bf",
+  "file_count": 24,
+  "files": [
+    {
+      "file": "package.json",
+      "bytes": 464,
+      "sha256": "f5cdcfb894b9b289b6161b71cb55ae1ef676efde394c57353daee320e560cf04",
+      "lines": 16
+    },
+    {
+      "file": "vercel.json",
+      "bytes": 1020,
+      "sha256": "513b1d7bd0fb6853b3c6cfa3f44b1a1231ea16488608a288a7d9bef45d63c31c",
+      "lines": 33
+    },
+    {
+      "file": "server.mjs",
+      "bytes": 1977,
+      "sha256": "4f8011b8aa93493df8de07b408b8971736b86ca6557aa464508c2e74e1bb1f75",
+      "lines": 51
+    },
+    {
+      "file": "data/engine.mjs",
+      "bytes": 11031,
+      "sha256": "536ed73bc75a96c09749d8f60f669d10520866c3e5e64b5aca43a09930d60adf",
+      "lines": 253
+    },
+    {
+      "file": "data/join.mjs",
+      "bytes": 680,
+      "sha256": "e378ae87d0bcc70622d09ee51b281c7e4a1ee6f8892b1da93ad66cf6d35dce01",
+      "lines": 21
+    },
+    {
+      "file": "data/test.mjs",
+      "bytes": 3172,
+      "sha256": "ab7b5f9be3fcc5c5af37a3a311ac2ba71fe16f1002d2a7838c698ac76170c809",
+      "lines": 69
+    },
+    {
+      "file": "src/catalog.mjs",
+      "bytes": 2938,
+      "sha256": "84bf477409412bc28d69fa0986d02cca7c2b7ed310c5437303992b68b48cefae",
+      "lines": 80
+    },
+    {
+      "file": "scripts/generate-icons.mjs",
+      "bytes": 3925,
+      "sha256": "7708ffecf87c6a0975bc48053ed8cf09f50ce305fba80c054c36785c05ba30eb",
+      "lines": 97
+    },
+    {
+      "file": "scripts/generate-coverage.mjs",
+      "bytes": 2831,
+      "sha256": "729bef88f9c96c0f8ed2fdf0bb89e4ad722b74f6110d8890591775991741f98a",
+      "lines": 71
+    },
+    {
+      "file": "icons/icon.svg",
+      "bytes": 244,
+      "sha256": "e4369c832c1af221c0d0caf7bb8db3e258a676d4023f6359a2bfc243e1b7019b",
+      "lines": 5
+    },
+    {
+      "file": "manifest.webmanifest",
+      "bytes": 1338,
+      "sha256": "20ef24f5f0e8625e51fb6d889e7f1892504163ef14ec5d88bc0972796c90bae4",
+      "lines": 25
+    },
+    {
+      "file": "index.html",
+      "bytes": 3717,
+      "sha256": "1ae7d62a40b1d13d5ccb1113eebefaf2e1a7380c93257eee8257057b24f0ec96",
+      "lines": 77
+    },
+    {
+      "file": "src/styles.css",
+      "bytes": 23593,
+      "sha256": "59f55f50cba45ef20b03e702ed8c9dd6ecba7d1e65274028e0266bd8ff5dae29",
+      "lines": 741
+    },
+    {
+      "file": "src/store.js",
+      "bytes": 4052,
+      "sha256": "05f911d82a6c5cfe82446a232e320f2912162589c2e53e965a440856da8171c0",
+      "lines": 111
+    },
+    {
+      "file": "src/lessons.js",
+      "bytes": 59179,
+      "sha256": "c9fb3e5434c3910e36609375727b4235b674dbd1dae75a46c018c9e5d7d54c34",
+      "lines": 682
+    },
+    {
+      "file": "src/player.js",
+      "bytes": 35779,
+      "sha256": "998de258078b5c4b39fc3c7df1103e13d99ced9af8d3165cadf56ba138bbf64f",
+      "lines": 623
+    },
+    {
+      "file": "src/app.js",
+      "bytes": 30023,
+      "sha256": "cc75c86beaa1b125990da72437a38fba9f9104b739ad16338a1ceaf0abbd168f",
+      "lines": 546
+    },
+    {
+      "file": "sw.js",
+      "bytes": 2245,
+      "sha256": "11e3a9082704d8933ecec3ed3bf552be49ed56e1b63fca7c08e6047ae264d960",
+      "lines": 82
+    },
+    {
+      "file": "interactive/index.html",
+      "bytes": 712,
+      "sha256": "48a1573276076348f053d077c5ad120d6bf2b1f0e28326cab3461f580406682a",
+      "lines": 16
+    },
+    {
+      "file": "interactive/sw.js",
+      "bytes": 313,
+      "sha256": "caee8ab81e22a356de82353a6d6048c689a504e8d4a9c2efa9ccdbbbd9fb6579",
+      "lines": 9
+    },
+    {
+      "file": "tests/app.test.mjs",
+      "bytes": 3052,
+      "sha256": "33fb49012123fa98e0a185f9b41f6c5e21a1ff59143aeab83f01b9420fbe1a99",
+      "lines": 69
+    },
+    {
+      "file": "tests/browser.py",
+      "bytes": 3548,
+      "sha256": "68eac742955247f4478218d305c5cb89390aa2c10218dae759ed216c80cbd73b",
+      "lines": 73
+    },
+    {
+      "file": "README.md",
+      "bytes": 1325,
+      "sha256": "a89f29e43d9eff1aad1e93dffc11eef18ae9ace021822e593b3d324ca3f7c883",
+      "lines": 29
+    },
+    {
+      "file": "docs/HOW-TO-ADD-LESSONS.md",
+      "bytes": 967,
+      "sha256": "ffaaab4762c410e686d9fd5c243262f15f6a9dd2fd213b0081c2cfa95f2ff1b8",
+      "lines": 14
+    }
+  ],
+  "note": "All 24 files extracted verbatim from fenced blocks; canonical data/parts JSON packs were NOT included in uploaded text."
+}

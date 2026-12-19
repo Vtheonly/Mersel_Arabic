@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "مُرسَل — تعلّم اللغة العربية بالتجربة والحركة",
+  "short_name": "مُرسَل",
+  "description": "تطبيق تفاعلي يعمل دون اتصال لاستكشاف وتعلّم منهاج اللغة العربية للتعليم الابتدائي الجزائري (السنوات 1–5).",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#12695e",
+  "background_color": "#fbfaf4",
+  "categories": ["education"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "المنهاج", "short_name": "المنهاج", "url": "/#curriculum", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "مختبر الإعراب", "short_name": "الإعراب", "url": "/#labs/irab", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

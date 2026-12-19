@@ -1,17 +1,82 @@
-// Increment on shell or curriculum changes. Keep unrelated origin caches intact.
-const prefix='mersel-ar:'+self.registration.scope+':'
-const version=prefix+'3'
-const assets=['./','./index.html','./src/app.css','./src/app.mjs','./src/catalog.mjs','./src/books.svg','./src/mark.svg','./data/engine.mjs',
-  ...['core','analysis','variants','grade1','grade2','grade3','grade4','grade5'].map(x=>'./data/parts/'+x+'.json')]
-self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(assets))))
-self.addEventListener('activate',e=>e.waitUntil((async()=>{
-  for(const k of await caches.keys())if(k.startsWith(prefix)&&k!==version)await caches.delete(k)
-  await self.clients.claim()
-})()))
-self.addEventListener('fetch',e=>{
-  if(e.request.method!=='GET'||!e.request.url.startsWith(self.registration.scope))return
-  e.respondWith((async()=>{
-    const c=await caches.open(version)
-    return await c.match(e.request,{ignoreSearch:true})||fetch(e.request)
-  })())
-})
+// Increment VERSION whenever app shell or curriculum JSON changes.
+const PREFIX = 'mersel-ar:';
+const VERSION = `${PREFIX}v4`;
+
+const ASSETS = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './src/styles.css',
+  './src/app.js',
+  './src/store.js',
+  './src/lessons.js',
+  './src/player.js',
+  './src/catalog.mjs',
+  './data/engine.mjs',
+  './data/example.json',
+  './icons/icon.svg',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/icon-maskable-512.png',
+  './icons/apple-touch-icon.png',
+  ...['core', 'analysis', 'variants', 'grade1', 'grade2', 'grade3', 'grade4', 'grade5']
+    .map(name => `./data/parts/${name}.json`)
+];
+
+self.addEventListener('install', event => {
+  event.waitUntil(
+    caches.open(VERSION).then(cache => cache.addAll(ASSETS))
+  );
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(
+      keys.filter(k => (k.startsWith(PREFIX) || k.startsWith('mersel-interactive-')) && k !== VERSION)
+        .map(k => caches.delete(k))
+    );
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('message', event => {
+  if (event.data?.type === 'SKIP_WAITING') self.skipWaiting();
+});
+
+self.addEventListener('fetch', event => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  if (req.mode === 'navigate') {
+    event.respondWith((async () => {
+      try {
+        const res = await fetch(req);
+        if (res.ok) {
+          const cache = await caches.open(VERSION);
+          cache.put('./index.html', res.clone());
+        }
+        return res;
+      } catch {
+        const cache = await caches.open(VERSION);
+        return (await cache.match('./index.html')) || (await cache.match('./')) || Response.error();
+      }
+    })());
+    return;
+  }
+
+  event.respondWith((async () => {
+    const cache = await caches.open(VERSION);
+    const hit = await cache.match(req, { ignoreSearch: true });
+    if (hit) return hit;
+    try {
+      const res = await fetch(req);
+      if (res.ok) cache.put(req, res.clone());
+      return res;
+    } catch {
+      return Response.error();
+    }
+  })());
+});
