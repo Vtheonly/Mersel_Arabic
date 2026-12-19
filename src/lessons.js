@@ -287,7 +287,7 @@ export const INTERACTIVE_LESSONS = {
         { title: 'بعد حرف الجر', big: 'فِي الْبَيْتِ', detail: 'كسرة (تِ)', cls: 'var(--c-part)' }
       ]
     },
-    apply: { type: 'skeleton', initialWord: 'wajibat' },
+    apply: { type: 'prep-phrase' },
     quiz: [
       { q: 'ما الحركة الصحيحة في «ذَهَبْتُ إِلَى الْمَدْرَسَـ…»؟', opts: ['الفتحة', 'الضمة', 'الكسرة'], ans: 'الكسرة',
         ok: 'أحسنت! «إلى» حرف جر، لذلك «الْمَدْرَسَةِ» مجرورة بالكسرة.', bad: 'الاسم بعد حرف الجر «إلى» يكون مجروراً بالكسرة: الْمَدْرَسَةِ.' }
@@ -407,7 +407,7 @@ export const INTERACTIVE_LESSONS = {
         { title: 'مبني للمجهول', big: 'كُتِبَ الدَّرْسُ', detail: 'نائب فاعل مرفوع!', cls: 'var(--c-subj)' }
       ]
     },
-    apply: { type: 'transform', initialGov: 'none' },
+    apply: { type: 'active-passive' },
     quiz: [
       { q: 'عند بناء «فَتَحَ الْوَلَدُ الْبَابَ» للمجهول تصير:', opts: ['فُتِحَ الْبَابَ', 'فُتِحَ الْبَابُ', 'فَتَحَ الْبَابُ'], ans: 'فُتِحَ الْبَابُ',
         ok: 'ممتاز! ضُمّ أول الفعل وكُسر ما قبل آخره ورُفع نائب الفاعل.', bad: 'انتبه: نغيّر حركات الفعل (فُتِحَ) ونرفع نائب الفاعل (الْبَابُ).' }
@@ -464,7 +464,7 @@ export const INTERACTIVE_LESSONS = {
         { title: 'مع لَنْ / لَمْ', big: 'لَنْ يَكْتُبُوا · لَمْ تَكْتُبِي', detail: 'حذف النون!', cls: 'var(--c-mark)' }
       ]
     },
-    apply: { type: 'skeleton', initialWord: 'wajibat' },
+    apply: { type: 'five-verbs-mood' },
     quiz: [
       { q: 'أدخل «لَنْ» على «الطَّالِبَانِ يَكْسَلَانِ»:', opts: ['لَنْ يَكْسَلَانِ', 'لَنْ يَكْسَلَا', 'لَنْ يَكْسَلُ'], ans: 'لَنْ يَكْسَلَا',
         ok: 'ممتاز! تُنصب الأفعال الخمسة بحذف النون.', bad: '«لن» تنصب المضارع، فتُحذف نون «يكسلان» لتصير: لَنْ يَكْسَلَا.' }
@@ -680,3 +680,49 @@ export function findInteractiveLessonForCanonicalId(canonicalId) {
   }
   return null;
 }
+
+// Younger pupils compare familiar phrases before learning formal case terminology.
+const contrasts = {
+  present: {
+    title: 'أمس واليوم', objective: 'أبدّل الضمير وأصف ما فعلته أمس وما أفعله اليوم.',
+    rows: [['أنا','كَتَبْتُ','أَكْتُبُ'],['نحن','كَتَبْنَا','نَكْتُبُ'],['أَنْتَ','كَتَبْتَ','تَكْتُبُ'],['أَنْتِ','كَتَبْتِ','تَكْتُبِينَ'],['أَنْتُمْ','كَتَبْتُمْ','تَكْتُبُونَ'],['هُوَ','كَتَبَ','يَكْتُبُ'],['هِيَ','كَتَبَتْ','تَكْتُبُ'],['هُمْ','كَتَبُوا','يَكْتُبُونَ']],
+    labels: ['أمس','اليوم'], from: 'past', ids: INTERACTIVE_LESSONS.past.canonicalIds.slice(1)
+  },
+  plural: {
+    title: 'واحد وكثيرون', objective: 'أغيّر الكلمة لأتحدّث عن أكثر من اثنين.',
+    rows: [['التعليم','مُعَلِّمٌ','مُعَلِّمُونَ'],['اللعب','لَاعِبٌ','لَاعِبُونَ'],['العمل','عَامِلٌ','عَامِلُونَ']],
+    labels: ['واحد','كثيرون'], from: 'mpl', ids: ['g1.u08.syntax.173657e61c76']
+  },
+  change: {
+    title: 'كان وصار', objective: 'أستعمل كان لوصف ما مضى وصار لوصف التحوّل.',
+    rows: [['الجوّ','كَانَ الجَوُّ بَارِدًا','صَارَ الجَوُّ دَافِئًا'],['الماء','كَانَ المَاءُ سَائِلًا','صَارَ المَاءُ جَلِيدًا']],
+    labels: ['قبل التحوّل','بعد التحوّل'], from: 'kana', ids: ['g1.u06.syntax.a1fabfd857c7']
+  }
+};
+for (const [id, {title,objective,rows,labels,from,ids}] of Object.entries(contrasts)) {
+  const original = INTERACTIVE_LESSONS[from];
+  original.canonicalIds = original.canonicalIds.filter(cid => !ids.includes(cid));
+  const discover = rows.map(([name,a,b]) => ({
+    q: name, look: labels.join(' ← '), explain: objective,
+    words: [a,b].map((text,i) => ({id:'pair'+i, text,role:labels[i],cls:i ? 'role-pred spotlight' : 'role-topic'}))
+  }));
+  INTERACTIVE_LESSONS[id] = {
+    id,title,objective,canonicalIds:ids,duration:'٣ دقائق',status:'ready-review',
+    observe:{prompt:rows[0][0],words:discover[0].words,note:objective},discover,
+    understand:{rule:objective,compare:discover[1].words.map(w => ({title:w.role,big:w.text,detail:rows[1][0],cls:'var(--brand)'}))},
+    apply:{type:'contrast',rows,labels},
+    quiz:rows.slice(-2).map(([name,a,b],i) => ({
+      q:name+' · '+labels[i]+' ؟',opts:[a,b],ans:i ? b : a,ok:labels[i]+' · '+(i ? b : a),bad:objective
+    }))
+  };
+}
+INTERACTIVE_LESSONS.five_verbs.discover.push(
+  { q:'ماذا تحذف لَمْ؟',look:'لاحظ النون',words:[
+    {id:'before',text:'يَكْتُبُونَ',role:'ثبوت النون',cls:'role-verb'},
+    {id:'after',text:'لَمْ يَكْتُبُوا',role:'حذف النون',cls:'role-verb spotlight'}],
+    explain:'جزمت لَمْ الفعل فحُذفت النون وبقيت واو الجماعة.' },
+  { q:'ماذا لو انتهى الفعل بياء؟',look:'قارن آخر الفعل',words:[
+    {id:'before',text:'يَرْمِي',role:'مرفوع',cls:'role-verb'},
+    {id:'after',text:'لَمْ يَرْمِ',role:'مجزوم',cls:'role-verb spotlight'}],
+    explain:'هنا حُذفت الياء لأنّ الفعل معتلّ الآخر. بقيت الكسرة دليلاً عليها.' }
+);

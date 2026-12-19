@@ -1,3 +1,4 @@
+import { renderActivePassiveLab, renderPrepPhraseLab, renderFiveVerbsMoodLab, renderRootWidgetV2, renderMatchWidgetV2 } from './visualizations/domain-labs.js';
 import { PAST_PRONOUNS } from './lessons.js';
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
@@ -134,11 +135,11 @@ export function renderTransformWidget(container, opts = {}) {
   function paint() {
     const [sN, sA, pN, pA] = NOUN_FORMS[state.gen][state.num];
     let tiles = [], msg = '';
-    if (state.gov === 'kana') {
-      const kv = state.gen === 'f' ? 'كَانَتِ' : 'كَانَ';
+    if (state.gov === 'kana' || state.gov === 'sara') {
+      const kv = state.gov === 'sara' ? (state.gen === 'f' ? 'صَارَتِ' : 'صَارَ') : state.gen === 'f' ? 'كَانَتِ' : 'كَانَ';
       tiles = [
         { t: kv, r: '★ ناسخ', c: 'role-part' },
-        { t: sN, r: '◆ اسم كان', c: 'role-topic' },
+        { t: sN, r: '◆ اسم الناسخ', c: 'role-topic' },
         { t: pA, r: '◈ خبر منصوب', c: 'role-pred spotlight' }
       ];
       msg = `دخلت «${kv}» فبقي الاسم مرفوعاً ونُصب الخبر: ${pA}`;
@@ -167,7 +168,7 @@ export function renderTransformWidget(container, opts = {}) {
         <div class="fb-box hint" style="margin-bottom:10px">${esc(msg)}</div>
         <div style="display:grid;gap:8px">
           <div class="chip-row">
-            ${[['none', 'بلا أداة'], ['kana', 'كَانَ'], ['inna', 'إِنَّ']].map(([v, l]) => `<button type="button" class="btn sm ${state.gov === v ? 'active' : ''}" data-tg="${v}">${l}</button>`).join('')}
+            ${[['none', 'بلا أداة'], ['kana', 'كَانَ'], ['sara', 'صَارَ'], ['inna', 'إِنَّ']].map(([v, l]) => `<button type="button" class="btn sm ${state.gov === v ? 'active' : ''}" data-tg="${v}">${l}</button>`).join('')}
           </div>
           <div class="chip-row">
             ${[['sg', 'مفرد'], ['du', 'مثنى'], ['pl', 'جمع']].map(([v, l]) => `<button type="button" class="btn sm ${state.num === v ? 'active' : ''}" data-tn="${v}">${l}</button>`).join('')}
@@ -402,7 +403,7 @@ export function renderSequenceWidget(container) {
   paint();
 }
 
-export function mountLessonPlayer(root, { module, canonicalLesson, savedProgress, settings, onSaveResult, onUpdateSettings, nextLink }) {
+export function mountLessonPlayer(root, { module, records, canonicalLesson, savedProgress, settings, onSaveResult, onUpdateSettings, nextLink }) {
   let stageIdx = 0;
   let stepIdx = 0;
   let showWhy = false;
@@ -480,7 +481,7 @@ export function mountLessonPlayer(root, { module, canonicalLesson, savedProgress
                 ${[['1.75', 'بطيء'], ['1', 'عادي'], ['0.55', 'سريع']].map(([v, l]) =>
                   `<button type="button" data-spd="${v}" class="${String(settings.speed) === v ? 'active' : ''}">${l}</button>`).join('')}
               </div>
-              <button type="button" class="btn sm" id="playPauseBtn">${playing ? '⏸ إيقاف' : '▶ تشغيل'}</button>
+              <button type="button" class="btn sm" id="playPauseBtn" ${settings.reduceMotion || matchMedia("(prefers-reduced-motion: reduce)").matches ? "hidden" : ""}>${playing ? '⏸ إيقاف' : '▶ تشغيل'}</button>
             </div>
           </div>
           <div class="stage-canvas" id="discCanvas">
@@ -507,7 +508,7 @@ export function mountLessonPlayer(root, { module, canonicalLesson, savedProgress
           </div>
         </div>`;
       body.querySelectorAll('[data-spd]').forEach(b => b.addEventListener('click', () => {
-        onUpdateSettings({ speed: b.dataset.spd });
+        settings.speed = b.dataset.spd; onUpdateSettings({ speed: b.dataset.spd });
         if (playing) startAuto(); else paint();
       }));
       body.querySelector('#playPauseBtn').addEventListener('click', () => playing ? (stopAuto(), paint()) : startAuto());
@@ -547,14 +548,30 @@ export function mountLessonPlayer(root, { module, canonicalLesson, savedProgress
         <button type="button" class="btn primary block" style="margin-top:12px" id="goQuiz">أتدرّب بالأسئلة ←</button></div>`;
       const mount = body.querySelector('#applyMount');
       const a = module.apply || {};
-      if (a.type === 'conjugation') renderConjugationWidget(mount);
+      if (a.type === 'contrast') {
+        mount.innerHTML = '<div class="chip-row"></div><div class="conj-stage" aria-live="polite"></div>';
+        a.rows.forEach(([label,first,second]) => {
+          const button = document.createElement('button');
+          button.className = 'btn sm';
+          button.textContent = label;
+          button.onclick = () => {
+            mount.lastElementChild.innerHTML = [first,second].map((text,i) =>
+              `<small>${esc(a.labels[i])}</small><div class="conj-phrase">${esc(text)}</div>`).join('');
+          };
+          mount.firstElementChild.append(button);
+        });
+        mount.querySelector('button').click();
+      } else if (a.type === 'conjugation') renderConjugationWidget(mount);
       else if (a.type === 'transform') renderTransformWidget(mount, a);
       else if (a.type === 'skeleton') renderSkeletonWidget(mount, a.initialWord);
       else if (a.type === 'vowels') renderVowelsWidget(mount);
       else if (a.type === 'letter-pos') renderLetterPosWidget(mount);
       else if (a.type === 'sun-moon') renderSunMoonWidget(mount);
-      else if (a.type === 'root') renderRootWidget(mount);
-      else if (a.type === 'match') renderMatchWidget(mount);
+      else if (a.type === 'active-passive') renderActivePassiveLab(mount);
+      else if (a.type === 'prep-phrase') renderPrepPhraseLab(mount);
+      else if (a.type === 'five-verbs-mood') renderFiveVerbsMoodLab(mount, records);
+      else if (a.type === 'root') renderRootWidgetV2(mount);
+      else if (a.type === 'match') renderMatchWidgetV2(mount);
       else if (a.type === 'sequence') renderSequenceWidget(mount);
       body.querySelector('#goQuiz').addEventListener('click', () => { stageIdx = 4; paint(); });
     }
@@ -574,13 +591,14 @@ export function mountLessonPlayer(root, { module, canonicalLesson, savedProgress
               </div>
               ${quizChecked ? `<div class="fb-box ${quizAnswers[qi] === q.ans ? 'ok' : 'bad'}">${esc(quizAnswers[qi] === q.ans ? '✅ ' + q.ok : '💡 ' + q.bad)}</div>` : ''}
             </div>`).join('')}
-          <button type="button" class="btn primary block" id="checkQuizBtn">تصحيح الإجابات وحفظ التقدّم</button>
+          <button type="button" class="btn primary block" id="checkQuizBtn" ${quizChecked || Object.keys(quizAnswers).length < module.quiz.length ? "disabled" : ""}>تصحيح الإجابات وحفظ التقدّم</button>
           ${quizChecked ? `<button type="button" class="btn warm block" style="margin-top:8px" id="goMasterBtn">عرض نتيجة الإتقان ←</button>` : ''}
         </div>`;
       body.querySelectorAll('[data-qi]').forEach(b => b.addEventListener('click', () => {
         quizAnswers[Number(b.dataset.qi)] = b.dataset.qo; quizChecked = false; paint();
       }));
       body.querySelector('#checkQuizBtn').addEventListener('click', async () => {
+        if (quizChecked || Object.keys(quizAnswers).length < module.quiz.length) return;
         quizChecked = true;
         const total = module.quiz.length;
         const score = module.quiz.filter((q, i) => quizAnswers[i] === q.ans).length;

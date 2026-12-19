@@ -1,0 +1,20 @@
+name: Lesson browser tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  lessons:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/audit-coverage.mjs
+      - run: pip install playwright
+      - run: |
+          node server.mjs &
+          export CHROMIUM_PATH="$(which google-chrome)"
+          python -u tests/lesson_routes.py
+          python -u tests/browser.py

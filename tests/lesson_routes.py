@@ -1,0 +1,54 @@
+"""Start node server.mjs before running this integration test."""
+import os
+from playwright.sync_api import sync_playwright
+
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
+    page = browser.new_page(viewport={"width":320,"height":740})
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.set_default_timeout(8000)
+    page.goto("http://127.0.0.1:4173/", wait_until="networkidle")
+    page.wait_for_selector(".hero-card")
+    page.evaluate("navigator.serviceWorker.ready.then(() => true)")
+    page.context.set_offline(True)
+    page.reload(wait_until="networkidle")
+    page.wait_for_selector(".hero-card")
+    ids = page.evaluate("""async () => (await (await import('/src/catalog.mjs')).loadCurriculum()).lessons.map(l=>l.id)""")
+    assert len(ids) == 746
+    for start in range(0,len(ids),40):
+        page.evaluate("""ids => {
+          for (const id of ids) {
+            history.replaceState(null,'','#lesson/'+id);
+            window.dispatchEvent(new HashChangeEvent('hashchange'));
+            const q = sel => document.querySelector(sel);
+            if (q('#aNext')) {
+              if(q('#aNext').disabled || !q('#appMain section button')) throw Error(id);
+              q('#aNext').click();
+              q('#aReplay').click();
+            } else {
+              q('[data-st="3"]').click();
+              if (!q('#applyMount button')) throw Error(id);
+              q('[data-st="4"]').click();
+              if(!q('#checkQuizBtn').disabled) throw Error(id);
+            }
+            if(document.documentElement.scrollWidth > innerWidth) throw Error('overflow '+id);
+          }
+        }""",ids[start:start+40])
+        assert not errors, errors[:3]
+    print("746 routes opened offline")
+    for width in [320,360,768,1366]:
+        page.set_viewport_size({"width":width,"height":780})
+        page.evaluate("location.hash='#curriculum'")
+        page.fill("#globalSearch","الأَفْعَال الخمسة")
+        assert page.locator(".lesson-row").count()
+        page.fill("#globalSearch","كتب")
+        page.wait_for_selector('a[href="#labs/ambiguity"]')
+        page.emulate_media(reduced_motion="reduce")
+        page.evaluate("id=>location.hash='#lesson/'+id",ids[0])
+        page.wait_for_selector("#aNext")
+        assert page.locator("#aPlayBtn").is_hidden()
+        page.click("#aNext")
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    assert not errors, errors[:3]
+    browser.close()

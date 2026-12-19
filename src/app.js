@@ -1,6 +1,15 @@
+import { buildSearchIndex, searchCurriculum } from './engine/search-engine.js';
+import { mountAnimatedLessonStage, resolveLessonAnimation } from './engine/lesson-animator.js';
+import { mountPractice } from './engine/practice.js';
+let searchIndex;
+const activityLabels = {
+  'concept-animated': 'مثال تفاعلي',
+  'letter-pair-custom': 'مختبر الحروف',
+  'strand-guided': 'تدريب موجّه'
+};
 import { loadCurriculum } from './catalog.mjs';
 import { loadState, recordLessonResult, saveState, touchRecent } from './store.js';
-import { DOMAIN_GUIDES, INTERACTIVE_LESSONS, findInteractiveLessonForCanonicalId } from './lessons.js';
+import { INTERACTIVE_LESSONS, findInteractiveLessonForCanonicalId } from './lessons.js';
 import { esc, mountLessonPlayer, renderLetterPosWidget, renderSkeletonWidget, renderSunMoonWidget, renderTransformWidget, renderVowelsWidget } from './player.js';
 
 const mainEl = document.getElementById('appMain');
@@ -84,7 +93,7 @@ function renderHome() {
     <section class="hero-card">
       <span class="chip ready">السنوات 1–5 · يعمل دون اتصال</span>
       <h1>تعلّم العربية بالتجربة والحركة، خطوةً بخطوة</h1>
-      <p>مسار تعليمي منظّم يتبع منهاج التعليم الابتدائي الجزائري كاملاً: اختر سنتك ومقطعك، شاهد التحوّلات المتحرّكة، طبّق بيدك، واحفظ تقدّمك على جهازك.</p>
+      <p>مسار تعليمي منظّم يتبع منهاج التعليم الابتدائي الجزائري: اختر سنتك ومقطعك، شاهد التحوّلات المتحرّكة، طبّق بيدك، واحفظ تقدّمك على جهازك.</p>
       <div class="chip-row">
         <a class="btn primary" href="#curriculum">استكشف المنهاج (${data.lessons.length})</a>
         <a class="btn" href="#labs/irab">مختبر الإعراب</a>
@@ -124,40 +133,13 @@ function renderCurriculum(parts) {
   setActiveTab('curriculum');
   const [, gId, uId, stId] = parts;
 
-  // Search across the complete offline curriculum, including canonical concepts.
-  // Normalize only the index, never the Arabic text displayed to learners.
-  const normalizeSearch = value => String(value ?? '')
-    .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/gu, '')
-    .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي')
-    .replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
-    .toLowerCase().replace(/\s+/g, ' ').trim();
-  const searchDocs = data.lessons.map(lesson => {
-    const unit = data.R[lesson.unitRef] || {};
-    const strand = data.R[lesson.strandRef] || {};
-    const concepts = (lesson.tagRefs || []).map(id => data.R[id]?.label || '');
-    const operations = (lesson.operationRefs || []).map(id => data.R[id]?.label || '');
-    return {
-      lesson,
-      title: normalizeSearch(lesson.label),
-      metadata: normalizeSearch([unit.label, ...(unit.aliases || []),
-        strand.label, ...concepts, ...operations].join(' '))
-    };
-  });
   const renderSearchResults = q => {
-    const query = normalizeSearch(q);
-    const tokens = query.split(' ').filter(Boolean);
-    const hits = searchDocs.map(doc => {
-      const titleMatch = doc.title.includes(query);
-      const metaMatch = doc.metadata.includes(query);
-      const allTokens = tokens.every(t => (doc.title + ' ' + doc.metadata).includes(t));
-      return { ...doc, score: titleMatch ? 3 : metaMatch ? 2 : allTokens ? 1 : 0 };
-    }).filter(doc => doc.score > 0)
-      .sort((a, b) => b.score - a.score || a.lesson.id.localeCompare(b.lesson.id));
-    return `
-      <p class="muted" style="margin-bottom:8px">عدد النتائج: <strong>${hits.length}</strong></p>
-      <div class="grade-list">
-        ${hits.map(doc => lessonCardHTML(doc.lesson)).join('') || '<div class="card">لا توجد دروس مطابقة.</div>'}
-      </div>`;
+    searchIndex ??= buildSearchIndex(data, findInteractiveLessonForCanonicalId);
+    const { results, ambiguityNotices, total } = searchCurriculum(searchIndex, q);
+    return ambiguityNotices.map(a => `<div class="card warn">«${esc(a.label)}» لها أكثر من قراءة. ${esc(a.evidence)}
+      ${a.label === 'كتب' ? '<a href="#labs/ambiguity">جرّب القراءات</a>' : ''}</div>`).join('') +
+      `<p class="muted">عدد النتائج: ${total}</p><div class="grade-list">${results.map(({doc, fuzzy}) =>
+        (fuzzy ? '<small>نتيجة تقريبية</small>' : '') + lessonCardHTML(doc.lesson)).join('') || 'لا توجد دروس مطابقة.'}</div>`;
   };
 
   if (!gId) {
@@ -176,7 +158,7 @@ function renderCurriculum(parts) {
               <span class="nc-badge">${g.number}</span>
               <span class="nc-body">
                 <strong>${esc(g.label)}</strong>
-                <small>${s.units} مقاطع · ${s.total} درساً (${s.ready} مرتبط بتفاعلي)</small>
+                <small>${s.units} مقاطع · ${s.total} درساً (${s.ready} بشرح كامل)</small>
                 <div class="prog-bar"><span style="width:${pct}%"></span></div>
               </span>
               <span aria-hidden="true">←</span>
@@ -210,7 +192,7 @@ function renderCurriculum(parts) {
             <span class="nc-badge">${u.order}</span>
             <span class="nc-body">
               <strong>${esc(u.label)}</strong>
-              <small>${uLessons.length} مدخلاً · ${ready} تفاعلي${sups.length ? ` · +${sups.length} ملحق دليل` : ''}</small>
+              <small>${uLessons.length} مدخلاً · ${ready} بشرح كامل${sups.length ? ` · +${sups.length} ملحق دليل` : ''}</small>
             </span>
             <span aria-hidden="true">←</span>
           </a>`;
@@ -238,7 +220,7 @@ function renderCurriculum(parts) {
             <span class="nc-badge" style="font-size:0.9rem">${sl.length}</span>
             <span class="nc-body">
               <strong>${esc(st.label)}</strong>
-              <small>${ready ? `${ready} درس مرتبط بشرح تفاعلي` : 'فهرس تعليمي وإرشادات'}</small>
+              <small>${ready ? `${ready} بشرح كامل والباقي تدريبات` : 'أمثلة وتدريبات تفاعلية'}</small>
             </span>
             <span aria-hidden="true">←</span>
           </a>`;
@@ -270,7 +252,7 @@ function lessonCardHTML(l) {
       ${prog?.status === 'mastered' ? '<span class="chip subj">✓ متقن</span>' : ''}
     </div>
     <div class="chip-row">
-      <span class="chip ${mod ? 'ready' : 'muted'}">${mod ? '✨ شرح تفاعلي' : 'مفهرس فقط'}</span>
+      <span class="chip ${mod ? 'ready' : 'muted'}">${mod ? '✨ شرح تفاعلي' : activityLabels[resolveLessonAnimation(l, data.R).source]}</span>
       <span class="chip muted">${esc(grade.label)} · ${esc(unit.label)} · ${esc(strand.label)}</span>
     </div>
   </a>`;
@@ -312,7 +294,7 @@ function renderLesson(lessonId) {
 
   if (mod) {
     cleanupActive = mountLessonPlayer(playerSlot, {
-      module: mod,
+      module: mod, records: data.R,
       canonicalLesson: { id: lessonId, ...rec },
       savedProgress: state.lessons[lessonId],
       settings: state.settings,
@@ -326,22 +308,17 @@ function renderLesson(lessonId) {
       }
     });
   } else {
-    const guide = DOMAIN_GUIDES[rec.strandRef];
-    playerSlot.innerHTML = `
-      <div class="card warn">
-        <div class="chip-row" style="margin-bottom:6px">
-          <span class="chip part">درس مفهرس — المحتوى التفاعلي قيد التطوير</span>
-          <span class="chip muted">${esc(SOURCE_STATUS_LABEL[rec.status] || rec.status)}</span>
-        </div>
-        <h1 style="font-size:1.2rem;margin-bottom:6px">${esc(rec.label)}</h1>
-        <p class="muted">نُظهر هذه البطاقة بصراحة: هذا الدرس محفوظ في فهرس المنهاج الأصلي، لكن درسه المتحرّك لم يُبنَ بعد.</p>
-      </div>
-      ${guide ? `<div class="card">
-        <h2 style="font-size:1.02rem;margin-bottom:6px">${esc(guide.title)}</h2>
-        <p class="muted" style="margin-bottom:8px">${esc(guide.note)}</p>
-        <ol style="margin:0;padding-inline-start:20px;display:grid;gap:6px">${guide.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
-      </div>` : ''}
-      ${nextLink ? `<a href="${esc(nextLink.href)}" class="btn primary block" style="margin-bottom:12px">الدرس التالي في نفس المجال: ${esc(nextLink.label)} ←</a>` : ''}`;
+    const lesson = { id: lessonId, ...rec };
+    const animation = resolveLessonAnimation(lesson, data.R);
+    playerSlot.innerHTML = `<div></div><section class="card"></section>
+      ${nextLink ? `<a href="${esc(nextLink.href)}" class="btn primary block">الدرس التالي: ${esc(nextLink.label)} ←</a>` : ''}`;
+    const dispose = mountAnimatedLessonStage(playerSlot.firstElementChild, {
+      canonicalLesson: lesson, R: data.R, customAnimation: animation,
+      speed: state.settings.speed, reduceMotion: state.settings.reduceMotion || matchMedia('(prefers-reduced-motion: reduce)').matches,
+      onSpeedChange: speed => updateSettings({ speed })
+    });
+    const stop = mountPractice(playerSlot.querySelector('section'), lesson, data.R, animation);
+    cleanupActive = () => { dispose(); stop?.(); };
   }
 
   metaSlot.innerHTML = `
@@ -460,7 +437,7 @@ function renderProgress() {
       <summary>حالة المنهاج وتدقيق البيانات (2022–2026)</summary>
       <p class="muted" style="margin-bottom:6px">
         <strong>البيانات الأساسية:</strong> خريطة سبتمبر 2022 (1,034 سجلاً · 746 درساً · 40 مقطعاً · 13 فرقاً وملحقاً).
-        منها <strong>${readyIds.size}</strong> درساً مرتبطاً بـ <strong>${Object.keys(INTERACTIVE_LESSONS).length}</strong> وحدة تفاعلية (بانتظار مراجعة تربوية)، و<strong>${data.lessons.length - readyIds.size}</strong> درساً مفهرساً قيد التطوير.
+        منها <strong>${readyIds.size}</strong> درساً مرتبطاً بـ <strong>${Object.keys(INTERACTIVE_LESSONS).length}</strong> وحدة تفاعلية (بانتظار مراجعة تربوية)، و<strong>${data.lessons.length - readyIds.size}</strong> درساً مع أمثلة أو تدريبات موجّهة.
       </p>
       <p class="muted" style="margin-bottom:6px">
         <strong>ملاحظة 2026–2027:</strong> وفق الترتيبات البيداغوجية المعلنة في يوليو 2026 والمذكرة الوزارية رقم <strong>501</strong> (أكتوبر 2026)، تُنظّم مقاطع العربية في الابتدائي إلى <strong>6 أسابيع للتعلّم + أسبوع كامل للإدماج والتقويم والمعالجة</strong>. هذه الملاحظة معروضة للتوعية دون تعديل معرفات بيانات 2022 أو اختلاق عناوين رسمية غير موثّقة.

@@ -1,8 +1,19 @@
 // Increment VERSION whenever app shell or curriculum JSON changes.
 const PREFIX = 'mersel-ar:';
-const VERSION = `${PREFIX}v4`;
+const VERSION = `${PREFIX}v5`;
 
 const ASSETS = [
+  './src/engine/animation-controller.js',
+  './src/engine/arabic-normalize.js',
+  './src/engine/concept-animations.js',
+  './src/engine/coverage-registry.js',
+  './src/engine/infer-engine.js',
+  './src/engine/lesson-animator.js',
+  './src/engine/letter-pairs-data.js',
+  './src/engine/practice.js',
+  './src/engine/search-engine.js',
+  './src/styles/animations.css',
+  './src/visualizations/domain-labs.js',
   './',
   './index.html',
   './manifest.webmanifest',
