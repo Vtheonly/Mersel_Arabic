@@ -80,6 +80,8 @@ export async function loadCurriculum(partsBase = './data/parts') {
 }
 
 
+export const normalize = s => s.normalize('NFC').replace(/[ـً-ٰٟ]/gu, '').replace(/[أإآٱ]/gu, 'ا').trim();
+
 export function catalog(db){
   const R=db.records
   const of=kind=>Object.entries(R).filter(([,r])=>r.kind===kind)
