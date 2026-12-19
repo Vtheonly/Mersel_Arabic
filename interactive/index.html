@@ -27,6 +27,7 @@
     <nav class="nav-pills" aria-label="التنقّل الرئيسي">
       <button type="button" class="nav-pill active" data-nav="home">الرئيسية</button>
       <button type="button" class="nav-pill" data-nav="grades">سنوات الدراسة</button>
+      <button type="button" class="nav-pill" data-nav="catalog">الدليل الكامل</button>
       <button type="button" class="nav-pill" data-nav="irab">مختبر الإعراب</button>
       <button type="button" class="nav-pill" data-nav="lessons">دروس متحركة</button>
       <button type="button" class="nav-pill" data-nav="early">الحروف والصغار</button>
@@ -424,6 +425,13 @@
     </div>
   </section>
 
+<section class="view" id="view-catalog" aria-label="دليل المنهاج">
+  <div class="card"><h1>📚 دليل اللغة العربية — السنوات الخمس</h1><p>المقاطع والدروس المفهرسة حسب السنة والمجال. الدروس غير المطوّرة موسومة بوضوح؛ اضغط على الدروس التفاعلية لبدء الشرح.</p>
+    <div id="catalogStatus" role="status">جارٍ تحميل فهرس الدروس…</div>
+    <div class="catalog-filters"><label>السنة <select id="catalogGrade"></select></label><label>المقطع <select id="catalogUnit"></select></label><label>المجال <select id="catalogStrand"></select></label><label>بحث <input id="catalogSearch" type="search" placeholder="ابحث عن درس…"></label></div>
+    <div id="catalogList" class="catalog-list"></div>
+  </div>
+</section>
 </main>
 
 <footer>
@@ -431,5 +439,7 @@
 </footer>
 
 <script defer src="./assets/js/app.js"></script>
+<script type="module" src="./assets/js/catalog.js"></script>
+<script>if("serviceWorker" in navigator && location.protocol!=="file:") window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));</script>
 </body>
 </html>
