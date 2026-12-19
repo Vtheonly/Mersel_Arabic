@@ -1,0 +1,12 @@
+{
+  "name": "مُرسَل — تعلّم اللغة العربية",
+  "short_name": "مُرسَل",
+  "description": "مختبر تفاعلي لتعلّم اللغة العربية",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbfaf4",
+  "theme_color": "#125b54"
+}
