@@ -1,6 +1,9 @@
-"""Exercise each fourth-year lesson and every word in the offline lab."""
+"""Exercise each upper-year lesson and every word in the offline lab."""
 from playwright.sync_api import sync_playwright
-import os
+import os, sys
+fifth = sys.argv[1:] == ['g5']
+index = '#labs/irab/g5' if fifth else '#labs/irab'
+expected = 144 if fifth else 154
 
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
@@ -8,15 +11,15 @@ with sync_playwright() as p:
     page.set_default_timeout(10000)
     errors=[]
     page.on("pageerror",lambda error: errors.append(str(error)))
-    page.goto("http://127.0.0.1:4173/#labs/irab",wait_until='networkidle')
+    page.goto("http://127.0.0.1:4173/"+index,wait_until='networkidle')
     page.evaluate("navigator.serviceWorker.ready.then(()=>true)")
     page.context.set_offline(True)
     page.reload(wait_until="networkidle")
     page.wait_for_selector('.g4-link')
     ids=page.locator('.g4-link').evaluate_all("links=>links.map(a=>a.hash.split('/').pop())")
-    assert len(set(ids))==len(ids)==154
+    assert len(set(ids))==len(ids)==expected
     page.fill('.g4-filter input','الْمُضَارِع')
-    assert 0 < page.locator('.g4-link').count() < 154
+    assert 0 < page.locator('.g4-link').count() < expected
     page.fill('.g4-filter input','')
     page.locator('.g4-link').first.click()
     page.wait_for_selector('.g4-lab')
@@ -34,8 +37,8 @@ with sync_playwright() as p:
             const {words}=analyse(id);
             route('#labs/irab/'+id);
             const module=lookup(id);
-            if(module.fourth.frames){
-              module.fourth.frames.forEach(([,text],i)=>{
+            if(module.lessonData.frames){
+              module.lessonData.frames.forEach(([,text],i)=>{
                 q('[data-frame="'+i+'"]').click();
                 if(q('.g4-example').textContent!==text)throw Error('Comparison '+id);
               });
@@ -79,8 +82,8 @@ with sync_playwright() as p:
         }""",ids[start:start+12])
         assert not errors,errors[:2]
     page.reload(wait_until='networkidle')
-    page.evaluate("location.hash='#labs/irab'")
+    page.evaluate("hash=>location.hash=hash",index)
     page.wait_for_selector('.g4-link')
-    assert page.locator('.g4-link').filter(has_text='✓').count()==154
-    print('Verified 154 offline lessons and 410 selectable words')
+    assert page.locator('.g4-link').filter(has_text='✓').count()==expected
+    print(f'Verified {expected} offline lessons and every selectable word')
     browser.close()

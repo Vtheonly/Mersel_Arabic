@@ -468,10 +468,10 @@ export function mountLessonPlayer(root, { module, records, canonicalLesson, save
               ${module.observe.words.map(w => `<div class="wtile ${w.cls}"><span class="w-text">${esc(w.text)}</span>${w.role ? `<span class="w-badge">${esc(w.role)}</span>` : ''}</div>`).join('')}
             </div>
           </div>
-          ${module.fourth?'<div id="g4Workshop"></div>':`<div class="coach-bar"><p class="coach-text">${esc(module.observe.note)}</p></div>`}
+          ${module.lessonData?'<div id="g4Workshop"></div>':`<div class="coach-bar"><p class="coach-text">${esc(module.observe.note)}</p></div>`}
           <div class="stage-controls"><button type="button" class="btn primary block" id="goNextSt">أكتشف التغيّر ←</button></div>
         </div>`;
-      if(module.fourth) disposeStage=mountWorkshop(body.querySelector('#g4Workshop'),module.fourth,draft);
+      if(module.lessonData) disposeStage=mountWorkshop(body.querySelector('#g4Workshop'),module.lessonData,draft);
       body.querySelector('#goNextSt').addEventListener('click', () => { stageIdx = 1; stepIdx = 0; paint(); });
     }
 
@@ -579,7 +579,7 @@ export function mountLessonPlayer(root, { module, records, canonicalLesson, save
       else if (a.type === 'root') renderRootWidgetV2(mount);
       else if (a.type === 'match') renderMatchWidgetV2(mount);
       else if (a.type === 'sequence') renderSequenceWidget(mount);
-      if(module.fourth){
+      if(module.lessonData){
         const lab=document.createElement('div');
         mount.append(lab);
         disposeStage=mountIrab(lab,canonicalLesson.id,settings);

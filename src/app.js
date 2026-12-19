@@ -185,6 +185,7 @@ function renderCurriculum(parts) {
       <div class="breadcrumb"><a href="#curriculum">المنهاج</a> / <span>${esc(grade.label)}</span></div>
       <p class="muted" style="margin-bottom:10px">${esc(grade.focus)}</p>
       ${gId==='g4'?'<a class="btn primary block g4-heading" href="#labs/irab">كلّ دروس الرابعة في مختبر الإعراب ←</a>':''}
+      ${gId==='g5'?'<a class="btn primary block g4-heading" href="#labs/irab/g5">كلّ دروس الخامسة في مختبر الإعراب ←</a>':''}
       <div class="grade-list">
         ${units.map(u => {
           const uLessons = data.lessons.filter(l => l.unitRef === u.id);
@@ -291,7 +292,7 @@ function renderLesson(lessonId) {
   const playerSlot = document.createElement('div');
   const metaSlot = document.createElement('div');
   mainEl.innerHTML = `<div class="breadcrumb"><a href="#curriculum/${esc(unit.gradeRef)}">${esc(grade.label)}</a> / <a href="#curriculum/${esc(unit.gradeRef)}/${esc(rec.unitRef)}">${esc(unit.label)}</a> / <span>${esc(strand.label)}</span></div>`;
-  if (mod?.fourth) {
+  if (mod?.lessonData) {
     mainEl.insertAdjacentHTML('beforeend', `<a class="btn block g4-heading" href="#labs/irab/${esc(lessonId)}">مختبر الإعراب · حلّل كلمات الدرس ←</a>`);
     playerSlot.className = 'g4-player';
   }
@@ -348,18 +349,21 @@ function renderLesson(lessonId) {
 function renderLabs(sub = 'menu', id) {
   setActiveTab('labs');
   if (sub === 'irab') {
-    const lesson = id?.startsWith('g4.') && data.R[id]?.kind === 'lesson' ? data.R[id] : null;
+    const fifth = id==='g5' || id?.startsWith('g5.');
+    const year = fifth ? 'الخامسة' : 'الرابعة';
+    const indexHash = fifth ? '#labs/irab/g5' : '#labs/irab';
+    const lesson = (id?.startsWith('g4.') || id?.startsWith('g5.')) && data.R[id]?.kind === 'lesson' ? data.R[id] : null;
     if (lesson) {
-      setHeader({title: lesson.label, sub: 'مختبر الإعراب · الرابعة', backHash:'#labs/irab'});
-      mainEl.innerHTML = `<div class="chip-row g4-heading"><a class="btn sm" href="#labs/irab">كلّ دروس الرابعة</a>
+      setHeader({title: lesson.label, sub: 'مختبر الإعراب · '+year, backHash:indexHash});
+      mainEl.innerHTML = `<div class="chip-row g4-heading"><a class="btn sm" href="${indexHash}">كلّ دروس ${year}</a>
         <a class="btn sm primary" href="#lesson/${esc(id)}">الشرح والتدريب ←</a></div>
         <h1>${esc(lesson.label)}</h1><p class="muted">${esc(data.R[lesson.unitRef].label)} · ${esc(data.R[lesson.strandRef].label)} · مثال تدريبي</p>
         <div id="labMount"></div>`;
       cleanupActive=mountIrab(mainEl.querySelector('#labMount'),id,state.settings);
     } else {
-      setHeader({ title: 'مختبر الإعراب', sub: 'دروس السنة الرابعة', backHash: '#labs' });
+      setHeader({ title: 'مختبر الإعراب', sub: 'دروس السنة '+year, backHash: '#labs' });
       mainEl.innerHTML = '<div id="gradeLab"></div><details class="info-box"><summary>تمارين إضافية · التلميذ والتلميذان وواجبات</summary><div id="labMount"></div></details>';
-      mountIndex(mainEl.querySelector('#gradeLab'),data,state.lessons);
+      mountIndex(mainEl.querySelector('#gradeLab'),data,state.lessons,fifth?'g5':'g4');
       renderSkeletonWidget(mainEl.querySelector('#labMount'), 'tilmidh');
     }
     return;
@@ -412,6 +416,7 @@ function renderLabs(sub = 'menu', id) {
   mainEl.innerHTML = `
     <div class="grid-2">
       <a class="nav-card" href="#labs/irab"><span class="nc-badge" style="background:#1565c0">🔍</span><span class="nc-body"><strong>مختبر الإعراب · السنة الرابعة</strong><small>اختر الدرس ثم حلّل كلّ كلمة خطوة بخطوة</small></span></a>
+      <a class="nav-card" href="#labs/irab/g5"><span class="nc-badge" style="background:#a65f06">🔍</span><span class="nc-body"><strong>مختبر الإعراب · السنة الخامسة</strong><small>اختر الدرس ثم حلّل كلّ كلمة خطوة بخطوة</small></span></a>
       <a class="nav-card" href="#labs/playground"><span class="nc-badge" style="background:#6b41b3">🧪</span><span class="nc-body"><strong>مختبر الجمل والنسخ</strong><small>كان وإنّ · مفرد ومثنى وجمع · تراجع وإعادة</small></span></a>
       <a class="nav-card" href="#labs/ambiguity"><span class="nc-badge" style="background:#a65f06">🌳</span><span class="nc-body"><strong>مختبر الغموض («كتب»)</strong><small>كيف يحسم السياق القراءة دون تخمين</small></span></a>
       <a class="nav-card" href="#labs/early"><span class="nc-badge" style="background:#127d5a">🔤</span><span class="nc-body"><strong>الحروف والصغار (س1–س2)</strong><small>المدود · مواضع الحرف · الشمسية والقمرية</small></span></a>

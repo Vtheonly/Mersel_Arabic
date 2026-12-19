@@ -14,8 +14,9 @@ const coach = {
   spelling:'أفسّر طريقة الكتابة ثم أختار الرسم المناسب.'
 };
 
-export function addFourthYear(registry) {
-  for (const id of Object.keys(content)) {
+import {content as fifth} from '../grade5/content.js';
+export function addUpperYears(registry) {
+  for (const id of Object.keys({...content,...fifth})) {
     const data = analyse(id);
     const {title,sentence,words,note,question,answer,other} = data;
     const strand = id.split('.')[2];
@@ -27,7 +28,9 @@ export function addFourthYear(registry) {
     const seed = parseInt(id.slice(-4),16);
     const quiz = [{q:question,opts:seed%2 ? [answer,other] : [other,answer],ans:answer,
       ok:'أحسنت! '+answer,bad:note}];
-    const focus = words.findLast(w=>w.state !== 'مبنيّ') || words[0];
+    const target = id.startsWith('g5.') && strand==='syntax' &&
+      words.find(w=>['مجزوم','منصوب'].includes(w.state) && w.role.includes('فعل') || /نائب فاعل|معطوف|فاعل|مستثنى|مفعول مطلق/.test(w.role) && /حذف|الألف|الواو/.test(w.mark));
+    const focus = target || words.findLast(w=>w.state !== 'مبنيّ') || words[0];
     fieldsFor(focus,seed).forEach(({label,options,answer}) => quiz.push({
       q:label+' لكلمة «'+focus.text+'» في «'+sentence+'»؟',
       ans:answer,opts:options,ok:focus.reason,bad:answer+' · '+focus.reason
@@ -36,10 +39,10 @@ export function addFourthYear(registry) {
       q:'ما موقع «'+word.text+'»؟',look:word.role+' · '+word.state,
       words:words.map((w,j)=>({...w,role:j<=i?w.role:'',cls:j===i?w.cls+' spotlight':j<i?w.cls:'dim'})),
       loupe:{glyph:word.text,title:word.mark,desc:word.state+' · '+word.role},
-      explain:word.reason,why:word.text+' — '+word.role+'، '+word.state+'، وعلامة '+(word.state==='مبنيّ'?'بنائه ':'إعرابه ')+word.mark+'.'
+      explain:word.reason,why:word.text+' — '+word.role+'، '+word.state+'، وعلامة '+(word.state==='مبنيّ'?'بنائه ':'إعرابه ')+word.mark+'. '+word.reason
     }));
     const module = {
-      id, title,canonicalIds:[id],status:'ready-review',duration:'٦ دقائق',fourth:data,
+      id, title,canonicalIds:[id],status:'ready-review',duration:'٦ دقائق',lessonData:data,
       objective:coach[strand],
       observe:{prompt:'مثال تدريبي من إعدادنا',words:words.map(w=>({text:w.text,cls:''})),note},
       discover, understand:{rule:note,compare:words.map(w=>({title:w.role,big:w.text,detail:w.state+' · '+w.mark,cls:'var(--brand)'}))},
@@ -54,7 +57,7 @@ export function addFourthYear(registry) {
       }));
       module.discover.unshift(...scenes);
     }
-    if (previous && previous.id !== 'root') {
+    if (id.startsWith('g4.') && previous && previous.id !== 'root') {
       module.discover = previous.id==='past' ? [...previous.discover,...module.discover] :
         [...module.discover,...previous.discover];
       module.understand = {rule:note,compare:[...previous.understand.compare,...module.understand.compare]};

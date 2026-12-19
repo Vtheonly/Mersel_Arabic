@@ -35,7 +35,7 @@ export function buildSearchIndex(curriculum, findModuleFn, getCoverageFn) {
     const tags = (lesson.tagRefs || []).map(t => R[t]?.label || t);
     const ops = (lesson.operationRefs || []).map(o => R[o]?.label || o);
     const unitAliases = unit.aliases || [];
-    const variants = variantsByLesson.get(lesson.id) || [];
+    const variants = curriculum.variantsByLesson?.get(lesson.id)?.map(v=>v.label) ?? variantsByLesson.get(lesson.id) ?? [];
     const mod = findModuleFn(lesson.id);
     const cov = getCoverageFn ? getCoverageFn(lesson.id) : null;
 

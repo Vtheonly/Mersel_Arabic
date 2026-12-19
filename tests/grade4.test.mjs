@@ -33,7 +33,7 @@ test('Every fourth-year entry has an authored lesson, word analyses and a scored
 test('Every oral, syntax, spelling and morphology topic has three comparison frames',()=>{
   for(const [id] of Object.entries(content)){
     if(!/\.(oral|syntax|spelling|morphology)\./.test(id))continue;
-    const frames=lookup(id).fourth.frames;
+    const frames=lookup(id).lessonData.frames;
     assert.equal(frames?.length,3,id);
     for(const frame of frames) assert(frame.length===2 && frame.every(Boolean),id);
   }

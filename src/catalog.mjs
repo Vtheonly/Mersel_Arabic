@@ -63,6 +63,14 @@ export async function loadCurriculum(partsBase = './data/parts') {
     }
   }
 
+  // Preserve stable curriculum IDs across editions.
+  for (const [id,label] of [
+    ['g5.u01.reading.495a220718f2','علّمتني الحياة'],
+    ['g5.u05.reading.e7341386ad65','أحسن الأطباء: عصير الخضروات والفاكهة']
+  ]) {
+    const variants=variantsByLesson.get(id)||[];
+    if(R[id]&&!variants.some(v=>v.label===label)) variantsByLesson.set(id,[...variants,{label}]);
+  }
   const prereqsByTag = new Map();
   const nextByTag = new Map();
   for (const [id, r] of Object.entries(R)) {

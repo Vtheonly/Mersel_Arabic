@@ -5,14 +5,19 @@ import {normalizeArabicSearch as normalize} from '../engine/arabic-normalize.js'
 const esc = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const button = (attr,label,active=false) => `<button type="button" class="btn sm ${active?'active':''}" ${attr}>${esc(label)}</button>`;
 
-export function mountIndex(root,data,progress) {
-  const lessons=data.lessons.filter(l=>l.id.startsWith('g4.'));
-  const units=data.unitsByGrade.get('g4');
+export function mountIndex(root,data,progress,grade='g4') {
+  const year=grade==='g5'?'الخامسة':'الرابعة';
+  const lessons=data.lessons.filter(l=>l.id.startsWith(grade+'.'));
+  const units=data.unitsByGrade.get(grade);
   const strands=data.strands.filter(s=>lessons.some(l=>l.strandRef===s.id));
   const options=items=>items.map(item=>`<option value="${item.id}">${esc(item.label)}</option>`).join('');
-  root.innerHTML=`<div class="card g4-filter"><h1>إعراب السنة الرابعة</h1>
+  root.innerHTML=`<div class="card g4-filter"><div class="chip-row">
+    <a class="btn sm ${grade==='g4'?'primary':''}" href="#labs/irab">الرابعة</a>
+    <a class="btn sm ${grade==='g5'?'primary':''}" href="#labs/irab/g5">الخامسة</a></div>
+    <h1>إعراب السنة ${year}</h1>
+    ${grade==='g5'?'<details><summary>عن الدروس والنصوص</summary>نتّبع مخطّطات سبتمبر ٢٠٢٢ ودليل الأستاذ للسنة الخامسة ابتدائي. النصوص والأمثلة تدريبية من إعدادنا، وقد تختلف بعض العناوين بين المراجع.</details>':''}
     <p>اختر درسًا، ثم اضغط على أيّ كلمة في مثاله لتكتشف إعرابها وتتدرّب عليه.</p>
-    <input type="search" aria-label="البحث في دروس الرابعة" placeholder="ابحث عن درس أو كلمة…">
+    <input type="search" aria-label="البحث في دروس ${year}" placeholder="ابحث عن درس أو كلمة…">
     <div><select aria-label="المقطع"><option value="">كل المقاطع</option>${options(units)}</select>
     <select aria-label="المجال"><option value="">كل المجالات</option>${options(strands)}</select></div>
     <strong role="status"></strong></div><div class="g4-index"></div>`;
@@ -21,7 +26,7 @@ export function mountIndex(root,data,progress) {
   const paint=()=>{
     const term=normalize(search.value);
     const list=lessons.filter(l=>(!unit.value||unit.value===l.unitRef)&&(!strand.value||strand.value===l.strandRef)
-      &&normalize([l.label,analyse(l.id).sentence,data.R[l.strandRef].label,data.R[l.unitRef].label].join(' ')).includes(term));
+      &&normalize([l.label,...(data.variantsByLesson.get(l.id)||[]).map(v=>v.label),analyse(l.id).sentence,data.R[l.strandRef].label,data.R[l.unitRef].label].join(' ')).includes(term));
     root.querySelector('[role=status]').textContent=list.length+' من '+lessons.length+' درسًا';
     root.lastElementChild.innerHTML=units.map(u=>{
       const selected=list.filter(l=>l.unitRef===u.id);

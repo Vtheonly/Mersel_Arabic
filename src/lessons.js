@@ -727,5 +727,5 @@ INTERACTIVE_LESSONS.five_verbs.discover.push(
     explain:'هنا حُذفت الياء لأنّ الفعل معتلّ الآخر. بقيت الكسرة دليلاً عليها.' }
 );
 
-import { addFourthYear } from './grade4/modules.js';
-addFourthYear(INTERACTIVE_LESSONS);
+import { addUpperYears } from './grade4/modules.js';
+addUpperYears(INTERACTIVE_LESSONS);
