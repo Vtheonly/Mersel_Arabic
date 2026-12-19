@@ -1,6 +1,6 @@
 import {createServer} from 'node:http'
 import {readFile} from 'node:fs/promises'
-const types={html:'text/html',css:'text/css',mjs:'text/javascript',js:'text/javascript',svg:'image/svg+xml',json:'application/json'}
+const types={html:'text/html',css:'text/css',mjs:'text/javascript',js:'text/javascript',svg:'image/svg+xml',json:'application/json',webmanifest:'application/manifest+json'}
 const port=Number(process.env.PORT||4173)
 createServer(async (req,res)=>{
   const path=new URL(req.url,'http://localhost').pathname.slice(1)||'index.html'
