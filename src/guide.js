@@ -95,3 +95,40 @@ export function mountGuide(root,data,settings){
  };
  draw();
 }
+
+// Reuse exactly the examples from the walkthrough in a guided practice round.
+export function mountApplication(root,data){
+ const family=familyQuiz(data.title);
+ const frames=data.frames;
+ const matching=frames&&!family.length;
+ const items=family.length?family:matching?frames.map(([label,answer])=>({
+   q:'أيّ مثال عرضناه في خطوة «'+label+'»؟',ans:answer,opts:frames.map(f=>f[1]),ok:label+' · '+answer
+ })):data.words.map((w,i)=>({
+   q:'أعد بناء جملة الدرس. اختر الكلمة رقم '+(i+1)+' · '+w.role,
+   ans:w.text,opts:data.words.map(v=>v.text),ok:w.reason
+ }));
+ let i=0,choice='';
+ function draw(){
+   const item=items[i],right=choice===item.ans;
+   const order=[...new Set(item.opts)];
+   const shift=(parseInt(data.id.slice(-2),16)+i*2+1)%order.length;
+   order.push(...order.splice(0,shift));
+   const assembled=!family.length&&!matching?items.slice(0,i+Number(right)).map(v=>v.ans).join(' '):'';
+   root.innerHTML=`<div class="guided-round">
+    <h3>من الشرح إلى التطبيق · ${i+1} / ${items.length}</h3>
+    <p>${escape(item.q)}</p>
+    ${assembled?`<b>${escape(assembled)}</b>`:''}
+    <div class="chip-row">${order.map((o,j)=>`<button class="btn sm" data-pick="${j}" aria-pressed="${o===choice}">${escape(o)}</button>`).join('')}</div>
+    <p role="status">${!choice?'':right?'✓ '+escape(item.ok):'حاول مجدّدًا. '+escape(family.length?rule(familyFor(data.title)[i]):matching?data.note:data.words[i].reason)}</p>
+    ${right?`<button class="btn sm primary" data-advance>${i===items.length-1?'أحسنت! أعد التدريب':'التالي ←'}</button>`:''}
+   </div>`;
+   root.onclick=e=>{
+     const b=e.target.closest('button');
+     if(!b)return;
+     if(b.dataset.pick!=null)choice=order[Number(b.dataset.pick)];
+     else if(right){i=(i+1)%items.length;choice='';}
+     draw();
+   };
+ }
+ draw();
+}

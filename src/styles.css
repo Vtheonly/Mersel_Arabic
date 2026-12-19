@@ -765,3 +765,7 @@ details.info-box[open] summary { margin-bottom: 8px; }
  .lesson-guide:not(.still) .guide-scene > b,.lesson-guide:not(.still) .lit {animation:guideEnter .45s ease-out both}
  @keyframes guideEnter {from {transform:translateY(-9px) scale(.94);opacity:.35}to{transform:translateY(0) scale(1);opacity:1}}
 }
+.guided-round {padding:12px;border-radius:14px;background:#f0f6fe;margin-block:12px;line-height:1.85;overflow-wrap:anywhere}
+.guided-round h3 {font-size:1rem;color:#264d74}
+.guided-round p,.guided-round b {display:block;margin-block:8px}
+.guided-round [aria-pressed=true] {background:#d1e6fd;color:#133659}

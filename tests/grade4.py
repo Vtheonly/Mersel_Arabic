@@ -86,6 +86,15 @@ with sync_playwright() as p:
             if(document.documentElement.scrollWidth>innerWidth)throw Error('Lesson width '+id);
             q('[data-st="3"]').click();
             if(!q('.g4-lab')||!q('#stageBody details .lesson-guide'))throw Error(id);
+            const prompts=expected?module.quiz.slice(-expected).map(q=>q.ans):
+              module.lessonData.frames?.map(f=>f[1])||words.map(w=>w.text);
+            for(const answer of prompts){
+              const pick=all('[data-pick]').find(b=>b.textContent===answer);
+              if(!pick)throw Error('No choice '+id);
+              pick.click();
+              if(!q('[data-advance]'))throw Error('No explanation '+id);
+              q('[data-advance]').click();
+            }
             if(expected){
               if(all('[data-tg]').length!==20)throw Error('missing controls '+id);
               for(let i=1;i<=19;i++){

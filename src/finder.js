@@ -2,7 +2,9 @@ import {buildSearchIndex,searchCurriculum} from './engine/search-engine.js';
 
 // Keep the current lesson mounted while browsing results, including drafts and answers.
 export function mountFinder(main,data,lookup,card,esc){
-  let index;
+  let index,activeHash;
+  // A pupil can type after the URL changes but before hashchange fires.
+  function rememberPage(){ activeHash=location.hash; }
   const root=document.createElement('section');
   root.className='finder';
   root.setAttribute('role','search');
@@ -40,6 +42,7 @@ export function mountFinder(main,data,lookup,card,esc){
     main.hidden=false;
   }
   function search(){
+    rememberPage();
     if(!input.value.trim()&&!grade.value&&!unit.value&&!strand.value){
       main.hidden=false;results.hidden=true;results.replaceChildren();return;
     }
@@ -79,9 +82,10 @@ export function mountFinder(main,data,lookup,card,esc){
     search();
   };
   strand.onchange=search;
-  toggle.onclick=()=>expand(panel.hidden);
+  toggle.onclick=()=>{rememberPage();expand(panel.hidden);};
   q('#clearFind').onclick=close;
   root.onkeydown=e=>{if(e.key==='Escape'){close();input.focus();}};
   results.onclick=e=>{if(e.target.closest('a')?.hash===location.hash)close();};
-  return close;
+  close();
+  return ()=>{if(activeHash!==location.hash)close();activeHash=location.hash;};
 }

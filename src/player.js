@@ -1,4 +1,4 @@
-import {governors,mountGuide} from './guide.js';
+import {governors,mountGuide,mountApplication} from './guide.js';
 import {mountIrab, mountWorkshop} from './grade4/lab.js';
 import { renderActivePassiveLab, renderPrepPhraseLab, renderFiveVerbsMoodLab, renderRootWidgetV2, renderMatchWidgetV2 } from './visualizations/domain-labs.js';
 import { PAST_PRONOUNS } from './lessons.js';
@@ -594,6 +594,9 @@ export function mountLessonPlayer(root, { module, records, canonicalLesson, save
         help.innerHTML='<summary>كيف أطبّق؟ أراجع الشرح خطوةً خطوة</summary><div></div>';
         mount.before(help);
         mountGuide(help.lastElementChild,module.lessonData,settings);
+        const round=document.createElement("div");
+        mount.before(round);
+        mountApplication(round,module.lessonData);
         const lab=document.createElement('div');
         mount.append(lab);
         disposeStage=mountIrab(lab,canonicalLesson.id,settings);
