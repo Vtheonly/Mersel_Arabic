@@ -1,4 +1,4 @@
-import { renderListeningLab, renderGuidedCompositionLab, renderSpellingPhoneticsLab } from '../visualizations/domain-labs.js';
+import { renderMatchWidgetV2, renderListeningLab, renderGuidedCompositionLab, renderSpellingPhoneticsLab } from '../visualizations/domain-labs.js';
 import { ARABIC_LETTERS } from './letter-pairs-data.js';
 import { esc } from '../player.js';
 
@@ -35,6 +35,7 @@ export function sceneFor(lesson, R) {
 export function mountPractice(root, lesson, R, animation) {
   const scene = sceneFor(lesson, R);
   const strand = lesson.strandRef;
+  if (animation.pairs) return renderMatchWidgetV2(root, animation.pairs);
   if (scene && ['strand.reading','strand.listening','strand.recitation'].includes(strand)) {
     return renderListeningLab(root, scene);
   }

@@ -63,7 +63,7 @@ export function buildSearchIndex(curriculum, findModuleFn, getCoverageFn) {
       unitLabel: unit.label,
       strandId: lesson.strandRef,
       strandLabel: strand.label,
-      coverageStatus: cov?.status || (mod ? 'ready-review' : 'interactive-missing'),
+      coverageStatus: cov?.status || (mod ? 'ready-review' : 'guided-practice'),
       moduleTitle: mod?.title || null,
       exactTitle: lesson.label.trim(),
       plainTitle: stripDiacritics(lesson.label),

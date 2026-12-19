@@ -303,7 +303,7 @@ export function renderGuidedCompositionLab(container, { prompt, bank, target, ex
   let fb = '';
 
   function paint() {
-    const text = built.join(' ').replace(/ ( [.!؟]|[.!؟])/g, '$1');
+    const text = built.join(' ').replace(/ ([.!؟])/g, '$1');
     container.innerHTML = `
       <div class="widget-box">
         <p style="font-weight:700;margin-bottom:8px">${esc(prompt)}</p>
@@ -397,7 +397,7 @@ export function renderMatchWidgetV2(container, pairs = [
       if (!selL) { msg = 'ابدأ باختيار كلمة من العمود الأيمن.'; paint(); return; }
       const hit = pairs.find(p => p[0] === selL && p[1] === b.dataset.mr);
       if (hit) { solvedL.add(hit[0]); solvedR.add(hit[1]); msg = `✅ أحسنت! (${hit[0]} / ${hit[1]}: ${hit[2]})`; selL = null; }
-      else { msg = '💡 ليست مطابقة. فكّر في المعنى (ترادف أم تضاد؟).'; }
+      else { msg = '💡 ليست مطابقة. فكّر في العلاقة بين البطاقتين..'; }
       paint();
     }));
     container.querySelector('#mReset')?.addEventListener('click', () => {

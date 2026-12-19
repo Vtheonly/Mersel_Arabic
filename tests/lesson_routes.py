@@ -50,5 +50,17 @@ with sync_playwright() as pw:
         assert page.locator("#aPlayBtn").is_hidden()
         page.click("#aNext")
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    def apply_lesson(cid):
+        page.evaluate("""id=>new Promise(resolve=>{window.addEventListener('hashchange',()=>resolve(true),{once:true}); location.hash='#lesson/'+id})""",cid)
+        page.click('[data-st="3"]')
+
+    apply_lesson('g5.u03.syntax.3ad991c5c2a3')
+    for _ in range(3):
+        page.click('#apNext')
+    assert 'نائب فاعل' in page.inner_text('#applyMount')
+    apply_lesson('g5.u03.syntax.5bae5e7a56f5')
+    page.click('[data-fv="5"]')
+    page.click('[data-fg="lam"]')
+    assert 'لَمْ يَرْمِ' == page.inner_text('#applyMount .conj-phrase')
     assert not errors, errors[:3]
     browser.close()

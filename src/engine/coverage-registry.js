@@ -1,5 +1,10 @@
 import { resolveLessonAnimation } from './lesson-animator.js';
 
+const expectedActivities = {
+  passive:'active-passive', prep:'prep-phrase', five_verbs:'five-verbs-mood',
+  synonyms:'match', root:'root', present:'contrast', plural:'contrast', change:'contrast'
+};
+
 export function evaluateCoverage(curriculum, interactiveLessons) {
   const mapById = new Map();
   const duplicates = [];
@@ -15,7 +20,9 @@ export function evaluateCoverage(curriculum, interactiveLessons) {
     const entry = mapById.get(lesson.id);
     const mod = entry?.mod || null;
     const source = mod ? 'curated-custom' : resolveLessonAnimation(lesson, curriculum.R).source;
-    const mismatch = mod && (!mod.apply?.type || !mod.quiz?.length || !mod.discover?.length)
+    const expected = expectedActivities[entry?.modKey];
+    const mismatch = expected && mod.apply?.type !== expected ? 'Expected ' + expected :
+      mod && (!mod.apply?.type || !mod.quiz?.length || !mod.discover?.length)
       ? 'Incomplete player' : null;
     const checks = {
       hasInteractiveDef: Boolean(mod),

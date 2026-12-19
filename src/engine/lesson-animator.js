@@ -1,6 +1,6 @@
 import { createStepController, mountArcSync } from './animation-controller.js';
 import { buildLetterPairAnimation } from './letter-pairs-data.js';
-import { CONCEPT_ANIMATIONS, buildStrandAnimation } from './concept-animations.js';
+import { CONCEPT_ANIMATIONS, buildStrandAnimation, vocabularyFor, exampleFor } from './concept-animations.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -20,6 +20,8 @@ export function resolveLessonAnimation(canonicalLesson, R) {
     if (pair) return pair;
   }
 
+  const specific = vocabularyFor(canonicalLesson) || exampleFor(canonicalLesson);
+  if (specific) return specific;
   // 2) Concept-driven animations (all 62 canonical tags in core.json)
   const tagSteps = [];
   const matchedTags = [];

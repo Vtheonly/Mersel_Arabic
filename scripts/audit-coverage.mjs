@@ -35,6 +35,7 @@ const { summary, rows } = evaluateCoverage({ R, lessons }, INTERACTIVE_LESSONS);
 // Verify every asset listed in sw.js exists on disk so cache.addAll() never aborts.
 const swSrc = await fs.readFile(path.join(ROOT, 'sw.js'), 'utf8');
 const assetMatches = [...swSrc.matchAll(/'(\.\/[^']+)'/g)].map(m => m[1]);
+for (const {file} of manifest.files) assetMatches.push('./data/' + file);
 const missingSwAssets = [];
 for (const rel of assetMatches) {
   if (rel === './') continue;
@@ -51,6 +52,6 @@ await fs.writeFile(
 console.log('Coverage:', summary);
 console.log('Manifest mismatches:', hashMismatches.length);
 console.log('Missing SW assets:', missingSwAssets);
-if (summary.brokenRefs.length || summary.duplicates.length || missingSwAssets.length || hashMismatches.length) {
+if (summary.needsPedagogyFix || summary.brokenRefs.length || summary.duplicates.length || missingSwAssets.length || hashMismatches.length) {
   process.exitCode = 1;
 }
