@@ -61,8 +61,13 @@ export function analyse(id) {
     let [role,state,mark,reason] = roles[code];
     if (code === 'J' && text === 'عَنِ') reason += ' حُرّكت النون بالكسر عند الوصل.';
     if (code === 'J' && text === 'مِنَ') reason += ' حُرّكت النون بالفتح عند الوصل.';
-    if (code === 'J' && text === 'عَلَى') mark = 'السكون المقدّر';
-    if (code === 'J' && text === 'إِلَى') mark = 'السكون المقدّر';
+    if (code === 'J' && ['عَلَى','إِلَى'].includes(text)) mark = 'السكون المقدّر';
+    if (codes[index+1] === 'D' && code !== 'L') reason += ' وهو مضاف.';
+    if (code === 'E') reason = text + ' ينصب الاسم ويرفع الخبر، ولا محلّ له من الإعراب.';
+    if (code === 'Ma' || code === 'Ke') {
+      role = (code === 'Ma' ? 'اسم ' : 'خبر ') + sentence.split(' ')[0];
+      if (code === 'Ma') reason = 'نصبه الحرف الناسخ بعد أن كان مبتدأ.';
+    }
     if (code === 'Vt' && text === 'أَهْدَتِ') {
       mark = 'الفتح المقدّر';
       reason = 'الألف محذوفة لالتقاء الساكنين، والتاء للتأنيث حُرّكت بالكسر عند الوصل.';

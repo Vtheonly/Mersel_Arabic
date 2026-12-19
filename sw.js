@@ -5,6 +5,7 @@ const VERSION = `${PREFIX}v6`;
 const ASSETS = [
   './src/grade4/analysis.js',
   './src/grade4/content.js',
+  './src/grade4/contrasts.js',
   './src/grade4/lab.js',
   './src/grade4/modules.js',
   './src/engine/animation-controller.js',

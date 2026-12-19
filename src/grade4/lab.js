@@ -1,3 +1,4 @@
+import {framesFor} from './contrasts.js';
 import {analyse, fieldsFor, labels} from './analysis.js';
 import {normalizeArabicSearch as normalize} from '../engine/arabic-normalize.js';
 
@@ -36,7 +37,9 @@ export function mountIndex(root,data,progress) {
 }
 
 export function mountIrab(root,id,settings) {
-  const {words}=analyse(id);
+  const {words,title}=analyse(id);
+  const frames=framesFor(id,title);
+  let frame=0;
   const answers=words.map(()=>({picks:[],checked:false}));
   let index=0, step=0, timer;
   const stop=()=>{clearTimeout(timer);timer=null;};
@@ -48,6 +51,11 @@ export function mountIrab(root,id,settings) {
     const solved=fields.every((f,i)=>f.answer===current.picks[i]);
     const values=[word.role,word.state,word.mark];
     root.innerHTML=`<section class="card g4-lab">
+      ${frames?`<div class="g4-compare">
+        <h3>أقارن الأمثلة</h3>
+        <div class="chip-row">${frames.map(([label],i)=>button('data-frame="'+i+'" aria-pressed="'+(frame===i)+'"',label,frame===i)).join('')}</div>
+        <div class="g4-example" aria-live="polite">${esc(frames[frame][1])}</div>
+        </div>`:''}
       <h2>أفكّك الجملة</h2><p class="muted">اختر كلمة ثم اكشف التحليل خطوةً خطوة أو جرّب بنفسك.</p>
       <div class="g4-sentence">${words.map((w,i)=>button('data-token="'+i+'" aria-pressed="'+(i===index)+'"',w.text,i===index)).join('')}</div>
       <div class="g4-steps" aria-live="polite">${labels.map((label,i)=>`<div class="${i<step?'revealed':''}"><small>${label}</small><strong>${i<step?values[i]:'؟'}</strong></div>`).join('')}</div>
@@ -71,6 +79,17 @@ export function mountIrab(root,id,settings) {
     root.onclick=e=>{
       const b=e.target.closest('button');
       if(!b) return;
+      if(b.dataset.frame!=null){
+        frame=Number(b.dataset.frame);
+        root.querySelectorAll('[data-frame]').forEach((btn,i)=>{
+          btn.classList.toggle('active',frame===i);
+          btn.setAttribute('aria-pressed',String(frame===i));
+        });
+        const example=root.querySelector('.g4-example');
+        example.textContent=frames[frame][1];
+        if (!reduced()) example.animate([{opacity:0.35,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:380*Number(settings.speed||1)});
+        return;
+      }
       const {token,act,field,option}=b.dataset;
       const running=Boolean(timer);
       stop();

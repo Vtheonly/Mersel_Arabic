@@ -23,6 +23,7 @@ with sync_playwright() as p:
     for start in range(0,len(ids),12):
         page.evaluate("""async ids=>{
           const {analyse}=await import('/src/grade4/analysis.js');
+          const {findInteractiveLessonForCanonicalId:lookup}=await import('/src/lessons.js');
           const q=s=>document.querySelector(s);
           const all=s=>[...document.querySelectorAll(s)];
           const route=hash=>{
@@ -32,6 +33,13 @@ with sync_playwright() as p:
           for(const id of ids){
             const {words}=analyse(id);
             route('#labs/irab/'+id);
+            const module=lookup(id);
+            if(module.fourth.frames){
+              module.fourth.frames.forEach(([,text],i)=>{
+                q('[data-frame="'+i+'"]').click();
+                if(q('.g4-example').textContent!==text)throw Error('Comparison '+id);
+              });
+            }
             if(all('[data-token]').length!==words.length)throw Error(id);
             for(const [index,w] of words.entries()){
               all('[data-token]')[index].click();
@@ -39,6 +47,11 @@ with sync_playwright() as p:
               for(let i=0;i<3;i++)q('[data-act=next]').click();
               if(all('.revealed strong').some((node,i)=>node.textContent!==answers[i])||!q('.g4-proof'))throw Error(id);
               q('[data-act=try]').click();
+              if(index===0){
+                answers.forEach((a,i)=>all('[data-field="'+i+'"]').find(n=>i===1?n.textContent!==a:n.textContent===a).click());
+                q('[data-act=check]').click();
+                if(all('.skel-opt.ok').length!==2 || all('.skel-opt.bad').length!==1) throw Error('Partial feedback '+id);
+              }
               answers.forEach((a,i)=>all('[data-field="'+i+'"]').find(n=>n.textContent===a).click());
               q('[data-act=check]').click();
               if(!q('.g4-try .ok')||!q('.fb-box.ok'))throw Error(id+w.text);
@@ -52,8 +65,22 @@ with sync_playwright() as p:
             if(document.documentElement.scrollWidth>innerWidth)throw Error('Lesson width '+id);
             q('[data-st="3"]').click();
             if(!q('.g4-lab'))throw Error(id);
+            q('#goQuiz').click();
+            module.quiz.forEach((question,i)=>{
+              all('[data-qi="'+i+'"]').find(b=>b.textContent===question.ans).click();
+            });
+            if(q('#checkQuizBtn').disabled)throw Error('Quiz '+id);
+            q('#checkQuizBtn').click();
+            for(let retry=0; retry<200&&!q('#goMasterBtn');retry++)await new Promise(r=>setTimeout(r,10));
+            if(all('.fb-box.ok').length!==module.quiz.length)throw Error('Scoring '+id);
+            q('#goMasterBtn').click();
+            if(!q('#stageBody').textContent.includes('100%'))throw Error('Mastery '+id);
           }
         }""",ids[start:start+12])
         assert not errors,errors[:2]
+    page.reload(wait_until='networkidle')
+    page.evaluate("location.hash='#labs/irab'")
+    page.wait_for_selector('.g4-link')
+    assert page.locator('.g4-link').filter(has_text='✓').count()==154
     print('Verified 154 offline lessons and 410 selectable words')
     browser.close()

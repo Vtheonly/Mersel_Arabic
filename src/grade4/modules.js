@@ -1,3 +1,4 @@
+import {framesFor} from './contrasts.js';
 import {content} from './content.js';
 import {analyse, fieldsFor} from './analysis.js';
 
@@ -19,6 +20,8 @@ export function addFourthYear(registry) {
     const {title,sentence,words,note,question,answer,other} = data;
     const strand = id.split('.')[2];
     const previous = Object.values(registry).find(m=>m.canonicalIds.includes(id));
+    const frames=framesFor(id,title);
+    data.frames=frames;
     // Keep the existing subject-specific lab as an extra activity.
     if (previous) previous.canonicalIds = previous.canonicalIds.filter(cid=>cid!==id);
     const seed = parseInt(id.slice(-4),16);
@@ -40,10 +43,20 @@ export function addFourthYear(registry) {
       objective:coach[strand],
       observe:{prompt:'مثال تدريبي من إعدادنا',words:words.map(w=>({text:w.text,cls:''})),note},
       discover, understand:{rule:note,compare:words.map(w=>({title:w.role,big:w.text,detail:w.state+' · '+w.mark,cls:'var(--brand)'}))},
-      apply: previous?.apply || {type:'irab-four'}, quiz
+      apply: previous?.id==='root' ? {type:'irab-four'} : previous?.apply || {type:'irab-four'}, quiz
     };
-    if (previous) {
-      module.discover = [...previous.discover, ...discover];
+    if (frames) {
+      const scenes = frames.map(([role,text],index)=>({
+        q:title,look:role,explain:index===2?note:'اقرأ المثال ثم لاحظ ما يتغيّر في البطاقة التالية.',
+        words:frames.slice(0,index+1).map(([label,example],j)=>({
+          id:'frame'+j,text:example,role:label,cls:j===index?'role-topic spotlight':'dim'
+        }))
+      }));
+      module.discover.unshift(...scenes);
+    }
+    if (previous && previous.id !== 'root') {
+      module.discover = previous.id==='past' ? [...previous.discover,...module.discover] :
+        [...module.discover,...previous.discover];
       module.understand = {rule:note,compare:[...previous.understand.compare,...module.understand.compare]};
       module.quiz = [...previous.quiz,...quiz.filter(item=>!previous.quiz.some(q=>q.q===item.q))];
       // Preserve the four established conjugation questions and their saved score scale.
