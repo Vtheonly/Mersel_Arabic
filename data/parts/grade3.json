@@ -1,0 +1,4105 @@
+{
+  "dataset": "dz.ar.primary.2022-map",
+  "version": "1.0.0",
+  "records": {
+    "g3": {
+      "kind": "grade",
+      "label": "السنة الثالثة ابتدائي",
+      "number": 3,
+      "focus": "قراءة وسرد منظم وبداية التصنيف الصريح",
+      "sourceRefs": [
+        "src.c1",
+        "src.c6",
+        "src.b1",
+        "src.b2",
+        "src.b6"
+      ],
+      "mode": "guided"
+    },
+    "g3.u01": {
+      "kind": "unit",
+      "label": "القيم الإنسانية",
+      "gradeRef": "g3",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1"
+      ],
+      "stage": "instruction",
+      "cycle": [
+        "اكتشاف",
+        "تطبيق",
+        "إدماج",
+        "تقويم ومعالجة"
+      ],
+      "gaps": []
+    },
+    "g3.u01.reading.8ef9bb806726": {
+      "kind": "lesson",
+      "label": "الأخوان",
+      "unitRef": "g3.u01",
+      "strandRef": "strand.reading",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1",
+        "src.f2"
+      ],
+      "status": "indexed",
+      "tagRefs": [
+        "strand.reading"
+      ],
+      "operationRefs": [
+        "op.read",
+        "op.infer",
+        "op.retrieve"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u01.reading.c4ad662a7a95": {
+      "kind": "lesson",
+      "label": "الوعد هو الوعد",
+      "unitRef": "g3.u01",
+      "strandRef": "strand.reading",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1",
+        "src.f2"
+      ],
+      "status": "review",
+      "tagRefs": [
+        "strand.reading"
+      ],
+      "operationRefs": [
+        "op.read",
+        "op.infer",
+        "op.retrieve"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u01.reading.395a6a15c9b2": {
+      "kind": "lesson",
+      "label": "الفراشة والنملة",
+      "unitRef": "g3.u01",
+      "strandRef": "strand.reading",
+      "order": 3,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1",
+        "src.f2"
+      ],
+      "status": "review",
+      "tagRefs": [
+        "strand.reading"
+      ],
+      "operationRefs": [
+        "op.read",
+        "op.infer",
+        "op.retrieve"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u01.listening.d511b7c58486": {
+      "kind": "lesson",
+      "label": "حول مائدة الطعام",
+      "unitRef": "g3.u01",
+      "strandRef": "strand.listening",
+      "order": 1,
+      "sourceRefs": [
+        "src.c6"
+      ],
+      "status": "indexed",
+      "tagRefs": [
+        "strand.listening"
+      ],
+      "operationRefs": [
+        "op.listen",
+        "op.sequence"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u01.listening.87406a710111": {
+      "kind": "lesson",
+      "label": "ملاكي",
+      "unitRef": "g3.u01",
+      "strandRef": "strand.listening",
+      "order": 2,
+      "sourceRefs": [
+        "src.c6"
+      ],
+      "status": "indexed",
+      "tagRefs": [
+        "strand.listening"
+      ],
+      "operationRefs": [
+        "op.listen",
+        "op.sequence"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u01.listening.3f8af1cfa091": {
+      "kind": "lesson",
+      "label": "الديك المغرور",
+      "unitRef": "g3.u01",
+      "strandRef": "strand.listening",
+      "order": 3,
+      "sourceRefs": [
+        "src.c6"
+      ],
+      "status": "indexed",
+      "tagRefs": [
+        "strand.listening"
+      ],
+      "operationRefs": [
+        "op.listen",
+        "op.sequence"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u01.oral.6f6a6dc755fe": {
+      "kind": "lesson",
+      "label": "جزء وكل وجميع ونصف وربع وبعض",
+      "unitRef": "g3.u01",
+      "strandRef": "strand.oral",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "strand.oral"
+      ],
+      "operationRefs": [
+        "op.retell",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u01.oral.490f859c0dbe": {
+      "kind": "lesson",
+      "label": "الاستدراك بلكن",
+      "unitRef": "g3.u01",
+      "strandRef": "strand.oral",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "strand.oral"
+      ],
+      "operationRefs": [
+        "op.retell",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u01.oral.34a92d61846d": {
+      "kind": "lesson",
+      "label": "الواو والفاء وثم وأو وأم",
+      "unitRef": "g3.u01",
+      "strandRef": "strand.oral",
+      "order": 3,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.link"
+      ],
+      "operationRefs": [
+        "op.retell",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u01.syntax.52ab09847cf8": {
+      "kind": "lesson",
+      "label": "الاسم",
+      "unitRef": "g3.u01",
+      "strandRef": "strand.syntax",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.noun"
+      ],
+      "operationRefs": [
+        "op.identify",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u01.syntax.aeebfd6bd1e6": {
+      "kind": "lesson",
+      "label": "الفعل",
+      "unitRef": "g3.u01",
+      "strandRef": "strand.syntax",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.verb"
+      ],
+      "operationRefs": [
+        "op.identify",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u01.syntax.fdfdf3a01808": {
+      "kind": "lesson",
+      "label": "الحرف",
+      "unitRef": "g3.u01",
+      "strandRef": "strand.syntax",
+      "order": 3,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "strand.syntax"
+      ],
+      "operationRefs": [
+        "op.identify",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u01.morphology.dfe63cf1b997": {
+      "kind": "lesson",
+      "label": "المذكر والمؤنث",
+      "unitRef": "g3.u01",
+      "strandRef": "strand.morphology",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.gender"
+      ],
+      "operationRefs": [
+        "op.transform",
+        "op.identify"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u01.spelling.cb56ff426ce4": {
+      "kind": "lesson",
+      "label": "علامات الوقف",
+      "unitRef": "g3.u01",
+      "strandRef": "strand.spelling",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.sign"
+      ],
+      "operationRefs": [
+        "op.dictate",
+        "op.correct"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u01.spelling.03bc189db527": {
+      "kind": "lesson",
+      "label": "التاء المربوطة في المفرد",
+      "unitRef": "g3.u01",
+      "strandRef": "strand.spelling",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.noun",
+        "tag.number",
+        "tag.ta"
+      ],
+      "operationRefs": [
+        "op.dictate",
+        "op.correct"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u01.vocabulary.b6af1f97240f": {
+      "kind": "lesson",
+      "label": "آداب الأكل والقيم والحشرات",
+      "unitRef": "g3.u01",
+      "strandRef": "strand.vocabulary",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "strand.vocabulary"
+      ],
+      "operationRefs": [
+        "op.match",
+        "op.infer"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u01.recitation.ff68c3f61f9b": {
+      "kind": "lesson",
+      "label": "نشيد الأبوة والطفولة",
+      "unitRef": "g3.u01",
+      "strandRef": "strand.recitation",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "review",
+      "tagRefs": [
+        "strand.recitation"
+      ],
+      "operationRefs": [
+        "op.recite"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u01.recitation.890dcfd8ea03": {
+      "kind": "lesson",
+      "label": "آداب الحديث",
+      "unitRef": "g3.u01",
+      "strandRef": "strand.recitation",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "review",
+      "tagRefs": [
+        "strand.recitation"
+      ],
+      "operationRefs": [
+        "op.recite"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u01.writing.a2fd225fbca5": {
+      "kind": "lesson",
+      "label": "ترتيب أحداث القصة",
+      "unitRef": "g3.u01",
+      "strandRef": "strand.writing",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.story"
+      ],
+      "operationRefs": [
+        "op.compose",
+        "op.sequence"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u01.writing.f411d0a871d1": {
+      "kind": "lesson",
+      "label": "المكان والزمان والشخصيات والمشكلة والحل",
+      "unitRef": "g3.u01",
+      "strandRef": "strand.writing",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.kana"
+      ],
+      "operationRefs": [
+        "op.compose",
+        "op.sequence"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u02": {
+      "kind": "unit",
+      "label": "الحياة الاجتماعية",
+      "gradeRef": "g3",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1"
+      ],
+      "stage": "instruction",
+      "cycle": [
+        "اكتشاف",
+        "تطبيق",
+        "إدماج",
+        "تقويم ومعالجة"
+      ],
+      "gaps": []
+    },
+    "g3.u02.reading.cca9a6ca4a8f": {
+      "kind": "lesson",
+      "label": "العيد",
+      "unitRef": "g3.u02",
+      "strandRef": "strand.reading",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1",
+        "src.f2"
+      ],
+      "status": "indexed",
+      "tagRefs": [
+        "strand.reading"
+      ],
+      "operationRefs": [
+        "op.read",
+        "op.infer",
+        "op.retrieve"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u02.reading.67316ddfc663": {
+      "kind": "lesson",
+      "label": "ختان زهير",
+      "unitRef": "g3.u02",
+      "strandRef": "strand.reading",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1",
+        "src.f2"
+      ],
+      "status": "indexed",
+      "tagRefs": [
+        "strand.reading"
+      ],
+      "operationRefs": [
+        "op.read",
+        "op.infer",
+        "op.retrieve"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u02.reading.b66ba60443c8": {
+      "kind": "lesson",
+      "label": "التاجر والشهر الفضيل",
+      "unitRef": "g3.u02",
+      "strandRef": "strand.reading",
+      "order": 3,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1",
+        "src.f2"
+      ],
+      "status": "indexed",
+      "tagRefs": [
+        "strand.reading"
+      ],
+      "operationRefs": [
+        "op.read",
+        "op.infer",
+        "op.retrieve"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u02.listening.ab1e8d370a44": {
+      "kind": "lesson",
+      "label": "كبش العيد",
+      "unitRef": "g3.u02",
+      "strandRef": "strand.listening",
+      "order": 1,
+      "sourceRefs": [
+        "src.c6"
+      ],
+      "status": "indexed",
+      "tagRefs": [
+        "strand.listening"
+      ],
+      "operationRefs": [
+        "op.listen",
+        "op.sequence"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u02.listening.546fd7fcdca1": {
+      "kind": "lesson",
+      "label": "عرس الجارة",
+      "unitRef": "g3.u02",
+      "strandRef": "strand.listening",
+      "order": 2,
+      "sourceRefs": [
+        "src.c6"
+      ],
+      "status": "indexed",
+      "tagRefs": [
+        "strand.listening"
+      ],
+      "operationRefs": [
+        "op.listen",
+        "op.sequence"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u02.listening.8d956543bd9d": {
+      "kind": "lesson",
+      "label": "عند بائع الحلويات",
+      "unitRef": "g3.u02",
+      "strandRef": "strand.listening",
+      "order": 3,
+      "sourceRefs": [
+        "src.c6"
+      ],
+      "status": "indexed",
+      "tagRefs": [
+        "strand.listening"
+      ],
+      "operationRefs": [
+        "op.listen",
+        "op.sequence"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u02.oral.65fb445c9d61": {
+      "kind": "lesson",
+      "label": "بعدما ولما وعندما",
+      "unitRef": "g3.u02",
+      "strandRef": "strand.oral",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "strand.oral"
+      ],
+      "operationRefs": [
+        "op.retell",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u02.oral.2dd181bab932": {
+      "kind": "lesson",
+      "label": "ظروف المكان",
+      "unitRef": "g3.u02",
+      "strandRef": "strand.oral",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.kana",
+        "tag.time"
+      ],
+      "operationRefs": [
+        "op.retell",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u02.oral.a48165820221": {
+      "kind": "lesson",
+      "label": "الذي والتي والذين",
+      "unitRef": "g3.u02",
+      "strandRef": "strand.oral",
+      "order": 3,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.relative"
+      ],
+      "operationRefs": [
+        "op.retell",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u02.oral.95db22b26613": {
+      "kind": "lesson",
+      "label": "السين وسوف",
+      "unitRef": "g3.u02",
+      "strandRef": "strand.oral",
+      "order": 4,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.future"
+      ],
+      "operationRefs": [
+        "op.retell",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u02.syntax.bbdb4372ffb7": {
+      "kind": "lesson",
+      "label": "المفرد وجمع المذكر السالم",
+      "unitRef": "g3.u02",
+      "strandRef": "strand.syntax",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.mpl",
+        "tag.noun",
+        "tag.number"
+      ],
+      "operationRefs": [
+        "op.identify",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u02.syntax.20fe12a0b0a5": {
+      "kind": "lesson",
+      "label": "جمع المؤنث السالم",
+      "unitRef": "g3.u02",
+      "strandRef": "strand.syntax",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.fpl",
+        "tag.number"
+      ],
+      "operationRefs": [
+        "op.identify",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u02.syntax.990f23b79069": {
+      "kind": "lesson",
+      "label": "جمع التكسير",
+      "unitRef": "g3.u02",
+      "strandRef": "strand.syntax",
+      "order": 3,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.broken",
+        "tag.number"
+      ],
+      "operationRefs": [
+        "op.identify",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u02.morphology.3b1bbbe67998": {
+      "kind": "lesson",
+      "label": "اسم الفاعل",
+      "unitRef": "g3.u02",
+      "strandRef": "strand.morphology",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.activePart",
+        "tag.root"
+      ],
+      "operationRefs": [
+        "op.transform",
+        "op.identify"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u02.spelling.d425b7af1448": {
+      "kind": "lesson",
+      "label": "التاء المفتوحة في الأسماء",
+      "unitRef": "g3.u02",
+      "strandRef": "strand.spelling",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.noun",
+        "tag.ta"
+      ],
+      "operationRefs": [
+        "op.dictate",
+        "op.correct"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u02.vocabulary.419747ceb869": {
+      "kind": "lesson",
+      "label": "الأعياد والمصاهرة والأعراس",
+      "unitRef": "g3.u02",
+      "strandRef": "strand.vocabulary",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "strand.vocabulary"
+      ],
+      "operationRefs": [
+        "op.match",
+        "op.infer"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u02.recitation.4cdd0e2f975f": {
+      "kind": "lesson",
+      "label": "رمضان",
+      "unitRef": "g3.u02",
+      "strandRef": "strand.recitation",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "review",
+      "tagRefs": [
+        "strand.recitation"
+      ],
+      "operationRefs": [
+        "op.recite"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u02.recitation.1a4b66368912": {
+      "kind": "lesson",
+      "label": "الفتاة الجزائرية",
+      "unitRef": "g3.u02",
+      "strandRef": "strand.recitation",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "review",
+      "tagRefs": [
+        "strand.recitation"
+      ],
+      "operationRefs": [
+        "op.recite"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u02.writing.80c63db13d4f": {
+      "kind": "lesson",
+      "label": "سرد مناسبة",
+      "unitRef": "g3.u02",
+      "strandRef": "strand.writing",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.story"
+      ],
+      "operationRefs": [
+        "op.compose",
+        "op.sequence"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u02.writing.3c95c888660f": {
+      "kind": "lesson",
+      "label": "بطاقة دعوة",
+      "unitRef": "g3.u02",
+      "strandRef": "strand.writing",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "strand.writing"
+      ],
+      "operationRefs": [
+        "op.compose",
+        "op.sequence"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u03": {
+      "kind": "unit",
+      "label": "الهوية الوطنية",
+      "gradeRef": "g3",
+      "order": 3,
+      "sourceRefs": [
+        "src.c1"
+      ],
+      "stage": "instruction",
+      "cycle": [
+        "اكتشاف",
+        "تطبيق",
+        "إدماج",
+        "تقويم ومعالجة"
+      ],
+      "gaps": []
+    },
+    "g3.u03.reading.21b93f8f518f": {
+      "kind": "lesson",
+      "label": "خدمة الأرض",
+      "unitRef": "g3.u03",
+      "strandRef": "strand.reading",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1",
+        "src.f2"
+      ],
+      "status": "indexed",
+      "tagRefs": [
+        "strand.reading"
+      ],
+      "operationRefs": [
+        "op.read",
+        "op.infer",
+        "op.retrieve"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u03.reading.c1466fe4ef19": {
+      "kind": "lesson",
+      "label": "عمر الصغير",
+      "unitRef": "g3.u03",
+      "strandRef": "strand.reading",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1",
+        "src.f2"
+      ],
+      "status": "review",
+      "tagRefs": [
+        "strand.reading"
+      ],
+      "operationRefs": [
+        "op.read",
+        "op.infer",
+        "op.retrieve"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u03.reading.cd2599b0352b": {
+      "kind": "lesson",
+      "label": "من أجلك يا جزائر",
+      "unitRef": "g3.u03",
+      "strandRef": "strand.reading",
+      "order": 3,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1",
+        "src.f2"
+      ],
+      "status": "indexed",
+      "tagRefs": [
+        "strand.reading"
+      ],
+      "operationRefs": [
+        "op.read",
+        "op.infer",
+        "op.retrieve"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u03.listening.5c50e7eb20f3": {
+      "kind": "lesson",
+      "label": "أحب وطني",
+      "unitRef": "g3.u03",
+      "strandRef": "strand.listening",
+      "order": 1,
+      "sourceRefs": [
+        "src.c6"
+      ],
+      "status": "indexed",
+      "tagRefs": [
+        "strand.listening"
+      ],
+      "operationRefs": [
+        "op.listen",
+        "op.sequence"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u03.listening.c1466fe4ef19": {
+      "kind": "lesson",
+      "label": "عمر الصغير",
+      "unitRef": "g3.u03",
+      "strandRef": "strand.listening",
+      "order": 2,
+      "sourceRefs": [
+        "src.c6"
+      ],
+      "status": "indexed",
+      "tagRefs": [
+        "strand.listening"
+      ],
+      "operationRefs": [
+        "op.listen",
+        "op.sequence"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u03.listening.2a37325710a9": {
+      "kind": "lesson",
+      "label": "العلم",
+      "unitRef": "g3.u03",
+      "strandRef": "strand.listening",
+      "order": 3,
+      "sourceRefs": [
+        "src.c6"
+      ],
+      "status": "indexed",
+      "tagRefs": [
+        "strand.listening"
+      ],
+      "operationRefs": [
+        "op.listen",
+        "op.sequence"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u03.oral.4f8225ed5d07": {
+      "kind": "lesson",
+      "label": "إلا وسوى وغير",
+      "unitRef": "g3.u03",
+      "strandRef": "strand.oral",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.exception"
+      ],
+      "operationRefs": [
+        "op.retell",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u03.oral.518d0d311bf7": {
+      "kind": "lesson",
+      "label": "التعليل",
+      "unitRef": "g3.u03",
+      "strandRef": "strand.oral",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.connect"
+      ],
+      "operationRefs": [
+        "op.retell",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u03.oral.47a21bb84bd4": {
+      "kind": "lesson",
+      "label": "ظروف الزمان",
+      "unitRef": "g3.u03",
+      "strandRef": "strand.oral",
+      "order": 3,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.time"
+      ],
+      "operationRefs": [
+        "op.retell",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u03.oral.3473fffe0e66": {
+      "kind": "lesson",
+      "label": "الاتجاهات",
+      "unitRef": "g3.u03",
+      "strandRef": "strand.oral",
+      "order": 4,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "strand.oral"
+      ],
+      "operationRefs": [
+        "op.retell",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u03.syntax.152456a61bf5": {
+      "kind": "lesson",
+      "label": "الفعل الماضي",
+      "unitRef": "g3.u03",
+      "strandRef": "strand.syntax",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.past",
+        "tag.verb"
+      ],
+      "operationRefs": [
+        "op.identify",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u03.syntax.4ab3993ff1bd": {
+      "kind": "lesson",
+      "label": "الفعل المضارع",
+      "unitRef": "g3.u03",
+      "strandRef": "strand.syntax",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.present",
+        "tag.verb"
+      ],
+      "operationRefs": [
+        "op.identify",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u03.syntax.a3f82347b1fd": {
+      "kind": "lesson",
+      "label": "فعل الأمر",
+      "unitRef": "g3.u03",
+      "strandRef": "strand.syntax",
+      "order": 3,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.imperative",
+        "tag.request",
+        "tag.verb"
+      ],
+      "operationRefs": [
+        "op.identify",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u03.morphology.27a690bd0341": {
+      "kind": "lesson",
+      "label": "اسم المفعول",
+      "unitRef": "g3.u03",
+      "strandRef": "strand.morphology",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.passivePart",
+        "tag.root"
+      ],
+      "operationRefs": [
+        "op.transform",
+        "op.identify"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u03.spelling.5662cc079427": {
+      "kind": "lesson",
+      "label": "تنوين الفتح",
+      "unitRef": "g3.u03",
+      "strandRef": "strand.spelling",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.vocal"
+      ],
+      "operationRefs": [
+        "op.dictate",
+        "op.correct"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u03.spelling.cc76ad8cb128": {
+      "kind": "lesson",
+      "label": "تنوين الضم",
+      "unitRef": "g3.u03",
+      "strandRef": "strand.spelling",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.vocal"
+      ],
+      "operationRefs": [
+        "op.dictate",
+        "op.correct"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u03.spelling.5afe721a3bf5": {
+      "kind": "lesson",
+      "label": "تنوين الكسر",
+      "unitRef": "g3.u03",
+      "strandRef": "strand.spelling",
+      "order": 3,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.vocal"
+      ],
+      "operationRefs": [
+        "op.dictate",
+        "op.correct"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u03.vocabulary.10c9894046b9": {
+      "kind": "lesson",
+      "label": "المهن والبطولة والرموز",
+      "unitRef": "g3.u03",
+      "strandRef": "strand.vocabulary",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "strand.vocabulary"
+      ],
+      "operationRefs": [
+        "op.match",
+        "op.infer"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u03.recitation.843829ebc727": {
+      "kind": "lesson",
+      "label": "شهيد الوطن",
+      "unitRef": "g3.u03",
+      "strandRef": "strand.recitation",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "review",
+      "tagRefs": [
+        "strand.recitation"
+      ],
+      "operationRefs": [
+        "op.recite"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u03.recitation.2a37325710a9": {
+      "kind": "lesson",
+      "label": "العلم",
+      "unitRef": "g3.u03",
+      "strandRef": "strand.recitation",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "review",
+      "tagRefs": [
+        "strand.recitation"
+      ],
+      "operationRefs": [
+        "op.recite"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u03.writing.8012f76670f1": {
+      "kind": "lesson",
+      "label": "الربط والترقيم",
+      "unitRef": "g3.u03",
+      "strandRef": "strand.writing",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.sign"
+      ],
+      "operationRefs": [
+        "op.compose",
+        "op.sequence"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u03.writing.0d17386372db": {
+      "kind": "lesson",
+      "label": "بطاقة سيرة ذاتية",
+      "unitRef": "g3.u03",
+      "strandRef": "strand.writing",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "strand.writing"
+      ],
+      "operationRefs": [
+        "op.compose",
+        "op.sequence"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u04": {
+      "kind": "unit",
+      "label": "الطبيعة والبيئة",
+      "gradeRef": "g3",
+      "order": 4,
+      "sourceRefs": [
+        "src.c1"
+      ],
+      "stage": "instruction",
+      "cycle": [
+        "اكتشاف",
+        "تطبيق",
+        "إدماج",
+        "تقويم ومعالجة"
+      ],
+      "gaps": []
+    },
+    "g3.u04.reading.c955eb9bfacb": {
+      "kind": "lesson",
+      "label": "طاحونة سي لونيس",
+      "unitRef": "g3.u04",
+      "strandRef": "strand.reading",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1",
+        "src.f2"
+      ],
+      "status": "indexed",
+      "tagRefs": [
+        "strand.reading"
+      ],
+      "operationRefs": [
+        "op.read",
+        "op.infer",
+        "op.retrieve"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u04.reading.7048e6b6335d": {
+      "kind": "lesson",
+      "label": "الفصول الأربعة",
+      "unitRef": "g3.u04",
+      "strandRef": "strand.reading",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1",
+        "src.f2"
+      ],
+      "status": "indexed",
+      "tagRefs": [
+        "strand.reading"
+      ],
+      "operationRefs": [
+        "op.read",
+        "op.infer",
+        "op.retrieve"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u04.reading.8ef00ab0d781": {
+      "kind": "lesson",
+      "label": "سرطان البحر",
+      "unitRef": "g3.u04",
+      "strandRef": "strand.reading",
+      "order": 3,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1",
+        "src.f2"
+      ],
+      "status": "indexed",
+      "tagRefs": [
+        "strand.reading"
+      ],
+      "operationRefs": [
+        "op.read",
+        "op.infer",
+        "op.retrieve"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u04.listening.2af75cc175b5": {
+      "kind": "lesson",
+      "label": "زيارة إلى أدرار",
+      "unitRef": "g3.u04",
+      "strandRef": "strand.listening",
+      "order": 1,
+      "sourceRefs": [
+        "src.c6"
+      ],
+      "status": "indexed",
+      "tagRefs": [
+        "strand.listening"
+      ],
+      "operationRefs": [
+        "op.listen",
+        "op.sequence"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u04.listening.607560d30664": {
+      "kind": "lesson",
+      "label": "جنينتي",
+      "unitRef": "g3.u04",
+      "strandRef": "strand.listening",
+      "order": 2,
+      "sourceRefs": [
+        "src.c6"
+      ],
+      "status": "indexed",
+      "tagRefs": [
+        "strand.listening"
+      ],
+      "operationRefs": [
+        "op.listen",
+        "op.sequence"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u04.listening.af885fcaed1a": {
+      "kind": "lesson",
+      "label": "شبكة الحياة",
+      "unitRef": "g3.u04",
+      "strandRef": "strand.listening",
+      "order": 3,
+      "sourceRefs": [
+        "src.c6"
+      ],
+      "status": "indexed",
+      "tagRefs": [
+        "strand.listening"
+      ],
+      "operationRefs": [
+        "op.listen",
+        "op.sequence"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u04.oral.aa4a14292b2f": {
+      "kind": "lesson",
+      "label": "وحدات الزمن",
+      "unitRef": "g3.u04",
+      "strandRef": "strand.oral",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "strand.oral"
+      ],
+      "operationRefs": [
+        "op.retell",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u04.oral.7486fd403fa6": {
+      "kind": "lesson",
+      "label": "اللذان واللتان",
+      "unitRef": "g3.u04",
+      "strandRef": "strand.oral",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.dual",
+        "tag.relative"
+      ],
+      "operationRefs": [
+        "op.retell",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u04.oral.1b288e7fbec9": {
+      "kind": "lesson",
+      "label": "ما إن حتى",
+      "unitRef": "g3.u04",
+      "strandRef": "strand.oral",
+      "order": 3,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "strand.oral"
+      ],
+      "operationRefs": [
+        "op.retell",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u04.syntax.f40277fac959": {
+      "kind": "lesson",
+      "label": "الجملة الفعلية",
+      "unitRef": "g3.u04",
+      "strandRef": "strand.syntax",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.verb",
+        "tag.verbal"
+      ],
+      "operationRefs": [
+        "op.identify",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u04.syntax.53966238186c": {
+      "kind": "lesson",
+      "label": "الجملة الاسمية",
+      "unitRef": "g3.u04",
+      "strandRef": "strand.syntax",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.beginner",
+        "tag.nominal",
+        "tag.predicate"
+      ],
+      "operationRefs": [
+        "op.identify",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u04.morphology.286c485bc1f6": {
+      "kind": "lesson",
+      "label": "ضمائر المتكلم",
+      "unitRef": "g3.u04",
+      "strandRef": "strand.morphology",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.pron"
+      ],
+      "operationRefs": [
+        "op.transform",
+        "op.identify"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u04.morphology.4e80d2c7c27c": {
+      "kind": "lesson",
+      "label": "ضمائر المخاطب",
+      "unitRef": "g3.u04",
+      "strandRef": "strand.morphology",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.pron"
+      ],
+      "operationRefs": [
+        "op.transform",
+        "op.identify"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u04.spelling.cd6ca1cfb2d7": {
+      "kind": "lesson",
+      "label": "التاء المفتوحة في الأفعال",
+      "unitRef": "g3.u04",
+      "strandRef": "strand.spelling",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.ta"
+      ],
+      "operationRefs": [
+        "op.dictate",
+        "op.correct"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u04.vocabulary.30578a3e8ba9": {
+      "kind": "lesson",
+      "label": "الأصوات والطيور والحيوان البحري",
+      "unitRef": "g3.u04",
+      "strandRef": "strand.vocabulary",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "strand.vocabulary"
+      ],
+      "operationRefs": [
+        "op.match",
+        "op.infer"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u04.recitation.51afc1e76ecc": {
+      "kind": "lesson",
+      "label": "الطبيعة",
+      "unitRef": "g3.u04",
+      "strandRef": "strand.recitation",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "review",
+      "tagRefs": [
+        "strand.recitation"
+      ],
+      "operationRefs": [
+        "op.recite"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u04.recitation.34f90663955d": {
+      "kind": "lesson",
+      "label": "نشيد الشجرة",
+      "unitRef": "g3.u04",
+      "strandRef": "strand.recitation",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "review",
+      "tagRefs": [
+        "strand.recitation"
+      ],
+      "operationRefs": [
+        "op.recite"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u04.writing.e649a0d902ab": {
+      "kind": "lesson",
+      "label": "إكمال بداية أو وسط أو نهاية",
+      "unitRef": "g3.u04",
+      "strandRef": "strand.writing",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "strand.writing"
+      ],
+      "operationRefs": [
+        "op.compose",
+        "op.sequence"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u04.writing.51bb20ebf558": {
+      "kind": "lesson",
+      "label": "لافتة بيئية",
+      "unitRef": "g3.u04",
+      "strandRef": "strand.writing",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "strand.writing"
+      ],
+      "operationRefs": [
+        "op.compose",
+        "op.sequence"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u05": {
+      "kind": "unit",
+      "label": "الرياضة والصحة",
+      "gradeRef": "g3",
+      "order": 5,
+      "sourceRefs": [
+        "src.c1"
+      ],
+      "stage": "instruction",
+      "cycle": [
+        "اكتشاف",
+        "تطبيق",
+        "إدماج",
+        "تقويم ومعالجة"
+      ],
+      "gaps": []
+    },
+    "g3.u05.reading.13f92b3eed61": {
+      "kind": "lesson",
+      "label": "كرة القدم",
+      "unitRef": "g3.u05",
+      "strandRef": "strand.reading",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1",
+        "src.f2"
+      ],
+      "status": "indexed",
+      "tagRefs": [
+        "strand.reading"
+      ],
+      "operationRefs": [
+        "op.read",
+        "op.infer",
+        "op.retrieve"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u05.reading.2e49bf699aa4": {
+      "kind": "lesson",
+      "label": "مرض نزيم",
+      "unitRef": "g3.u05",
+      "strandRef": "strand.reading",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1",
+        "src.f2"
+      ],
+      "status": "indexed",
+      "tagRefs": [
+        "strand.reading"
+      ],
+      "operationRefs": [
+        "op.read",
+        "op.infer",
+        "op.retrieve"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u05.reading.89005e147ddc": {
+      "kind": "lesson",
+      "label": "الغذاء المفيد",
+      "unitRef": "g3.u05",
+      "strandRef": "strand.reading",
+      "order": 3,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1",
+        "src.f2"
+      ],
+      "status": "indexed",
+      "tagRefs": [
+        "strand.reading"
+      ],
+      "operationRefs": [
+        "op.read",
+        "op.infer",
+        "op.retrieve"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u05.listening.8c44da43d0eb": {
+      "kind": "lesson",
+      "label": "رشيق يحب الرياضة",
+      "unitRef": "g3.u05",
+      "strandRef": "strand.listening",
+      "order": 1,
+      "sourceRefs": [
+        "src.c6"
+      ],
+      "status": "indexed",
+      "tagRefs": [
+        "strand.listening"
+      ],
+      "operationRefs": [
+        "op.listen",
+        "op.sequence"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u05.listening.0f1e5f7c5918": {
+      "kind": "lesson",
+      "label": "التلقيح",
+      "unitRef": "g3.u05",
+      "strandRef": "strand.listening",
+      "order": 2,
+      "sourceRefs": [
+        "src.c6"
+      ],
+      "status": "indexed",
+      "tagRefs": [
+        "strand.listening"
+      ],
+      "operationRefs": [
+        "op.listen",
+        "op.sequence"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u05.listening.7e40951738b5": {
+      "kind": "lesson",
+      "label": "كيف أنمو جيدا؟",
+      "unitRef": "g3.u05",
+      "strandRef": "strand.listening",
+      "order": 3,
+      "sourceRefs": [
+        "src.c6"
+      ],
+      "status": "indexed",
+      "tagRefs": [
+        "strand.listening"
+      ],
+      "operationRefs": [
+        "op.listen",
+        "op.sequence"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u05.oral.3879e4a0fdd7": {
+      "kind": "lesson",
+      "label": "قد وربما",
+      "unitRef": "g3.u05",
+      "strandRef": "strand.oral",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "strand.oral"
+      ],
+      "operationRefs": [
+        "op.retell",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u05.oral.1e3fa4dfd7b5": {
+      "kind": "lesson",
+      "label": "حتى بين فعلين ماضيين",
+      "unitRef": "g3.u05",
+      "strandRef": "strand.oral",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.verb"
+      ],
+      "operationRefs": [
+        "op.retell",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u05.oral.4913f9385c9e": {
+      "kind": "lesson",
+      "label": "التمني بليت",
+      "unitRef": "g3.u05",
+      "strandRef": "strand.oral",
+      "order": 3,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "strand.oral"
+      ],
+      "operationRefs": [
+        "op.retell",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u05.syntax.624d04b5588f": {
+      "kind": "lesson",
+      "label": "المفرد والمثنى",
+      "unitRef": "g3.u05",
+      "strandRef": "strand.syntax",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.dual",
+        "tag.noun",
+        "tag.number"
+      ],
+      "operationRefs": [
+        "op.identify",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u05.syntax.9c4b3293b036": {
+      "kind": "lesson",
+      "label": "كان وأخواتها",
+      "unitRef": "g3.u05",
+      "strandRef": "strand.syntax",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.kana",
+        "tag.predicate"
+      ],
+      "operationRefs": [
+        "op.identify",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u05.syntax.024e2b7a3d26": {
+      "kind": "lesson",
+      "label": "معاني كان وصار وأصبح وظل",
+      "unitRef": "g3.u05",
+      "strandRef": "strand.syntax",
+      "order": 3,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.kana",
+        "tag.lex"
+      ],
+      "operationRefs": [
+        "op.identify",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u05.morphology.0112e8561f86": {
+      "kind": "lesson",
+      "label": "ضمائر الغائب",
+      "unitRef": "g3.u05",
+      "strandRef": "strand.morphology",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.pron"
+      ],
+      "operationRefs": [
+        "op.transform",
+        "op.identify"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u05.spelling.d436a9db2648": {
+      "kind": "lesson",
+      "label": "الموصول بلام واحدة",
+      "unitRef": "g3.u05",
+      "strandRef": "strand.spelling",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.relative"
+      ],
+      "operationRefs": [
+        "op.dictate",
+        "op.correct"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u05.spelling.d1920c6f78c6": {
+      "kind": "lesson",
+      "label": "الموصول بلامين",
+      "unitRef": "g3.u05",
+      "strandRef": "strand.spelling",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.relative"
+      ],
+      "operationRefs": [
+        "op.dictate",
+        "op.correct"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u05.vocabulary.73ce9d8ed0fa": {
+      "kind": "lesson",
+      "label": "الرياضة والطب والتغذية",
+      "unitRef": "g3.u05",
+      "strandRef": "strand.vocabulary",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "strand.vocabulary"
+      ],
+      "operationRefs": [
+        "op.match",
+        "op.infer"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u05.recitation.9f4c598d612e": {
+      "kind": "lesson",
+      "label": "الفاكهاني",
+      "unitRef": "g3.u05",
+      "strandRef": "strand.recitation",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "review",
+      "tagRefs": [
+        "strand.recitation"
+      ],
+      "operationRefs": [
+        "op.recite"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u05.recitation.13f92b3eed61": {
+      "kind": "lesson",
+      "label": "كرة القدم",
+      "unitRef": "g3.u05",
+      "strandRef": "strand.recitation",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "review",
+      "tagRefs": [
+        "strand.recitation"
+      ],
+      "operationRefs": [
+        "op.recite"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u05.writing.6db40990a756": {
+      "kind": "lesson",
+      "label": "السرد باستعمال سندات",
+      "unitRef": "g3.u05",
+      "strandRef": "strand.writing",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.story"
+      ],
+      "operationRefs": [
+        "op.compose",
+        "op.sequence"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u05.writing.dbd4345c7cb3": {
+      "kind": "lesson",
+      "label": "مطوية صحية",
+      "unitRef": "g3.u05",
+      "strandRef": "strand.writing",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "strand.writing"
+      ],
+      "operationRefs": [
+        "op.compose",
+        "op.sequence"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u06": {
+      "kind": "unit",
+      "label": "الحياة الثقافية",
+      "gradeRef": "g3",
+      "order": 6,
+      "sourceRefs": [
+        "src.c1"
+      ],
+      "stage": "instruction",
+      "cycle": [
+        "اكتشاف",
+        "تطبيق",
+        "إدماج",
+        "تقويم ومعالجة"
+      ],
+      "gaps": []
+    },
+    "g3.u06.reading.7dd94e008206": {
+      "kind": "lesson",
+      "label": "كم أحب الموسيقى",
+      "unitRef": "g3.u06",
+      "strandRef": "strand.reading",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1",
+        "src.f2"
+      ],
+      "status": "indexed",
+      "tagRefs": [
+        "strand.reading"
+      ],
+      "operationRefs": [
+        "op.read",
+        "op.infer",
+        "op.retrieve"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u06.reading.5b9be7bd6c2d": {
+      "kind": "lesson",
+      "label": "المسرح",
+      "unitRef": "g3.u06",
+      "strandRef": "strand.reading",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1",
+        "src.f2"
+      ],
+      "status": "indexed",
+      "tagRefs": [
+        "strand.reading"
+      ],
+      "operationRefs": [
+        "op.read",
+        "op.infer",
+        "op.retrieve"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u06.reading.93f5fa372448": {
+      "kind": "lesson",
+      "label": "عادات من الأوراس",
+      "unitRef": "g3.u06",
+      "strandRef": "strand.reading",
+      "order": 3,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1",
+        "src.f2"
+      ],
+      "status": "review",
+      "tagRefs": [
+        "strand.reading"
+      ],
+      "operationRefs": [
+        "op.read",
+        "op.infer",
+        "op.retrieve"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u06.listening.6c12e0a5d52c": {
+      "kind": "lesson",
+      "label": "آلة الإمزاد",
+      "unitRef": "g3.u06",
+      "strandRef": "strand.listening",
+      "order": 1,
+      "sourceRefs": [
+        "src.c6"
+      ],
+      "status": "review",
+      "tagRefs": [
+        "strand.listening"
+      ],
+      "operationRefs": [
+        "op.listen",
+        "op.sequence"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u06.listening.723236b47011": {
+      "kind": "lesson",
+      "label": "متعة العرض",
+      "unitRef": "g3.u06",
+      "strandRef": "strand.listening",
+      "order": 2,
+      "sourceRefs": [
+        "src.c6"
+      ],
+      "status": "review",
+      "tagRefs": [
+        "strand.listening"
+      ],
+      "operationRefs": [
+        "op.listen",
+        "op.sequence"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u06.listening.93f5fa372448": {
+      "kind": "lesson",
+      "label": "عادات من الأوراس",
+      "unitRef": "g3.u06",
+      "strandRef": "strand.listening",
+      "order": 3,
+      "sourceRefs": [
+        "src.c6"
+      ],
+      "status": "review",
+      "tagRefs": [
+        "strand.listening"
+      ],
+      "operationRefs": [
+        "op.listen",
+        "op.sequence"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u06.oral.c0c15cc7e959": {
+      "kind": "lesson",
+      "label": "كان يفعل",
+      "unitRef": "g3.u06",
+      "strandRef": "strand.oral",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.kana",
+        "tag.verb"
+      ],
+      "operationRefs": [
+        "op.retell",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u06.oral.1d1b97840fb3": {
+      "kind": "lesson",
+      "label": "أخذ وبدأ وشرع",
+      "unitRef": "g3.u06",
+      "strandRef": "strand.oral",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "strand.oral"
+      ],
+      "operationRefs": [
+        "op.retell",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u06.oral.d44d0deca2f2": {
+      "kind": "lesson",
+      "label": "التدرج",
+      "unitRef": "g3.u06",
+      "strandRef": "strand.oral",
+      "order": 3,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "strand.oral"
+      ],
+      "operationRefs": [
+        "op.retell",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u06.syntax.a86e54825aab": {
+      "kind": "lesson",
+      "label": "الجملة الفعلية مع الجار والمجرور",
+      "unitRef": "g3.u06",
+      "strandRef": "strand.syntax",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.phrase",
+        "tag.prep",
+        "tag.verb",
+        "tag.verbal"
+      ],
+      "operationRefs": [
+        "op.identify",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u06.syntax.70baa0849fc7": {
+      "kind": "lesson",
+      "label": "الحال",
+      "unitRef": "g3.u06",
+      "strandRef": "strand.syntax",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.hal"
+      ],
+      "operationRefs": [
+        "op.identify",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u06.syntax.fb8264a4f52c": {
+      "kind": "lesson",
+      "label": "الاستثناء",
+      "unitRef": "g3.u06",
+      "strandRef": "strand.syntax",
+      "order": 3,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.exception"
+      ],
+      "operationRefs": [
+        "op.identify",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u06.morphology.6d6fb9f0a901": {
+      "kind": "lesson",
+      "label": "المفرد والمثنى والجمع",
+      "unitRef": "g3.u06",
+      "strandRef": "strand.morphology",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.dual",
+        "tag.noun",
+        "tag.number"
+      ],
+      "operationRefs": [
+        "op.transform",
+        "op.identify"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u06.morphology.36de7d79268e": {
+      "kind": "lesson",
+      "label": "أسماء الإشارة",
+      "unitRef": "g3.u06",
+      "strandRef": "strand.morphology",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.point"
+      ],
+      "operationRefs": [
+        "op.transform",
+        "op.identify"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u06.spelling.5110033731a3": {
+      "kind": "lesson",
+      "label": "الألف المحذوفة رسما في هذا وهذه ولكن",
+      "unitRef": "g3.u06",
+      "strandRef": "strand.spelling",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.alif",
+        "tag.point"
+      ],
+      "operationRefs": [
+        "op.dictate",
+        "op.correct"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u06.vocabulary.7c69a8bf845d": {
+      "kind": "lesson",
+      "label": "الموسيقى والمسرح والتراث",
+      "unitRef": "g3.u06",
+      "strandRef": "strand.vocabulary",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "strand.vocabulary"
+      ],
+      "operationRefs": [
+        "op.match",
+        "op.infer"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u06.recitation.5b9be7bd6c2d": {
+      "kind": "lesson",
+      "label": "المسرح",
+      "unitRef": "g3.u06",
+      "strandRef": "strand.recitation",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "review",
+      "tagRefs": [
+        "strand.recitation"
+      ],
+      "operationRefs": [
+        "op.recite"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u06.recitation.c2b2236cafad": {
+      "kind": "lesson",
+      "label": "النحت",
+      "unitRef": "g3.u06",
+      "strandRef": "strand.recitation",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "review",
+      "tagRefs": [
+        "strand.recitation"
+      ],
+      "operationRefs": [
+        "op.recite"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u06.writing.a6e3bdb00e68": {
+      "kind": "lesson",
+      "label": "إغناء السرد بالحوار",
+      "unitRef": "g3.u06",
+      "strandRef": "strand.writing",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.dialogue",
+        "tag.story"
+      ],
+      "operationRefs": [
+        "op.compose",
+        "op.sequence"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u06.writing.7e99237e9dfa": {
+      "kind": "lesson",
+      "label": "ملصقة إشهارية",
+      "unitRef": "g3.u06",
+      "strandRef": "strand.writing",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "strand.writing"
+      ],
+      "operationRefs": [
+        "op.compose",
+        "op.sequence"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u07": {
+      "kind": "unit",
+      "label": "عالم الابتكار والإبداع",
+      "gradeRef": "g3",
+      "order": 7,
+      "sourceRefs": [
+        "src.c1"
+      ],
+      "stage": "instruction",
+      "cycle": [
+        "اكتشاف",
+        "تطبيق",
+        "إدماج",
+        "تقويم ومعالجة"
+      ],
+      "gaps": []
+    },
+    "g3.u07.reading.f9eab3495bb9": {
+      "kind": "lesson",
+      "label": "محمول جدتي",
+      "unitRef": "g3.u07",
+      "strandRef": "strand.reading",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1",
+        "src.f2"
+      ],
+      "status": "indexed",
+      "tagRefs": [
+        "strand.reading"
+      ],
+      "operationRefs": [
+        "op.read",
+        "op.infer",
+        "op.retrieve"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u07.reading.a1c1183c516c": {
+      "kind": "lesson",
+      "label": "بساط الريح",
+      "unitRef": "g3.u07",
+      "strandRef": "strand.reading",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1",
+        "src.f2"
+      ],
+      "status": "indexed",
+      "tagRefs": [
+        "strand.reading"
+      ],
+      "operationRefs": [
+        "op.read",
+        "op.infer",
+        "op.retrieve"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u07.reading.969c5874c9cf": {
+      "kind": "lesson",
+      "label": "البوصلة",
+      "unitRef": "g3.u07",
+      "strandRef": "strand.reading",
+      "order": 3,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1",
+        "src.f2"
+      ],
+      "status": "indexed",
+      "tagRefs": [
+        "strand.reading"
+      ],
+      "operationRefs": [
+        "op.read",
+        "op.infer",
+        "op.retrieve"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u07.listening.18b4972bd691": {
+      "kind": "lesson",
+      "label": "في محطة البنزين",
+      "unitRef": "g3.u07",
+      "strandRef": "strand.listening",
+      "order": 1,
+      "sourceRefs": [
+        "src.c6"
+      ],
+      "status": "review",
+      "tagRefs": [
+        "strand.listening"
+      ],
+      "operationRefs": [
+        "op.listen",
+        "op.sequence"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u07.listening.f046a417b24e": {
+      "kind": "lesson",
+      "label": "رحلة في الطائرة",
+      "unitRef": "g3.u07",
+      "strandRef": "strand.listening",
+      "order": 2,
+      "sourceRefs": [
+        "src.c6"
+      ],
+      "status": "review",
+      "tagRefs": [
+        "strand.listening"
+      ],
+      "operationRefs": [
+        "op.listen",
+        "op.sequence"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u07.listening.0e7555b3b601": {
+      "kind": "lesson",
+      "label": "المرشد الإلكتروني",
+      "unitRef": "g3.u07",
+      "strandRef": "strand.listening",
+      "order": 3,
+      "sourceRefs": [
+        "src.c6"
+      ],
+      "status": "review",
+      "tagRefs": [
+        "strand.listening"
+      ],
+      "operationRefs": [
+        "op.listen",
+        "op.sequence"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u07.oral.4eeb094dce30": {
+      "kind": "lesson",
+      "label": "يوميا وأسبوعيا",
+      "unitRef": "g3.u07",
+      "strandRef": "strand.oral",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "strand.oral"
+      ],
+      "operationRefs": [
+        "op.retell",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u07.oral.08b034994862": {
+      "kind": "lesson",
+      "label": "حتى",
+      "unitRef": "g3.u07",
+      "strandRef": "strand.oral",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "strand.oral"
+      ],
+      "operationRefs": [
+        "op.retell",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u07.oral.3c1ad6703dcc": {
+      "kind": "lesson",
+      "label": "التعبير عن الرفض",
+      "unitRef": "g3.u07",
+      "strandRef": "strand.oral",
+      "order": 3,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "strand.oral"
+      ],
+      "operationRefs": [
+        "op.retell",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u07.oral.3473fffe0e66": {
+      "kind": "lesson",
+      "label": "الاتجاهات",
+      "unitRef": "g3.u07",
+      "strandRef": "strand.oral",
+      "order": 4,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "strand.oral"
+      ],
+      "operationRefs": [
+        "op.retell",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u07.syntax.27208a841ec4": {
+      "kind": "lesson",
+      "label": "الصفة والظرف في الجملة الفعلية",
+      "unitRef": "g3.u07",
+      "strandRef": "strand.syntax",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.adj",
+        "tag.phrase",
+        "tag.time",
+        "tag.verb",
+        "tag.verbal"
+      ],
+      "operationRefs": [
+        "op.identify",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u07.syntax.0c6cbb2334dd": {
+      "kind": "lesson",
+      "label": "الجملة المنفية",
+      "unitRef": "g3.u07",
+      "strandRef": "strand.syntax",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.neg"
+      ],
+      "operationRefs": [
+        "op.identify",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u07.syntax.7df61c6e0458": {
+      "kind": "lesson",
+      "label": "الجملة الاستفهامية",
+      "unitRef": "g3.u07",
+      "strandRef": "strand.syntax",
+      "order": 3,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.question"
+      ],
+      "operationRefs": [
+        "op.identify",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u07.morphology.d76853de6734": {
+      "kind": "lesson",
+      "label": "تحويل الماضي إلى المضارع مع الغائب",
+      "unitRef": "g3.u07",
+      "strandRef": "strand.morphology",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.past",
+        "tag.present",
+        "tag.pron",
+        "tag.verb"
+      ],
+      "operationRefs": [
+        "op.transform",
+        "op.identify"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u07.spelling.d757a81aa63b": {
+      "kind": "lesson",
+      "label": "الهمزة أول الكلمة",
+      "unitRef": "g3.u07",
+      "strandRef": "strand.spelling",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.hamza"
+      ],
+      "operationRefs": [
+        "op.dictate",
+        "op.correct"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u07.spelling.a60a5d7fe65c": {
+      "kind": "lesson",
+      "label": "الهمزة المتطرفة بعد مد",
+      "unitRef": "g3.u07",
+      "strandRef": "strand.spelling",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.hamza"
+      ],
+      "operationRefs": [
+        "op.dictate",
+        "op.correct"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u07.vocabulary.93b0d840c6e6": {
+      "kind": "lesson",
+      "label": "الاتصال والسفر والاختراعات",
+      "unitRef": "g3.u07",
+      "strandRef": "strand.vocabulary",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "strand.vocabulary"
+      ],
+      "operationRefs": [
+        "op.match",
+        "op.infer"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u07.recitation.f56adc54d9fd": {
+      "kind": "lesson",
+      "label": "الحاسب",
+      "unitRef": "g3.u07",
+      "strandRef": "strand.recitation",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "review",
+      "tagRefs": [
+        "strand.recitation"
+      ],
+      "operationRefs": [
+        "op.recite"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u07.recitation.20cfd65e8d3e": {
+      "kind": "lesson",
+      "label": "القاطرة",
+      "unitRef": "g3.u07",
+      "strandRef": "strand.recitation",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "review",
+      "tagRefs": [
+        "strand.recitation"
+      ],
+      "operationRefs": [
+        "op.recite"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u07.writing.78789d8ee8ce": {
+      "kind": "lesson",
+      "label": "تعاقب الأحداث",
+      "unitRef": "g3.u07",
+      "strandRef": "strand.writing",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.story"
+      ],
+      "operationRefs": [
+        "op.compose",
+        "op.sequence"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u07.writing.78ebde8e2f0d": {
+      "kind": "lesson",
+      "label": "كتابة قصة",
+      "unitRef": "g3.u07",
+      "strandRef": "strand.writing",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.story"
+      ],
+      "operationRefs": [
+        "op.compose",
+        "op.sequence"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u08": {
+      "kind": "unit",
+      "label": "عالم الأسفار والرحلات",
+      "gradeRef": "g3",
+      "order": 8,
+      "sourceRefs": [
+        "src.c1"
+      ],
+      "stage": "instruction",
+      "cycle": [
+        "اكتشاف",
+        "تطبيق",
+        "إدماج",
+        "تقويم ومعالجة"
+      ],
+      "gaps": []
+    },
+    "g3.u08.reading.6d73d376225a": {
+      "kind": "lesson",
+      "label": "مع سائق أجرة أيرلندي",
+      "unitRef": "g3.u08",
+      "strandRef": "strand.reading",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1",
+        "src.f2"
+      ],
+      "status": "indexed",
+      "tagRefs": [
+        "strand.reading"
+      ],
+      "operationRefs": [
+        "op.read",
+        "op.infer",
+        "op.retrieve"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u08.reading.828a3bffd05b": {
+      "kind": "lesson",
+      "label": "أسطورة أوكوث",
+      "unitRef": "g3.u08",
+      "strandRef": "strand.reading",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1",
+        "src.f2"
+      ],
+      "status": "indexed",
+      "tagRefs": [
+        "strand.reading"
+      ],
+      "operationRefs": [
+        "op.read",
+        "op.infer",
+        "op.retrieve"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u08.listening.5d112eff293d": {
+      "kind": "lesson",
+      "label": "صاحبة اللغز السابع",
+      "unitRef": "g3.u08",
+      "strandRef": "strand.listening",
+      "order": 1,
+      "sourceRefs": [
+        "src.c6"
+      ],
+      "status": "review",
+      "tagRefs": [
+        "strand.listening"
+      ],
+      "operationRefs": [
+        "op.listen",
+        "op.sequence"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u08.listening.34625aac7d4b": {
+      "kind": "lesson",
+      "label": "رحلة إلى كينيا",
+      "unitRef": "g3.u08",
+      "strandRef": "strand.listening",
+      "order": 2,
+      "sourceRefs": [
+        "src.c6"
+      ],
+      "status": "review",
+      "tagRefs": [
+        "strand.listening"
+      ],
+      "operationRefs": [
+        "op.listen",
+        "op.sequence"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u08.oral.98b0605da02a": {
+      "kind": "lesson",
+      "label": "لو ولولا وإن الشرطية",
+      "unitRef": "g3.u08",
+      "strandRef": "strand.oral",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.condition"
+      ],
+      "operationRefs": [
+        "op.retell",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u08.oral.1f3f82af99f3": {
+      "kind": "lesson",
+      "label": "ما أفعل",
+      "unitRef": "g3.u08",
+      "strandRef": "strand.oral",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.exclaim",
+        "tag.verb"
+      ],
+      "operationRefs": [
+        "op.retell",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u08.syntax.1a14bda0c7a6": {
+      "kind": "lesson",
+      "label": "الجملة التعجبية",
+      "unitRef": "g3.u08",
+      "strandRef": "strand.syntax",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.exclaim"
+      ],
+      "operationRefs": [
+        "op.identify",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u08.syntax.ebaf5519b472": {
+      "kind": "lesson",
+      "label": "مراجعة التراكيب",
+      "unitRef": "g3.u08",
+      "strandRef": "strand.syntax",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "strand.syntax"
+      ],
+      "operationRefs": [
+        "op.identify",
+        "op.transform"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u08.morphology.9319021adb88": {
+      "kind": "lesson",
+      "label": "تحويل الماضي إلى المضارع مع المتكلم والمخاطب",
+      "unitRef": "g3.u08",
+      "strandRef": "strand.morphology",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.past",
+        "tag.present",
+        "tag.pron",
+        "tag.verb"
+      ],
+      "operationRefs": [
+        "op.transform",
+        "op.identify"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u08.spelling.19680a237b50": {
+      "kind": "lesson",
+      "label": "الهمزة المتوسطة على الألف",
+      "unitRef": "g3.u08",
+      "strandRef": "strand.spelling",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.alif",
+        "tag.hamza"
+      ],
+      "operationRefs": [
+        "op.dictate",
+        "op.correct"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u08.vocabulary.6e6bfcd37420": {
+      "kind": "lesson",
+      "label": "البلدان والشعوب",
+      "unitRef": "g3.u08",
+      "strandRef": "strand.vocabulary",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "strand.vocabulary"
+      ],
+      "operationRefs": [
+        "op.match",
+        "op.infer"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "guided"
+      }
+    },
+    "g3.u08.recitation.468bc88f6c5f": {
+      "kind": "lesson",
+      "label": "جدي بحار",
+      "unitRef": "g3.u08",
+      "strandRef": "strand.recitation",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "review",
+      "tagRefs": [
+        "strand.recitation"
+      ],
+      "operationRefs": [
+        "op.recite"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u08.recitation.d71c166393b3": {
+      "kind": "lesson",
+      "label": "سندباد",
+      "unitRef": "g3.u08",
+      "strandRef": "strand.recitation",
+      "order": 2,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "review",
+      "tagRefs": [
+        "strand.recitation"
+      ],
+      "operationRefs": [
+        "op.recite"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    },
+    "g3.u08.writing.fad5aeb2bed4": {
+      "kind": "lesson",
+      "label": "نص سردي متكامل",
+      "unitRef": "g3.u08",
+      "strandRef": "strand.writing",
+      "order": 1,
+      "sourceRefs": [
+        "src.c1",
+        "src.b1"
+      ],
+      "status": "synthesis",
+      "tagRefs": [
+        "tag.story"
+      ],
+      "operationRefs": [
+        "op.compose",
+        "op.sequence"
+      ],
+      "delivery": {
+        "language": "ar",
+        "direction": "rtl",
+        "mode": "guided",
+        "assessment": "human"
+      }
+    }
+  }
+}

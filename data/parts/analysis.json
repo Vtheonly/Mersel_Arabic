@@ -1,0 +1,1350 @@
+{
+  "dataset": "dz.ar.primary.2022-map",
+  "version": "1.0.0",
+  "records": {
+    "case.1287d1f6f131": {
+      "kind": "ambiguity",
+      "label": "إن",
+      "tagRefs": [
+        "tag.inna"
+      ],
+      "alternatives": [
+        "إِنَّ توكيد ونصب",
+        "إِنْ شرط",
+        "إِنْ نفي"
+      ],
+      "decision": {
+        "evidence": "افحص الشدة والفعلين وبنية الجملة ولا تحسم بالنص المجرد",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "case.c43fd54f0e65": {
+      "kind": "ambiguity",
+      "label": "كان",
+      "tagRefs": [
+        "tag.kana"
+      ],
+      "alternatives": [
+        "ناسخة",
+        "تامة"
+      ],
+      "decision": {
+        "evidence": "فتش عن خبر أو معنى الحدوث التام",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "case.2bd073516a87": {
+      "kind": "ambiguity",
+      "label": "لا",
+      "tagRefs": [
+        "tag.neg",
+        "tag.mood"
+      ],
+      "alternatives": [
+        "نافية",
+        "ناهية",
+        "نافية للجنس"
+      ],
+      "decision": {
+        "evidence": "فرّق بين الخبر وطلب الكف ونوع ما يليها",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "case.8e4f33034d66": {
+      "kind": "ambiguity",
+      "label": "ما",
+      "tagRefs": [
+        "tag.neg",
+        "tag.question",
+        "tag.relative"
+      ],
+      "alternatives": [
+        "نافية",
+        "استفهامية",
+        "موصولة",
+        "تعجبية",
+        "مصدرية"
+      ],
+      "decision": {
+        "evidence": "استعمل وظيفة الجملة والسياق وعلامة السؤال كقرينة ضعيفة",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "case.4d7d679f7b4c": {
+      "kind": "ambiguity",
+      "label": "من",
+      "tagRefs": [
+        "tag.question",
+        "tag.prep",
+        "tag.relative"
+      ],
+      "alternatives": [
+        "مِنْ حرف جر",
+        "مَنْ استفهام",
+        "مَنْ موصول",
+        "مَنْ شرط"
+      ],
+      "decision": {
+        "evidence": "قارن الحركات وصلة الموصول وجواب الشرط",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "case.a63aa04e7957": {
+      "kind": "ambiguity",
+      "label": "عمّ وفيمَ ولِمَ",
+      "tagRefs": [
+        "tag.question",
+        "tag.prep"
+      ],
+      "alternatives": [
+        "حذف ألف ما الاستفهامية",
+        "بقاء ألف الموصولة",
+        "لَمْ الجازمة"
+      ],
+      "decision": {
+        "evidence": "أعد بناء حرف الجر وما ثم اختبر نوعها",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "case.120f63c9e54d": {
+      "kind": "ambiguity",
+      "label": "ـين",
+      "tagRefs": [
+        "tag.dual",
+        "tag.mpl"
+      ],
+      "alternatives": [
+        "مثنى منصوب",
+        "مثنى مجرور",
+        "جمع مذكر سالم منصوب أو مجرور",
+        "جزء من الجذر"
+      ],
+      "decision": {
+        "evidence": "افحص فتح ما قبل الياء أو كسره والاتفاق والسياق المعجمي",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "case.fd09465442cb": {
+      "kind": "ambiguity",
+      "label": "ـات",
+      "tagRefs": [
+        "tag.fpl",
+        "tag.object"
+      ],
+      "alternatives": [
+        "جمع مؤنث سالم منصوب بالكسرة",
+        "مجرور بالكسرة",
+        "مفرد آخره ات"
+      ],
+      "decision": {
+        "evidence": "تحقق من بنية الجمع والعامل قبل اختيار العلامة",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "case.1357f0a53cd5": {
+      "kind": "ambiguity",
+      "label": "حذف النون",
+      "tagRefs": [
+        "tag.five",
+        "tag.mood",
+        "tag.dual"
+      ],
+      "alternatives": [
+        "نصب",
+        "جزم",
+        "أمر مبني"
+      ],
+      "decision": {
+        "evidence": "ميّز الفعل والزمن والأداة وألف الاثنين من ألف التفريق",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "case.b9c600d0db45": {
+      "kind": "ambiguity",
+      "label": "أب وأخ وحم وفو وذو",
+      "tagRefs": [
+        "tag.fiveN",
+        "tag.idafa"
+      ],
+      "alternatives": [
+        "إعراب بالحروف",
+        "بالحركات",
+        "حركات مقدرة"
+      ],
+      "decision": {
+        "evidence": "اشترط الإفراد والتكبير والإضافة لغير ياء المتكلم وفو بلا ميم وذو بمعنى صاحب",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "case.d2184b38adf4": {
+      "kind": "ambiguity",
+      "label": "المعتل الآخر",
+      "tagRefs": [
+        "tag.weak",
+        "tag.mood"
+      ],
+      "alternatives": [
+        "حركة ظاهرة",
+        "حركة مقدرة",
+        "حذف حرف العلة"
+      ],
+      "decision": {
+        "evidence": "ميّز الألف من الواو والياء وحدد الجازم",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "case.7a1bc65c64a6": {
+      "kind": "ambiguity",
+      "label": "وصف منصوب",
+      "tagRefs": [
+        "tag.adj",
+        "tag.hal"
+      ],
+      "alternatives": [
+        "نعت",
+        "حال",
+        "خبر ناسخ"
+      ],
+      "decision": {
+        "evidence": "افحص التعريف وصاحب الحال واكتمال الإسناد",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "case.2cc05236126a": {
+      "kind": "ambiguity",
+      "label": "تركيب من اسمين",
+      "tagRefs": [
+        "tag.nominal",
+        "tag.adj"
+      ],
+      "alternatives": [
+        "مبتدأ وخبر",
+        "منعوت ونعت",
+        "إضافة"
+      ],
+      "decision": {
+        "evidence": "اختبر التعريف والمطابقة والإسناد والجر",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "case.7dec143e591a": {
+      "kind": "ambiguity",
+      "label": "كتب",
+      "tagRefs": [
+        "tag.passive",
+        "tag.agent"
+      ],
+      "alternatives": [
+        "كَتَبَ",
+        "كُتِبَ",
+        "كُتُب"
+      ],
+      "decision": {
+        "evidence": "لا تعيّن الفاعل دون حسم البناء ونوع الكلمة",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "case.4d76b6853c61": {
+      "kind": "ambiguity",
+      "label": "الهاء والكاف ونا",
+      "tagRefs": [
+        "tag.pron",
+        "tag.object",
+        "tag.idafa"
+      ],
+      "alternatives": [
+        "مفعول به",
+        "مضاف إليه",
+        "مجرور بحرف",
+        "نا الفاعلين"
+      ],
+      "decision": {
+        "evidence": "حدّد المضيف واضبط آخر الفعل واربط الضمير بمرجعه",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "case.43aa8d8b50e0": {
+      "kind": "ambiguity",
+      "label": "التاء الأخيرة",
+      "tagRefs": [
+        "tag.ta",
+        "tag.pron"
+      ],
+      "alternatives": [
+        "تاء الفاعل",
+        "تاء التأنيث الساكنة",
+        "تاء أصلية"
+      ],
+      "decision": {
+        "evidence": "افحص ضبط التاء وما قبلها ونوع الكلمة",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "case.7754ad488aea": {
+      "kind": "ambiguity",
+      "label": "الواو",
+      "tagRefs": [
+        "tag.link",
+        "tag.pron"
+      ],
+      "alternatives": [
+        "عطف",
+        "استئناف",
+        "حال",
+        "واو الجماعة",
+        "أصلية"
+      ],
+      "decision": {
+        "evidence": "اختبر حدود الكلمة واتصال الواو بالفعل",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "case.adcec99ee186": {
+      "kind": "ambiguity",
+      "label": "فبالكتاب",
+      "tagRefs": [
+        "tag.prep",
+        "tag.link"
+      ],
+      "alternatives": [
+        "فاء وباء وأل واسم",
+        "تحليل غير محسوم"
+      ],
+      "decision": {
+        "evidence": "احفظ إزاحات كل جزء ولا تحذف ال التعريف من العرض",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "case.7486fd403fa6": {
+      "kind": "ambiguity",
+      "label": "اللذان واللتان",
+      "tagRefs": [
+        "tag.relative",
+        "tag.dual"
+      ],
+      "alternatives": [
+        "رفع بالألف",
+        "نصب أو جر بالياء"
+      ],
+      "decision": {
+        "evidence": "حدّد الموقع ولا تعمم بناء سائر الموصولات",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "case.22af05694230": {
+      "kind": "ambiguity",
+      "label": "صلة الموصول",
+      "tagRefs": [
+        "tag.relative"
+      ],
+      "alternatives": [
+        "صلة لا محل لها",
+        "جملة خبر لها محل"
+      ],
+      "decision": {
+        "evidence": "اربط العائد بالموصول وحدد حدود الصلة",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "case.6334ac7a1c6c": {
+      "kind": "ambiguity",
+      "label": "إلا",
+      "tagRefs": [
+        "tag.exception"
+      ],
+      "alternatives": [
+        "تام مثبت",
+        "تام منفي",
+        "ناقص منفي"
+      ],
+      "decision": {
+        "evidence": "سجّل احتمال البدل والنصب في التام المنفي وأعرب بحسب الموقع في المفرغ",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "case.3e0d86285e85": {
+      "kind": "ambiguity",
+      "label": "غير وسوى",
+      "tagRefs": [
+        "tag.exception",
+        "tag.idafa"
+      ],
+      "alternatives": [
+        "أداة استثناء اسمية",
+        "وصف"
+      ],
+      "decision": {
+        "evidence": "ميّز إعراب غير وسوى عن جر المضاف إليه بعدهما",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "case.cfdecf219c83": {
+      "kind": "ambiguity",
+      "label": "صباحا أو مكانا",
+      "tagRefs": [
+        "tag.time",
+        "tag.object"
+      ],
+      "alternatives": [
+        "ظرف",
+        "مفعول به",
+        "اسم مجرور"
+      ],
+      "decision": {
+        "evidence": "اختبر دلالة الزمن أو المكان وعلاقته بالفعل وحرف الجر",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "case.b69d5700ae72": {
+      "kind": "ambiguity",
+      "label": "مصدر منصوب",
+      "tagRefs": [
+        "tag.absolute",
+        "tag.object"
+      ],
+      "alternatives": [
+        "مفعول مطلق",
+        "مفعول به",
+        "مفعول لأجله"
+      ],
+      "decision": {
+        "evidence": "تحقق من علاقة المصدر بعامله ومعنى التعليل",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "case.e3ce39c222a4": {
+      "kind": "ambiguity",
+      "label": "اللام",
+      "tagRefs": [
+        "tag.prep",
+        "tag.mood"
+      ],
+      "alternatives": [
+        "جر",
+        "تعليل",
+        "أمر",
+        "ابتداء"
+      ],
+      "decision": {
+        "evidence": "افحص الاسم أو الفعل والمقصود وحركة المضارع",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "case.08b034994862": {
+      "kind": "ambiguity",
+      "label": "حتى",
+      "tagRefs": [
+        "tag.mood"
+      ],
+      "alternatives": [
+        "جر",
+        "غاية مع نصب المضارع",
+        "ابتداء"
+      ],
+      "decision": {
+        "evidence": "حدد الزمن النسبي والمعنى قبل النصب",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "case.53a82a942e55": {
+      "kind": "ambiguity",
+      "label": "فاء السببية",
+      "tagRefs": [
+        "tag.mood"
+      ],
+      "alternatives": [
+        "سببية",
+        "عاطفة",
+        "استئنافية"
+      ],
+      "decision": {
+        "evidence": "اختبر تقدم نفي أو طلب محض وعلاقة النتيجة",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "case.9dfeaf1a1442": {
+      "kind": "ambiguity",
+      "label": "فاعل غير ظاهر",
+      "tagRefs": [
+        "tag.pron",
+        "tag.agent"
+      ],
+      "alternatives": [
+        "مستتر",
+        "ضمير متصل",
+        "بناء للمجهول"
+      ],
+      "decision": {
+        "evidence": "لا تضف ضميرا مستترا إذا وجد فاعل متصل",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "case.6a494e11197d": {
+      "kind": "ambiguity",
+      "label": "جمع غير العاقل",
+      "tagRefs": [
+        "tag.hal",
+        "tag.broken",
+        "tag.adj"
+      ],
+      "alternatives": [
+        "مطابقة بالمفرد المؤنث",
+        "أنماط أخرى"
+      ],
+      "decision": {
+        "evidence": "تحقق من العقل والمعنى قبل رفض المطابقة",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "case.7b46634055af": {
+      "kind": "ambiguity",
+      "label": "حذف نون الاسم",
+      "tagRefs": [
+        "tag.dual",
+        "tag.mpl",
+        "tag.idafa"
+      ],
+      "alternatives": [
+        "مثنى مضاف",
+        "جمع مذكر سالم مضاف",
+        "نون أصلية"
+      ],
+      "decision": {
+        "evidence": "افصل حذف نون الإضافة عن حذف نون الأفعال الخمسة",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "case.4545d322d42a": {
+      "kind": "ambiguity",
+      "label": "شبه الجملة",
+      "tagRefs": [
+        "tag.nominal",
+        "tag.prep",
+        "tag.inna"
+      ],
+      "alternatives": [
+        "خبر مقدم",
+        "متعلق بفعل",
+        "صفة أو حال"
+      ],
+      "decision": {
+        "evidence": "ابحث عن المبتدأ المؤخر أو اسم الناسخ المؤخر واحتفظ بالمتعلقات الممكنة",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "case.413d25278e62": {
+      "kind": "ambiguity",
+      "label": "خبر إن جملة",
+      "tagRefs": [
+        "tag.inna",
+        "tag.verbal"
+      ],
+      "alternatives": [
+        "جملة فعلية في محل رفع",
+        "خبر مفرد",
+        "شبه جملة"
+      ],
+      "decision": {
+        "evidence": "عيّن محل الجملة مستقلا عن حركة الفعل داخلها",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "case.16ab43b2326c": {
+      "kind": "ambiguity",
+      "label": "ـة وـه",
+      "tagRefs": [
+        "tag.ta",
+        "tag.sound"
+      ],
+      "alternatives": [
+        "تاء مربوطة",
+        "هاء ضمير",
+        "هاء أصلية"
+      ],
+      "decision": {
+        "evidence": "اختبر الوصل ولا توحد الرسم في النص الأصلي",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "case.04f29a2f33fe": {
+      "kind": "ambiguity",
+      "label": "ألف أو همزة",
+      "tagRefs": [
+        "tag.hamza",
+        "tag.alif"
+      ],
+      "alternatives": [
+        "همزة وصل",
+        "همزة قطع",
+        "ألف لينة"
+      ],
+      "decision": {
+        "evidence": "استعمل الأصل الصرفي ولا تدمج أ وإ وآ في مفتاح التطابق التام",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "case.60d5efff305e": {
+      "kind": "ambiguity",
+      "label": "الشدة والتنوين",
+      "tagRefs": [
+        "tag.sound"
+      ],
+      "alternatives": [
+        "شدة مثبتة",
+        "تشكيل ناقص",
+        "وقف"
+      ],
+      "decision": {
+        "evidence": "غياب الحركة ليس سكونا ولا دليلا على البناء",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "case.0c28a6fd7000": {
+      "kind": "ambiguity",
+      "label": "هذا الذي",
+      "tagRefs": [
+        "tag.point",
+        "tag.relative"
+      ],
+      "alternatives": [
+        "بدل",
+        "خبر",
+        "صفة بحسب السياق"
+      ],
+      "decision": {
+        "evidence": "اختبر ما إذا اكتمل الخبر",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "case.fc336ee319db": {
+      "kind": "ambiguity",
+      "label": "الفتحة في الاسم",
+      "tagRefs": [
+        "tag.case"
+      ],
+      "alternatives": [
+        "نصب",
+        "جر الممنوع من الصرف"
+      ],
+      "decision": {
+        "evidence": "تحقق من منع الصرف وأل والإضافة",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "case.0a1af9013035": {
+      "kind": "ambiguity",
+      "label": "المقصور والمنقوص",
+      "tagRefs": [
+        "tag.case"
+      ],
+      "alternatives": [
+        "علامة مقدرة",
+        "علامة ظاهرة",
+        "حذف ياء"
+      ],
+      "decision": {
+        "evidence": "حدّد نوع الاسم والتعريف وحالته الإعرابية",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "case.1f3f82af99f3": {
+      "kind": "ambiguity",
+      "label": "ما أفعل",
+      "tagRefs": [
+        "tag.exclaim",
+        "tag.question"
+      ],
+      "alternatives": [
+        "تعجب",
+        "استفهام",
+        "نفي"
+      ],
+      "decision": {
+        "evidence": "افحص الضبط والقصد ولا تعتمد على الترقيم وحده",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "case.b5cebc68b6be": {
+      "kind": "ambiguity",
+      "label": "علم",
+      "tagRefs": [
+        "tag.lex",
+        "tag.root"
+      ],
+      "alternatives": [
+        "عَلَم",
+        "عِلْم",
+        "عَلِمَ",
+        "عَلَّمَ"
+      ],
+      "decision": {
+        "evidence": "قارن الجذر والوزن والتعدية والمعنى",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "case.400316368ccf": {
+      "kind": "ambiguity",
+      "label": "علامة الوقف",
+      "tagRefs": [
+        "tag.sign"
+      ],
+      "alternatives": [
+        "نهاية جملة",
+        "اقتباس",
+        "فاصل"
+      ],
+      "decision": {
+        "evidence": "احتفظ بالإزاحة الأصلية ولا تجعل الوقف علامة إعراب",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "case.bc1f332bb6fe": {
+      "kind": "ambiguity",
+      "label": "اسم قبل فعل",
+      "tagRefs": [
+        "tag.agent",
+        "tag.verbal",
+        "tag.nominal"
+      ],
+      "alternatives": [
+        "مبتدأ خبره جملة فعلية",
+        "عنصر تابع لسياق سابق"
+      ],
+      "decision": {
+        "evidence": "ميّز التحليل المدرسي عن علاقة nsubj الآلية",
+        "ifUnresolved": "keep-competing-readings",
+        "autoAccept": false
+      },
+      "operationRefs": [
+        "op.compare",
+        "op.check",
+        "op.abstain"
+      ],
+      "scope": "editorial"
+    },
+    "rule.fplAcc": {
+      "kind": "rule",
+      "label": "جمع المؤنث السالم · fplAcc",
+      "tagRefs": [
+        "tag.fpl"
+      ],
+      "when": {
+        "pos": "noun",
+        "number": "soundFPlural",
+        "case": "acc"
+      },
+      "infer": {
+        "marker": "kasra",
+        "reason": "substitute"
+      },
+      "scope": "editorial"
+    },
+    "rule.dualNom": {
+      "kind": "rule",
+      "label": "المثنى · dualNom",
+      "tagRefs": [
+        "tag.dual"
+      ],
+      "when": {
+        "pos": "noun",
+        "number": "dual",
+        "case": "nom"
+      },
+      "infer": {
+        "marker": "alif",
+        "reason": "substitute"
+      },
+      "scope": "editorial"
+    },
+    "rule.dualAcc": {
+      "kind": "rule",
+      "label": "المثنى · dualAcc",
+      "tagRefs": [
+        "tag.dual"
+      ],
+      "when": {
+        "pos": "noun",
+        "number": "dual",
+        "case": "acc"
+      },
+      "infer": {
+        "marker": "ya",
+        "reason": "substitute"
+      },
+      "scope": "editorial"
+    },
+    "rule.dualGen": {
+      "kind": "rule",
+      "label": "المثنى · dualGen",
+      "tagRefs": [
+        "tag.dual"
+      ],
+      "when": {
+        "pos": "noun",
+        "number": "dual",
+        "case": "gen"
+      },
+      "infer": {
+        "marker": "ya",
+        "reason": "substitute"
+      },
+      "scope": "editorial"
+    },
+    "rule.mplNom": {
+      "kind": "rule",
+      "label": "جمع المذكر السالم · mplNom",
+      "tagRefs": [
+        "tag.mpl"
+      ],
+      "when": {
+        "pos": "noun",
+        "number": "soundMPlural",
+        "case": "nom"
+      },
+      "infer": {
+        "marker": "waw",
+        "reason": "substitute"
+      },
+      "scope": "editorial"
+    },
+    "rule.mplAcc": {
+      "kind": "rule",
+      "label": "جمع المذكر السالم · mplAcc",
+      "tagRefs": [
+        "tag.mpl"
+      ],
+      "when": {
+        "pos": "noun",
+        "number": "soundMPlural",
+        "case": "acc"
+      },
+      "infer": {
+        "marker": "ya",
+        "reason": "substitute"
+      },
+      "scope": "editorial"
+    },
+    "rule.mplGen": {
+      "kind": "rule",
+      "label": "جمع المذكر السالم · mplGen",
+      "tagRefs": [
+        "tag.mpl"
+      ],
+      "when": {
+        "pos": "noun",
+        "number": "soundMPlural",
+        "case": "gen"
+      },
+      "infer": {
+        "marker": "ya",
+        "reason": "substitute"
+      },
+      "scope": "editorial"
+    },
+    "rule.fiveInd": {
+      "kind": "rule",
+      "label": "الأفعال الخمسة · fiveInd",
+      "tagRefs": [
+        "tag.five"
+      ],
+      "when": {
+        "pos": "verb",
+        "form": "fiveVerbs",
+        "mood": "indicative"
+      },
+      "infer": {
+        "marker": "retainNun"
+      },
+      "scope": "editorial"
+    },
+    "rule.fiveSub": {
+      "kind": "rule",
+      "label": "الأفعال الخمسة · fiveSub",
+      "tagRefs": [
+        "tag.five"
+      ],
+      "when": {
+        "pos": "verb",
+        "form": "fiveVerbs",
+        "mood": "subjunctive"
+      },
+      "infer": {
+        "marker": "dropNun"
+      },
+      "scope": "editorial"
+    },
+    "rule.fiveJus": {
+      "kind": "rule",
+      "label": "الأفعال الخمسة · fiveJus",
+      "tagRefs": [
+        "tag.five"
+      ],
+      "when": {
+        "pos": "verb",
+        "form": "fiveVerbs",
+        "mood": "jussive"
+      },
+      "infer": {
+        "marker": "dropNun"
+      },
+      "scope": "editorial"
+    },
+    "rule.weakJus": {
+      "kind": "rule",
+      "label": "المعتل · weakJus",
+      "tagRefs": [
+        "tag.weak"
+      ],
+      "when": {
+        "pos": "verb",
+        "form": "weakFinalSimple",
+        "mood": "jussive"
+      },
+      "infer": {
+        "marker": "dropWeak"
+      },
+      "scope": "editorial"
+    },
+    "rule.innaN": {
+      "kind": "rule",
+      "label": "إن وأخواتها · innaN",
+      "tagRefs": [
+        "tag.inna"
+      ],
+      "when": {
+        "role": "innaNoun",
+        "declension": "inflected"
+      },
+      "infer": {
+        "case": "acc"
+      },
+      "scope": "editorial"
+    },
+    "rule.kanaN": {
+      "kind": "rule",
+      "label": "كان وأخواتها · kanaN",
+      "tagRefs": [
+        "tag.kana"
+      ],
+      "when": {
+        "role": "kanaNoun",
+        "declension": "inflected"
+      },
+      "infer": {
+        "case": "nom"
+      },
+      "scope": "editorial"
+    },
+    "rule.innaP": {
+      "kind": "rule",
+      "label": "إن وأخواتها · innaP",
+      "tagRefs": [
+        "tag.inna"
+      ],
+      "when": {
+        "role": "innaPredicate",
+        "declension": "inflected"
+      },
+      "infer": {
+        "case": "nom"
+      },
+      "scope": "editorial"
+    },
+    "rule.kanaP": {
+      "kind": "rule",
+      "label": "كان وأخواتها · kanaP",
+      "tagRefs": [
+        "tag.kana"
+      ],
+      "when": {
+        "role": "kanaPredicate",
+        "declension": "inflected"
+      },
+      "infer": {
+        "case": "acc"
+      },
+      "scope": "editorial"
+    },
+    "rule.object": {
+      "kind": "rule",
+      "label": "المفعول به · object",
+      "tagRefs": [
+        "tag.object"
+      ],
+      "when": {
+        "role": "object",
+        "declension": "inflected"
+      },
+      "infer": {
+        "case": "acc"
+      },
+      "scope": "editorial"
+    },
+    "rule.agent": {
+      "kind": "rule",
+      "label": "الفاعل · agent",
+      "tagRefs": [
+        "tag.agent"
+      ],
+      "when": {
+        "role": "agent",
+        "declension": "inflected"
+      },
+      "infer": {
+        "case": "nom"
+      },
+      "scope": "editorial"
+    },
+    "rule.passive": {
+      "kind": "rule",
+      "label": "البناء للمجهول · passive",
+      "tagRefs": [
+        "tag.passive"
+      ],
+      "when": {
+        "role": "passiveAgent",
+        "declension": "inflected"
+      },
+      "infer": {
+        "case": "nom"
+      },
+      "scope": "editorial"
+    },
+    "rule.gen": {
+      "kind": "rule",
+      "label": "الإضافة · gen",
+      "tagRefs": [
+        "tag.idafa"
+      ],
+      "when": {
+        "role": "possessor",
+        "declension": "inflected"
+      },
+      "infer": {
+        "case": "gen"
+      },
+      "scope": "editorial"
+    },
+    "rule.lan": {
+      "kind": "rule",
+      "label": "نصب المضارع · lan",
+      "tagRefs": [
+        "tag.mood"
+      ],
+      "when": {
+        "pos": "verb",
+        "tense": "present",
+        "governor": "lan",
+        "declension": "inflected"
+      },
+      "infer": {
+        "mood": "subjunctive"
+      },
+      "scope": "editorial"
+    },
+    "rule.lam": {
+      "kind": "rule",
+      "label": "نصب المضارع · lam",
+      "tagRefs": [
+        "tag.mood"
+      ],
+      "when": {
+        "pos": "verb",
+        "tense": "present",
+        "governor": "lamNegative",
+        "declension": "inflected"
+      },
+      "infer": {
+        "mood": "jussive"
+      },
+      "scope": "editorial"
+    }
+  }
+}

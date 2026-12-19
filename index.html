@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#124b48">
+<title>مرسل · اللغة العربية</title>
+<link rel="icon" href="./src/mark.svg">
+<link rel="stylesheet" href="./src/app.css">
+<script type="module" src="./src/app.mjs"></script>
+</head>
+<body>
+<header><div class="wrap top">
+  <img src="./src/mark.svg" width="42" alt=""><strong>مُرسَل</strong><span>اللغة العربية</span>
+  <small id="status" role="status">جارٍ التحميل…</small>
+</div></header>
+<main class="wrap">
+ <section class="hero">
+  <div><b>التعليم الابتدائي &nbsp; / &nbsp; الجزائر</b>
+  <h1>دليل دروس اللغة العربية</h1>
+  <p>اختر سنتك الدراسية، ثم استكشف المقاطع والدروس.</p></div>
+  <img src="./src/books.svg" alt="">
+ </section>
+ <div id="error" role="alert"></div>
+ <section id="app" hidden>
+  <nav id="grades" aria-label="السنة الدراسية"></nav>
+  <div class="columns">
+   <aside><h2>المقاطع التعليمية</h2><nav id="units" aria-label="المقطع"></nav></aside>
+   <section class="lessons">
+    <div class="tools"><label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" placeholder="ابحث في السنة…" aria-label="بحث في السنة"></label>
+    <select id="strand" aria-label="المجال"><option value="">كل المجالات</option></select></div>
+    <div class="heading"><h2 id="title"></h2><small id="count" aria-live="polite"></small></div>
+    <div id="list"></div>
+   </section>
+  </div>
+ </section>
+ <footer>خريطة تعليمية غير رسمية مستندة إلى مخططات سبتمبر ٢٠٢٢. قد تختلف العناوين حسب الطبعة.</footer>
+</main>
+<dialog id="detail" aria-labelledby="name"><form method="dialog"><button aria-label="إغلاق">×</button></form><div id="body"></div></dialog>
+</body></html>

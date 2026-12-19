@@ -1,0 +1,969 @@
+{
+  "dataset": "dz.ar.primary.2022-map",
+  "version": "1.0.0",
+  "records": {
+    "src.c0": {
+      "kind": "source",
+      "label": "المخططات السنوية سبتمبر 2022 للسنة 1 ابتدائي موقع المنارة التعليمي | PDF",
+      "url": "https://www.scribd.com/document/680198082/%D8%A7%D9%84%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA-%D8%A7%D9%84%D8%B3%D9%86%D9%88%D9%8A%D8%A9-%D8%B3%D8%A8%D8%AA%D9%85%D8%A8%D8%B1-2022-%D9%84%D9%84%D8%B3%D9%86%D8%A9-1-%D8%A7%D8%A8%D8%AA%D8%AF%D8%A7%D8%A6%D9%8A-%D9%85%D9%88%D9%82%D8%B9-%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A",
+      "category": "mirrored-plan"
+    },
+    "src.b0": {
+      "kind": "source",
+      "label": "المخططات السنوية سبتمبر 2022 للسنة 2 ابتدائي موقع المنارة التعليمي | PDF",
+      "url": "https://www.scribd.com/document/925314528/%D8%A7%D9%84%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA-%D8%A7%D9%84%D8%B3%D9%86%D9%88%D9%8A%D8%A9-%D8%B3%D8%A8%D8%AA%D9%85%D8%A8%D8%B1-2022-%D9%84%D9%84%D8%B3%D9%86%D8%A9-2-%D8%A7%D8%A8%D8%AA%D8%AF%D8%A7%D8%A6%D9%8A-%D9%85%D9%88%D9%82%D8%B9-%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A",
+      "category": "mirrored-plan"
+    },
+    "src.c1": {
+      "kind": "source",
+      "label": "المخططات السنوية سبتمبر 2022 للسنة 3 ابتدائي اللغة العربية موقع المنارة التعليمي | PDF",
+      "url": "https://www.scribd.com/document/825173632/%D8%A7%D9%84%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA-%D8%A7%D9%84%D8%B3%D9%86%D9%88%D9%8A%D8%A9-%D8%B3%D8%A8%D8%AA%D9%85%D8%A8%D8%B1-2022-%D9%84%D9%84%D8%B3%D9%86%D8%A9-3-%D8%A7%D8%A8%D8%AA%D8%AF%D8%A7%D8%A6%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-%D9%85%D9%88%D9%82%D8%B9-%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A",
+      "category": "mirrored-plan"
+    },
+    "src.d6": {
+      "kind": "source",
+      "label": "المخططات السنوية سبتمبر 2022 للسنة 4 ابتدائي اللغة العربية موقع المنارة التعليمي | PDF",
+      "url": "https://www.scribd.com/document/786339053/%D8%A7%D9%84%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA-%D8%A7%D9%84%D8%B3%D9%86%D9%88%D9%8A%D8%A9-%D8%B3%D8%A8%D8%AA%D9%85%D8%A8%D8%B1-2022-%D9%84%D9%84%D8%B3%D9%86%D8%A9-4-%D8%A7%D8%A8%D8%AA%D8%AF%D8%A7%D8%A6%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-%D9%85%D9%88%D9%82%D8%B9-%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A",
+      "category": "mirrored-plan"
+    },
+    "src.d0": {
+      "kind": "source",
+      "label": "المخططات السنوية سبتمبر 2022 للسنة 5 ابتدائي اللغة العربية موقع المنارة التعليمي | PDF",
+      "url": "https://www.scribd.com/document/789686966/%D8%A7%D9%84%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA-%D8%A7%D9%84%D8%B3%D9%86%D9%88%D9%8A%D8%A9-%D8%B3%D8%A8%D8%AA%D9%85%D8%A8%D8%B1-2022-%D9%84%D9%84%D8%B3%D9%86%D8%A9-5-%D8%A7%D8%A8%D8%AA%D8%AF%D8%A7%D8%A6%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-%D9%85%D9%88%D9%82%D8%B9-%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A",
+      "category": "mirrored-plan"
+    },
+    "src.a9": {
+      "kind": "source",
+      "label": "ملخص مناهج الطور الأول من التعليم الابتدائي",
+      "url": "https://education.gov.dz/wp-content/uploads/2015/04/%D9%85%D9%84%D8%AE%D8%B5-%D8%A7%D9%84%D8%B7%D9%88%D8%B1-%D8%A7%D8%A8%D8%AA%D8%AF%D8%A7%D8%A6%D9%8A.pdf#page=14",
+      "category": "ministry"
+    },
+    "src.a8": {
+      "kind": "source",
+      "label": "وزير التربية الوطنية ينشّط ندوة صحفية يقدّم فيها توضيحات حول الترتيبات البيداغوجية الجديدة الخا",
+      "url": "https://www.education.gov.dz/2026/07/30/%D9%88%D8%B2%D9%8A%D8%B1-%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9-%D9%8A%D9%86%D8%B4%D9%91%D8%B7-%D9%86%D8%AF%D9%88%D8%A9-%D8%B5%D8%AD%D9%81%D9%8A%D8%A9/",
+      "category": "ministry"
+    },
+    "src.b1": {
+      "kind": "source",
+      "label": "دليل كتاب اللغة العربية - 3 ابتدائي PDF | PDF",
+      "url": "https://www.scribd.com/document/458889297/%D8%AF%D9%84%D9%8A%D9%84-%D9%83%D8%AA%D8%A7%D8%A8-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-3-%D8%A7%D8%A8%D8%AA%D8%AF%D8%A7%D8%A6%D9%8A-pdf",
+      "category": "supplement"
+    },
+    "src.a3": {
+      "kind": "source",
+      "label": "دليل الأستاذ س4 PDF | PDF",
+      "url": "https://www.scribd.com/document/440519666/%D8%AF%D9%84%D9%8A%D9%84-%D8%A7%D9%84%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0-%D8%B34-pdf",
+      "category": "supplement"
+    },
+    "src.b11": {
+      "kind": "source",
+      "label": "التوزيع السنوي للسنة 05 ابتدائي 2022 - 2023 موقع المنارة التعليمي | PDF",
+      "url": "https://www.scribd.com/document/808599146/%D8%A7%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D8%B3%D9%86%D9%88%D9%8A-%D9%84%D9%84%D8%B3%D9%86%D8%A9-05-%D8%A7%D8%A8%D8%AA%D8%AF%D8%A7%D8%A6%D9%8A-2022-2023-%D9%85%D9%88%D9%82%D8%B9-%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A",
+      "category": "supplement"
+    },
+    "src.b6": {
+      "kind": "source",
+      "label": "تحضير نصوص اللغة العربية للسنة الثالثة 3 ابتدائي الجيل الثاني",
+      "url": "https://www.h-onec.com/2021/07/3ap-arabic-Preparation-textes.html",
+      "category": "supplement"
+    },
+    "src.a6": {
+      "kind": "source",
+      "label": "تحضير نصوص اللغة العربية للسنة الرابعة إبتدائي - الجيل الثاني | موقع التعليم الجزائري - Dzetude",
+      "url": "https://www.dzetude.com/%D8%AA%D8%AD%D8%B6%D9%8A%D8%B1-%D9%86%D8%B5%D9%88%D8%B5-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-4ap-2g/",
+      "category": "supplement"
+    },
+    "src.a7": {
+      "kind": "source",
+      "label": "دراسة نصوص القراءة في السنة الخامسة، جدول المحاور",
+      "url": "https://asjp.cerist.dz/en/downArticle/658/9/1/276995#page=6",
+      "category": "supplement"
+    },
+    "src.d3": {
+      "kind": "source",
+      "label": "دراسة تحليلية لميدان فهم المنطوق من منظور مناهج الجيل الثاني السنة الثانية من التعليم الابتدائي",
+      "url": "https://www.scribd.com/document/554901892/%D8%AF%D8%B1%D8%A7%D8%B3%D8%A9-%D8%AA%D8%AD%D9%84%D9%8A%D9%84%D9%8A%D8%A9-%D9%84%D9%85%D9%8A%D8%AF%D8%A7%D9%86-%D9%81%D9%87%D9%85-%D8%A7%D9%84%D9%85%D9%86%D8%B7%D9%88%D9%82-%D9%85%D9%86-%D9%85%D9%86%D8%B8%D9%88%D8%B1-%D9%85%D9%86%D8%A7%D9%87%D8%AC-%D8%A7%D9%84%D8%AC%D9%8A%D9%84-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D8%B3%D9%86%D8%A9-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%D8%A9-%D9%85%D9%86-%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85-%D8%A7%D9%84%D8%A7%D8%A8%D8%AA%D8%AF%D8%A7%D8%A6%D9%8A-%D9%86%D9%85%D9%88%D8%B0%D8%AC%D8%A7-Analytic-Study-for-Spoken-Comprehension-Activit",
+      "category": "supplement"
+    },
+    "src.c6": {
+      "kind": "source",
+      "label": "نصوص فهم المنطوق السنة الثالثة ابتدائي | فيديوهات تعليمية",
+      "url": "https://eddirasa.com/videos/%D9%85%D9%87%D8%A7%D8%B1%D8%A9/%D9%86%D8%B5%D9%88%D8%B5-%D9%81%D9%87%D9%85-%D8%A7%D9%84%D9%85%D9%86%D8%B7%D9%88%D9%82-%D8%A7%D9%84%D8%B3%D9%86%D8%A9-%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%D8%A9-%D8%A7%D8%A8%D8%AA%D8%AF%D8%A7%D8%A6%D9%8A/",
+      "category": "supplement"
+    },
+    "src.b7": {
+      "kind": "source",
+      "label": "جميع نصوص فهم المنطوق للسنة الرابعة إبتدائي - الجيل الثاني | موقع التعليم الجزائري - Dzetude",
+      "url": "https://www.dzetude.com/%D8%AC%D9%85%D9%8A%D8%B9-%D9%86%D8%B5%D9%88%D8%B5-%D9%81%D9%87%D9%85-%D8%A7%D9%84%D9%85%D9%86%D8%B7%D9%88%D9%82-4ap-2g/",
+      "category": "supplement"
+    },
+    "src.b8": {
+      "kind": "source",
+      "label": "نصوص فهم المنطوق لغة عربية 5 إبتدائي | ستار الجيريا",
+      "url": "https://www.staralgeria.net/%D9%86%D8%B5%D9%88%D8%B5-%D9%81%D9%87%D9%85-%D8%A7%D9%84%D9%85%D9%86%D8%B7%D9%88%D9%82-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-5ap-2g/",
+      "category": "supplement"
+    },
+    "src.a0": {
+      "kind": "source",
+      "label": "التوزيع السنوي للسنة 01 ابتدائي 2023 - 2024 موقع المنارة التعليمي | PDF",
+      "url": "https://www.scribd.com/document/726516844/%D8%A7%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D8%B3%D9%86%D9%88%D9%8A-%D9%84%D9%84%D8%B3%D9%86%D8%A9-01-%D8%A7%D8%A8%D8%AA%D8%AF%D8%A7%D8%A6%D9%8A-2023-2024-%D9%85%D9%88%D9%82%D8%B9-%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A",
+      "category": "supplement"
+    },
+    "src.d1": {
+      "kind": "source",
+      "label": "المخطط_السنوي_السنة_5_ابتدائي_2026-2027.pdf | PDF",
+      "url": "https://www.scribd.com/document/1093029515/%D8%A7%D9%84%D9%85%D8%AE%D8%B7%D8%B7-%D8%A7%D9%84%D8%B3%D9%86%D9%88%D9%8A-%D8%A7%D9%84%D8%B3%D9%86%D8%A9-5-%D8%A7%D8%A8%D8%AA%D8%AF%D8%A7%D8%A6%D9%8A-2026-2027-pdf",
+      "category": "supplement"
+    },
+    "src.b2": {
+      "kind": "source",
+      "label": "المخطّط السّنوي لبناء التّعلّمات 2026 س3 | PDF",
+      "url": "https://www.scribd.com/document/941109956/%D8%A7%D9%84%D9%85%D8%AE%D8%B7%D9%91%D8%B7-%D8%A7%D9%84%D8%B3%D9%91%D9%86%D9%88%D9%8A-%D9%84%D8%A8%D9%86%D8%A7%D8%A1-%D8%A7%D9%84%D8%AA%D9%91%D8%B9%D9%84%D9%91%D9%85%D8%A7%D8%AA-2026-%D8%B33",
+      "category": "supplement"
+    },
+    "src.d5": {
+      "kind": "source",
+      "label": "الأسْماءُ المَوْصولَةُ 1/ 2 | تعلم العربية",
+      "url": "https://learning.aljazeera.net/ar/node/19497",
+      "category": "supplement"
+    },
+    "src.f0": {
+      "kind": "source",
+      "label": "جدول النصوص والمحفوظات للسنة الثانية",
+      "url": "https://archives.univ-biskra.dz/bitstream/123456789/9886/1/57.pdf#page=57",
+      "category": "supplement"
+    },
+    "src.f1": {
+      "kind": "source",
+      "label": "المخططات السنوية للسنة الثانية، وزارة التربية الوطنية",
+      "url": "https://education.gov.dz/wp-content/uploads/2015/04/plan-ann-2AP.pdf#page=12",
+      "category": "ministry"
+    },
+    "src.f2": {
+      "kind": "source",
+      "label": "تحليل وحدات السنة الثالثة، جامعة ميلة",
+      "url": "https://opac.univ-mila.dz/z/800249211.pdf#page=62",
+      "category": "supplement"
+    },
+    "src.oral": {
+      "kind": "source",
+      "label": "فهرس المنطوق للسنتين الأولى والثانية",
+      "url": "https://www.qissmi.com/2024/08/blog-post_28.html",
+      "category": "supplement"
+    },
+    "op.listen": {
+      "kind": "operation",
+      "label": "تحديد الفكرة من المسموع",
+      "input": "audioOrTranscript",
+      "result": "learnerResponse"
+    },
+    "op.sequence": {
+      "kind": "operation",
+      "label": "ترتيب أحداث",
+      "input": "textOrSpan",
+      "result": "learnerResponse"
+    },
+    "op.retell": {
+      "kind": "operation",
+      "label": "إعادة سرد",
+      "input": "textOrSpan",
+      "result": "learnerResponse"
+    },
+    "op.infer": {
+      "kind": "operation",
+      "label": "استنتاج معنى من السياق",
+      "input": "textOrSpan",
+      "result": "learnerResponse"
+    },
+    "op.read": {
+      "kind": "operation",
+      "label": "قراءة جهرية",
+      "input": "textOrSpan",
+      "result": "learnerResponse"
+    },
+    "op.segment": {
+      "kind": "operation",
+      "label": "فصل اللواصق مع حفظ الأصل",
+      "input": "textOrSpan",
+      "result": "segments"
+    },
+    "op.identify": {
+      "kind": "operation",
+      "label": "تعيين العنصر",
+      "input": "textOrSpan",
+      "result": "learnerResponse"
+    },
+    "op.compare": {
+      "kind": "operation",
+      "label": "مقارنة قراءتين",
+      "input": "textOrSpan",
+      "result": "readings"
+    },
+    "op.transform": {
+      "kind": "operation",
+      "label": "تحويل مع ضبط المطابقة",
+      "input": "textOrSpan",
+      "result": "learnerResponse"
+    },
+    "op.parse": {
+      "kind": "operation",
+      "label": "إعراب معلل",
+      "input": "textOrSpan",
+      "result": "readings"
+    },
+    "op.correct": {
+      "kind": "operation",
+      "label": "تصحيح بخطوات",
+      "input": "textOrSpan",
+      "result": "learnerResponse"
+    },
+    "op.dictate": {
+      "kind": "operation",
+      "label": "إملاء",
+      "input": "textOrSpan",
+      "result": "learnerResponse"
+    },
+    "op.trace": {
+      "kind": "operation",
+      "label": "رسم الحرف",
+      "input": "textOrSpan",
+      "result": "learnerResponse"
+    },
+    "op.compose": {
+      "kind": "operation",
+      "label": "إنتاج نص",
+      "input": "writingPrompt",
+      "result": "learnerResponse"
+    },
+    "op.recite": {
+      "kind": "operation",
+      "label": "استظهار",
+      "input": "textOrSpan",
+      "result": "learnerResponse"
+    },
+    "op.retrieve": {
+      "kind": "operation",
+      "label": "استرجاع موضع الشاهد",
+      "input": "textOrSpan",
+      "result": "learnerResponse"
+    },
+    "op.match": {
+      "kind": "operation",
+      "label": "ربط المعنى باللفظ",
+      "input": "textOrSpan",
+      "result": "learnerResponse"
+    },
+    "op.vocalize": {
+      "kind": "operation",
+      "label": "ضبط بالشكل",
+      "input": "textOrSpan",
+      "result": "readings"
+    },
+    "op.check": {
+      "kind": "operation",
+      "label": "تدقيق اتساق التحليل",
+      "input": "analysis",
+      "result": "review"
+    },
+    "op.abstain": {
+      "kind": "operation",
+      "label": "إحالة الغامض للمراجعة",
+      "input": "analysis",
+      "result": "review"
+    },
+    "strand.reading": {
+      "kind": "strand",
+      "label": "فهم المكتوب وقراءة"
+    },
+    "strand.listening": {
+      "kind": "strand",
+      "label": "فهم المنطوق"
+    },
+    "strand.oral": {
+      "kind": "strand",
+      "label": "صيغ وتعبير شفوي"
+    },
+    "strand.syntax": {
+      "kind": "strand",
+      "label": "تراكيب ونحو"
+    },
+    "strand.morphology": {
+      "kind": "strand",
+      "label": "صرف وتحويل"
+    },
+    "strand.spelling": {
+      "kind": "strand",
+      "label": "خط وإملاء"
+    },
+    "strand.vocabulary": {
+      "kind": "strand",
+      "label": "رصيد لغوي"
+    },
+    "strand.recitation": {
+      "kind": "strand",
+      "label": "محفوظات"
+    },
+    "strand.writing": {
+      "kind": "strand",
+      "label": "إنتاج كتابي ومشروعات"
+    },
+    "tag.dual": {
+      "kind": "concept",
+      "label": "المثنى"
+    },
+    "tag.fpl": {
+      "kind": "concept",
+      "label": "جمع المؤنث السالم"
+    },
+    "tag.mpl": {
+      "kind": "concept",
+      "label": "جمع المذكر السالم"
+    },
+    "tag.broken": {
+      "kind": "concept",
+      "label": "جمع التكسير"
+    },
+    "tag.verb": {
+      "kind": "concept",
+      "label": "الفعل"
+    },
+    "tag.mood": {
+      "kind": "concept",
+      "label": "نصب المضارع"
+    },
+    "tag.five": {
+      "kind": "concept",
+      "label": "الأفعال الخمسة"
+    },
+    "tag.nominal": {
+      "kind": "concept",
+      "label": "الجملة الاسمية"
+    },
+    "tag.verbal": {
+      "kind": "concept",
+      "label": "الجملة الفعلية"
+    },
+    "tag.kana": {
+      "kind": "concept",
+      "label": "كان وأخواتها"
+    },
+    "tag.inna": {
+      "kind": "concept",
+      "label": "إن وأخواتها"
+    },
+    "tag.noun": {
+      "kind": "concept",
+      "label": "الاسم"
+    },
+    "tag.case": {
+      "kind": "concept",
+      "label": "علامات الإعراب"
+    },
+    "tag.fiveN": {
+      "kind": "concept",
+      "label": "الأسماء الخمسة"
+    },
+    "tag.adj": {
+      "kind": "concept",
+      "label": "النعت"
+    },
+    "tag.hal": {
+      "kind": "concept",
+      "label": "الحال"
+    },
+    "tag.agent": {
+      "kind": "concept",
+      "label": "الفاعل"
+    },
+    "tag.object": {
+      "kind": "concept",
+      "label": "المفعول به"
+    },
+    "tag.passive": {
+      "kind": "concept",
+      "label": "البناء للمجهول"
+    },
+    "tag.weak": {
+      "kind": "concept",
+      "label": "المعتل"
+    },
+    "tag.idafa": {
+      "kind": "concept",
+      "label": "الإضافة"
+    },
+    "tag.prep": {
+      "kind": "concept",
+      "label": "الجر"
+    },
+    "tag.relative": {
+      "kind": "concept",
+      "label": "الموصول"
+    },
+    "tag.pron": {
+      "kind": "concept",
+      "label": "الضمائر"
+    },
+    "tag.neg": {
+      "kind": "concept",
+      "label": "النفي"
+    },
+    "tag.question": {
+      "kind": "concept",
+      "label": "الاستفهام"
+    },
+    "tag.exception": {
+      "kind": "concept",
+      "label": "الاستثناء"
+    },
+    "tag.absolute": {
+      "kind": "concept",
+      "label": "المفعول المطلق"
+    },
+    "tag.time": {
+      "kind": "concept",
+      "label": "الظرف"
+    },
+    "tag.link": {
+      "kind": "concept",
+      "label": "العطف"
+    },
+    "tag.hamza": {
+      "kind": "concept",
+      "label": "الهمزة"
+    },
+    "tag.ta": {
+      "kind": "concept",
+      "label": "التاء"
+    },
+    "tag.alif": {
+      "kind": "concept",
+      "label": "الألف"
+    },
+    "tag.sound": {
+      "kind": "concept",
+      "label": "الصوت والحرف"
+    },
+    "tag.root": {
+      "kind": "concept",
+      "label": "الاشتقاق"
+    },
+    "tag.story": {
+      "kind": "concept",
+      "label": "السرد"
+    },
+    "tag.describe": {
+      "kind": "concept",
+      "label": "الوصف"
+    },
+    "tag.argue": {
+      "kind": "concept",
+      "label": "الحجاج"
+    },
+    "tag.lex": {
+      "kind": "concept",
+      "label": "الدلالة"
+    },
+    "tag.sign": {
+      "kind": "concept",
+      "label": "الترقيم"
+    },
+    "tag.exclaim": {
+      "kind": "concept",
+      "label": "التعجب"
+    },
+    "tag.point": {
+      "kind": "concept",
+      "label": "الإشارة"
+    },
+    "tag.beginner": {
+      "kind": "concept",
+      "label": "المبتدأ"
+    },
+    "tag.predicate": {
+      "kind": "concept",
+      "label": "الخبر"
+    },
+    "tag.person": {
+      "kind": "concept",
+      "label": "الضمير المتصل"
+    },
+    "tag.future": {
+      "kind": "concept",
+      "label": "الاستقبال"
+    },
+    "tag.request": {
+      "kind": "concept",
+      "label": "الطلب"
+    },
+    "tag.condition": {
+      "kind": "concept",
+      "label": "الشرط"
+    },
+    "tag.gender": {
+      "kind": "concept",
+      "label": "المذكر والمؤنث"
+    },
+    "tag.number": {
+      "kind": "concept",
+      "label": "الإفراد والتثنية والجمع"
+    },
+    "tag.connect": {
+      "kind": "concept",
+      "label": "التعليل"
+    },
+    "tag.passiveAgent": {
+      "kind": "concept",
+      "label": "نائب الفاعل"
+    },
+    "tag.vocal": {
+      "kind": "concept",
+      "label": "الحركات والمدود"
+    },
+    "tag.phrase": {
+      "kind": "concept",
+      "label": "الجار والمجرور والظرف"
+    },
+    "tag.dialogue": {
+      "kind": "concept",
+      "label": "الحوار"
+    },
+    "tag.spelling": {
+      "kind": "concept",
+      "label": "الرسم الإملائي"
+    },
+    "tag.past": {
+      "kind": "concept",
+      "label": "الماضي"
+    },
+    "tag.present": {
+      "kind": "concept",
+      "label": "المضارع"
+    },
+    "tag.imperative": {
+      "kind": "concept",
+      "label": "الأمر"
+    },
+    "tag.verbalNoun": {
+      "kind": "concept",
+      "label": "المصدر"
+    },
+    "tag.activePart": {
+      "kind": "concept",
+      "label": "اسم الفاعل"
+    },
+    "tag.passivePart": {
+      "kind": "concept",
+      "label": "اسم المفعول"
+    },
+    "feature.pos": {
+      "kind": "feature",
+      "label": "نوع الكلمة",
+      "values": [
+        "noun",
+        "verb",
+        "particle",
+        "pronoun",
+        "punctuation",
+        "unknown"
+      ]
+    },
+    "feature.case": {
+      "kind": "feature",
+      "label": "الإعراب الاسمي",
+      "values": [
+        "nom",
+        "acc",
+        "gen"
+      ]
+    },
+    "feature.mood": {
+      "kind": "feature",
+      "label": "إعراب المضارع",
+      "values": [
+        "indicative",
+        "subjunctive",
+        "jussive"
+      ]
+    },
+    "feature.gender": {
+      "kind": "feature",
+      "label": "الجنس",
+      "values": [
+        "masculine",
+        "feminine",
+        "common"
+      ]
+    },
+    "feature.number": {
+      "kind": "feature",
+      "label": "العدد والنوع",
+      "values": [
+        "singular",
+        "dual",
+        "soundFPlural",
+        "soundMPlural",
+        "brokenPlural",
+        "plural"
+      ]
+    },
+    "feature.tense": {
+      "kind": "feature",
+      "label": "الفعل",
+      "values": [
+        "past",
+        "present",
+        "imperative"
+      ]
+    },
+    "feature.person": {
+      "kind": "feature",
+      "label": "الشخص",
+      "values": [
+        "first",
+        "second",
+        "third"
+      ]
+    },
+    "feature.voice": {
+      "kind": "feature",
+      "label": "البناء للمعلوم والمجهول",
+      "values": [
+        "active",
+        "passive"
+      ]
+    },
+    "feature.form": {
+      "kind": "feature",
+      "label": "الصيغة",
+      "values": [
+        "fiveVerbs",
+        "weakFinalSimple",
+        "soundSimple",
+        "other"
+      ]
+    },
+    "feature.role": {
+      "kind": "feature",
+      "label": "الوظيفة",
+      "values": [
+        "agent",
+        "passiveAgent",
+        "object",
+        "possessor",
+        "innaNoun",
+        "innaPredicate",
+        "kanaNoun",
+        "kanaPredicate",
+        "subject",
+        "predicate",
+        "verb",
+        "adjective",
+        "adverb",
+        "circumstantial",
+        "emphaticObject",
+        "prepositional",
+        "complement",
+        "connector",
+        "dependent",
+        "exception",
+        "other"
+      ]
+    },
+    "feature.governor": {
+      "kind": "feature",
+      "label": "العامل",
+      "values": [
+        "lan",
+        "lamNegative",
+        "laProhibitive",
+        "inna",
+        "kana",
+        "preposition",
+        "other"
+      ]
+    },
+    "feature.declension": {
+      "kind": "feature",
+      "label": "الإعراب والبناء",
+      "values": [
+        "inflected",
+        "fixed"
+      ]
+    },
+    "feature.marker": {
+      "kind": "feature",
+      "label": "العلامة",
+      "values": [
+        "damma",
+        "fatha",
+        "kasra",
+        "sukun",
+        "alif",
+        "ya",
+        "waw",
+        "retainNun",
+        "dropNun",
+        "dropWeak",
+        "other"
+      ]
+    },
+    "feature.reason": {
+      "kind": "feature",
+      "label": "نوع العلامة",
+      "values": [
+        "original",
+        "substitute"
+      ]
+    },
+    "feature.realization": {
+      "kind": "feature",
+      "label": "ظهور الحركة",
+      "values": [
+        "visible",
+        "estimated",
+        "local"
+      ]
+    },
+    "feature.definiteness": {
+      "kind": "feature",
+      "label": "التعريف",
+      "values": [
+        "definite",
+        "indefinite",
+        "construct"
+      ]
+    },
+    "feature.animacy": {
+      "kind": "feature",
+      "label": "العقل",
+      "values": [
+        "rational",
+        "nonrational"
+      ]
+    },
+    "feature.clitic": {
+      "kind": "feature",
+      "label": "اللواصق",
+      "values": [
+        "proclitic",
+        "host",
+        "enclitic",
+        "independent"
+      ]
+    },
+    "feature.polarity": {
+      "kind": "feature",
+      "label": "الإثبات والنفي",
+      "values": [
+        "positive",
+        "negative"
+      ]
+    },
+    "feature.pattern": {
+      "kind": "feature",
+      "label": "النمط",
+      "values": [
+        "narrative",
+        "descriptive",
+        "explanatory",
+        "argumentative",
+        "dialogue",
+        "directive"
+      ]
+    },
+    "edge.dual.mpl": {
+      "kind": "progression",
+      "label": "المثنى ← جمع المذكر السالم",
+      "fromRef": "tag.dual",
+      "toRef": "tag.mpl",
+      "scope": "editorial"
+    },
+    "edge.dual.fpl": {
+      "kind": "progression",
+      "label": "المثنى ← جمع المؤنث السالم",
+      "fromRef": "tag.dual",
+      "toRef": "tag.fpl",
+      "scope": "editorial"
+    },
+    "edge.verb.weak": {
+      "kind": "progression",
+      "label": "الفعل ← المعتل",
+      "fromRef": "tag.verb",
+      "toRef": "tag.weak",
+      "scope": "editorial"
+    },
+    "edge.verb.passive": {
+      "kind": "progression",
+      "label": "الفعل ← البناء للمجهول",
+      "fromRef": "tag.verb",
+      "toRef": "tag.passive",
+      "scope": "editorial"
+    },
+    "edge.verb.five": {
+      "kind": "progression",
+      "label": "الفعل ← الأفعال الخمسة",
+      "fromRef": "tag.verb",
+      "toRef": "tag.five",
+      "scope": "editorial"
+    },
+    "edge.verb.mood": {
+      "kind": "progression",
+      "label": "الفعل ← نصب المضارع",
+      "fromRef": "tag.verb",
+      "toRef": "tag.mood",
+      "scope": "editorial"
+    },
+    "edge.noun.dual": {
+      "kind": "progression",
+      "label": "الاسم ← المثنى",
+      "fromRef": "tag.noun",
+      "toRef": "tag.dual",
+      "scope": "editorial"
+    },
+    "edge.noun.broken": {
+      "kind": "progression",
+      "label": "الاسم ← جمع التكسير",
+      "fromRef": "tag.noun",
+      "toRef": "tag.broken",
+      "scope": "editorial"
+    },
+    "edge.noun.fpl": {
+      "kind": "progression",
+      "label": "الاسم ← جمع المؤنث السالم",
+      "fromRef": "tag.noun",
+      "toRef": "tag.fpl",
+      "scope": "editorial"
+    },
+    "edge.noun.mpl": {
+      "kind": "progression",
+      "label": "الاسم ← جمع المذكر السالم",
+      "fromRef": "tag.noun",
+      "toRef": "tag.mpl",
+      "scope": "editorial"
+    },
+    "edge.noun.fiveN": {
+      "kind": "progression",
+      "label": "الاسم ← الأسماء الخمسة",
+      "fromRef": "tag.noun",
+      "toRef": "tag.fiveN",
+      "scope": "editorial"
+    },
+    "edge.nominal.kana": {
+      "kind": "progression",
+      "label": "الجملة الاسمية ← كان وأخواتها",
+      "fromRef": "tag.nominal",
+      "toRef": "tag.kana",
+      "scope": "editorial"
+    },
+    "edge.nominal.inna": {
+      "kind": "progression",
+      "label": "الجملة الاسمية ← إن وأخواتها",
+      "fromRef": "tag.nominal",
+      "toRef": "tag.inna",
+      "scope": "editorial"
+    },
+    "edge.verbal.agent": {
+      "kind": "progression",
+      "label": "الجملة الفعلية ← الفاعل",
+      "fromRef": "tag.verbal",
+      "toRef": "tag.agent",
+      "scope": "editorial"
+    },
+    "edge.verbal.object": {
+      "kind": "progression",
+      "label": "الجملة الفعلية ← المفعول به",
+      "fromRef": "tag.verbal",
+      "toRef": "tag.object",
+      "scope": "editorial"
+    },
+    "edge.agent.passive": {
+      "kind": "progression",
+      "label": "الفاعل ← البناء للمجهول",
+      "fromRef": "tag.agent",
+      "toRef": "tag.passive",
+      "scope": "editorial"
+    },
+    "edge.pron.relative": {
+      "kind": "progression",
+      "label": "الضمائر ← الموصول",
+      "fromRef": "tag.pron",
+      "toRef": "tag.relative",
+      "scope": "editorial"
+    },
+    "edge.prep.idafa": {
+      "kind": "progression",
+      "label": "الجر ← الإضافة",
+      "fromRef": "tag.prep",
+      "toRef": "tag.idafa",
+      "scope": "editorial"
+    },
+    "edge.adj.hal": {
+      "kind": "progression",
+      "label": "النعت ← الحال",
+      "fromRef": "tag.adj",
+      "toRef": "tag.hal",
+      "scope": "editorial"
+    },
+    "edge.sound.ta": {
+      "kind": "progression",
+      "label": "الصوت والحرف ← التاء",
+      "fromRef": "tag.sound",
+      "toRef": "tag.ta",
+      "scope": "editorial"
+    },
+    "edge.sound.hamza": {
+      "kind": "progression",
+      "label": "الصوت والحرف ← الهمزة",
+      "fromRef": "tag.sound",
+      "toRef": "tag.hamza",
+      "scope": "editorial"
+    },
+    "edge.sound.alif": {
+      "kind": "progression",
+      "label": "الصوت والحرف ← الألف",
+      "fromRef": "tag.sound",
+      "toRef": "tag.alif",
+      "scope": "editorial"
+    },
+    "edge.case.fiveN": {
+      "kind": "progression",
+      "label": "علامات الإعراب ← الأسماء الخمسة",
+      "fromRef": "tag.case",
+      "toRef": "tag.fiveN",
+      "scope": "editorial"
+    },
+    "edge.case.five": {
+      "kind": "progression",
+      "label": "علامات الإعراب ← الأفعال الخمسة",
+      "fromRef": "tag.case",
+      "toRef": "tag.five",
+      "scope": "editorial"
+    },
+    "edge.story.describe": {
+      "kind": "progression",
+      "label": "السرد ← الوصف",
+      "fromRef": "tag.story",
+      "toRef": "tag.describe",
+      "scope": "editorial"
+    },
+    "edge.story.argue": {
+      "kind": "progression",
+      "label": "السرد ← الحجاج",
+      "fromRef": "tag.story",
+      "toRef": "tag.argue",
+      "scope": "editorial"
+    },
+    "meta.scope": {
+      "kind": "scope",
+      "label": "اللغة العربية في التعليم الابتدائي الجزائري",
+      "baseline": "2022-09",
+      "reviewed": "2026-12-19",
+      "sourceRefs": [
+        "src.a8",
+        "src.a9"
+      ],
+      "notice": "خريطة تركيبية غير رسمية. لا تثبت شمول كل حصص 2026–2027. توضع البدائل في سجلات مستقلة. لا يتضمن الملف نصوص الكتب أو بنك الجمل."
+    }
+  }
+}

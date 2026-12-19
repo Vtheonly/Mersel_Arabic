@@ -1,0 +1,123 @@
+{
+  "dataset": "dz.ar.primary.2022-map",
+  "version": "1.0.0",
+  "records": {
+    "variant.99ada440779c": {
+      "kind": "variant",
+      "label": "حفنة نقود",
+      "lessonRef": "g4.u01.reading.02312dd6f4e0",
+      "sourceRefs": [
+        "src.a3"
+      ],
+      "resolution": "check-edition"
+    },
+    "variant.ed64a4d0930a": {
+      "kind": "variant",
+      "label": "بيوتنا بين الأمس واليوم",
+      "lessonRef": "g4.u04.reading.a0a7a1a7cb77",
+      "sourceRefs": [
+        "src.a3"
+      ],
+      "resolution": "check-edition"
+    },
+    "variant.9d69f2d1167c": {
+      "kind": "variant",
+      "label": "عمر ياسف",
+      "lessonRef": "g3.u03.reading.c1466fe4ef19",
+      "sourceRefs": [
+        "src.c1"
+      ],
+      "resolution": "check-edition"
+    },
+    "variant.efd019994585": {
+      "kind": "variant",
+      "label": "منطقة الأوراس",
+      "lessonRef": "g3.u06.reading.93f5fa372448",
+      "sourceRefs": [
+        "src.b2"
+      ],
+      "resolution": "check-edition"
+    },
+    "variant.2aaba2eee188": {
+      "kind": "variant",
+      "label": "ما أعظمك",
+      "lessonRef": "g4.u07.reading.1452086a7ccc",
+      "sourceRefs": [
+        "src.a6"
+      ],
+      "resolution": "check-edition"
+    },
+    "variant.458f175e6cff": {
+      "kind": "variant",
+      "label": "عنزة ومعزوزة",
+      "lessonRef": "g5.u07.reading.2550985c5a77",
+      "sourceRefs": [
+        "src.a7"
+      ],
+      "resolution": "check-edition"
+    },
+    "variant.952f49016b86": {
+      "kind": "variant",
+      "label": "الوعد",
+      "lessonRef": "g3.u01.reading.c4ad662a7a95",
+      "sourceRefs": [
+        "src.b1"
+      ],
+      "resolution": "check-edition"
+    },
+    "variant.d51ece8e1531": {
+      "kind": "variant",
+      "label": "النملة والفراشة",
+      "lessonRef": "g3.u01.reading.395a6a15c9b2",
+      "sourceRefs": [
+        "src.c1"
+      ],
+      "resolution": "check-edition"
+    },
+    "variant.54b61879ddbd": {
+      "kind": "supplement",
+      "label": "المضارع المنصوب",
+      "unitRef": "g4.u05",
+      "sourceRefs": [
+        "src.a3"
+      ],
+      "resolution": "guide-only"
+    },
+    "variant.cb67ee70bc0a": {
+      "kind": "supplement",
+      "label": "المفعول المطلق",
+      "unitRef": "g4.u06",
+      "sourceRefs": [
+        "src.a3"
+      ],
+      "resolution": "guide-only"
+    },
+    "variant.86df4c394c66": {
+      "kind": "supplement",
+      "label": "المضارع المجزوم",
+      "unitRef": "g4.u06",
+      "sourceRefs": [
+        "src.a3"
+      ],
+      "resolution": "guide-only"
+    },
+    "variant.951947007dfd": {
+      "kind": "supplement",
+      "label": "الماضي المبني للمجهول",
+      "unitRef": "g4.u06",
+      "sourceRefs": [
+        "src.a3"
+      ],
+      "resolution": "guide-only"
+    },
+    "variant.91f4b43e4ad3": {
+      "kind": "supplement",
+      "label": "المبني والمعرب",
+      "unitRef": "g4.u08",
+      "sourceRefs": [
+        "src.a3"
+      ],
+      "resolution": "guide-only"
+    }
+  }
+}

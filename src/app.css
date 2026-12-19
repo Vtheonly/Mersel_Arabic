@@ -1,0 +1,65 @@
+*{box-sizing:border-box}
+:root{--ink:#153d3a;--green:#12675c;--muted:#536966;--line:#dae2db;--mint:#dff0e9}
+body{margin:0;background:#faf9f4;color:var(--ink);font:16px/1.7 "Noto Sans Arabic",Tahoma,Arial,sans-serif}
+.wrap{max-width:1144px;width:92%;margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.top,.tools,.heading,.hero,.row,.top small{display:flex;align-items:center;gap:12px}
+.top{height:76px}.top strong,h1,h2{font-family:"Noto Kufi Arabic",Tahoma,sans-serif}
+.top strong{font-size:24px}.top span{padding-inline-start:14px;border-inline-start:1px solid var(--line);color:var(--muted)}
+.top small{margin-inline-start:auto;gap:7px}.top small:before{content:"";width:8px;height:8px;border-radius:50%;background:#d88a43}
+.top .ready:before{background:#138663}
+.hero{padding:16px 4%;background:var(--mint);border-radius:22px;justify-content:space-between;margin:26px auto 20px}
+.hero img{width:31%;max-height:178px}
+.hero b,dialog b{font-size:14px;color:var(--green)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(24px,3vw,36px);margin:5px 0}
+p,small,footer{color:var(--muted)}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button,select,label,dialog{background:white;border:1px solid var(--line);border-radius:12px}
+button{padding:10px}
+button:hover{background:#f0f6f2}
+:focus-visible,label:focus-within{outline:3px solid #dd8840;outline-offset:2px}
+#grades{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:26px}
+#grades button{font-weight:700}
+#grades [aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.columns{display:grid;grid-template-columns:27% 1fr;gap:34px}
+h2{font-size:19px}
+aside h2{margin:9px 4px 15px}
+#units{display:grid;gap:4px}
+#units button,.row{text-align:right;display:flex;align-items:center;gap:12px}
+#units button{border-color:transparent;background:none}
+#units button:hover,#units [aria-pressed=true]{background:var(--mint);color:#125850;font-weight:bold}
+#units span{font:14px Arial;border:1px solid var(--line);background:white;border-radius:9px;min-width:32px;text-align:center;padding:7px}
+#units [aria-pressed=true] span{background:var(--green);color:white}
+label{flex:1;display:flex;align-items:center;padding:0 14px;gap:10px;min-width:0}
+label svg{width:21px;fill:none;stroke:currentColor;stroke-width:2}
+input{border:0;outline:none!important;width:100%;min-width:0;background:none}
+select,input{height:51px}select{padding:0 10px;max-width:40%}
+.heading{justify-content:space-between;margin:20px 0 12px}
+#list{display:grid;gap:8px}
+.row{width:100%;padding:14px 16px;font-weight:600}
+.row small{font-weight:400;font-size:13px;background:#eef5f1;border-radius:8px;padding:3px 9px;min-width:130px;text-align:center;color:#15564c}
+.row.listening small,.row.oral small{background:#fff0d8;color:#85500e}
+.row.syntax small,.row.morphology small{background:#edeafa;color:#55428b}
+.row:after{content:"‹";margin-inline-start:auto;font:24px Arial;color:var(--green)}
+.row em{display:block;font-size:12px;color:var(--muted);font-style:normal}
+footer{text-align:center;font-size:13px;margin:42px 0 20px}
+dialog{width:min(92%,570px);color:inherit;padding:26px;max-height:85dvh}
+dialog::backdrop{background:#102b2a80}
+dialog button{float:left;font:24px/1 Arial}
+dialog h2{margin:10px 0}dialog h3{margin:18px 0 4px;font-size:16px}
+details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;color:var(--green)}
+a{color:var(--green)}.note{background:#fff2dc;padding:10px;border-radius:8px;color:#85500e}
+@media(max-width:760px){
+ body{font-size:14px}.top{height:62px}.top span{display:none}
+ .hero{margin:15px 0;padding:18px}.hero img{width:24%}.hero p{font-size:13px}
+ #grades{gap:4px;margin-bottom:14px}#grades button{font-size:13px;padding:9px 1px}
+ .columns{display:block}aside h2{display:none}
+ #units{display:flex;overflow:auto;margin:0 0 14px;padding:4px;scrollbar-width:thin}
+ #units button{white-space:nowrap;padding:6px;gap:6px}
+ .tools{gap:6px}input,select{height:44px;font-size:13px}label{padding:0 8px;gap:5px}
+ .row{padding:12px 9px;gap:8px}.row small{font-size:11px;min-width:0;flex:0 0 92px;padding:4px}
+ h2{font-size:17px}.heading{margin:14px 0 10px}
+}
+@media(max-width:480px){.hero img{display:none}h1{font-size:21px}.hero b{font-size:12px}}

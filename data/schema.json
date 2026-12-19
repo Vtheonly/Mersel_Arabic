@@ -1,0 +1,1566 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "source"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "label",
+        "url",
+        "category"
+      ]
+    },
+    "operation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "operation"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "input": {
+          "type": "string",
+          "minLength": 1
+        },
+        "result": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "label",
+        "input",
+        "result"
+      ]
+    },
+    "strand": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "strand"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "label"
+      ]
+    },
+    "concept": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "concept"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "label"
+      ]
+    },
+    "grade": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "grade"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "focus": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-zA-Z0-9_.-]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "mode": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "label",
+        "number",
+        "focus",
+        "sourceRefs",
+        "mode"
+      ]
+    },
+    "unit": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "unit"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "gradeRef": {
+          "type": "string",
+          "pattern": "^[a-z][a-zA-Z0-9_.-]*$"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-zA-Z0-9_.-]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "stage": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cycle": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "kind",
+        "label",
+        "gradeRef",
+        "order",
+        "sourceRefs",
+        "stage",
+        "cycle",
+        "gaps"
+      ]
+    },
+    "lesson": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "lesson"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unitRef": {
+          "type": "string",
+          "pattern": "^[a-z][a-zA-Z0-9_.-]*$"
+        },
+        "strandRef": {
+          "type": "string",
+          "pattern": "^[a-z][a-zA-Z0-9_.-]*$"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-zA-Z0-9_.-]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "status": {
+          "enum": [
+            "indexed",
+            "synthesis",
+            "suggested",
+            "review",
+            "verified"
+          ]
+        },
+        "tagRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-zA-Z0-9_.-]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "operationRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-zA-Z0-9_.-]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "delivery": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "language": {
+              "type": "string",
+              "minLength": 1
+            },
+            "direction": {
+              "type": "string",
+              "minLength": 1
+            },
+            "mode": {
+              "enum": [
+                "implicit",
+                "guided",
+                "explicit"
+              ]
+            },
+            "assessment": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "language",
+            "direction",
+            "mode",
+            "assessment"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "label",
+        "unitRef",
+        "strandRef",
+        "order",
+        "sourceRefs",
+        "status",
+        "tagRefs",
+        "operationRefs",
+        "delivery"
+      ]
+    },
+    "variant": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "variant"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lessonRef": {
+          "type": "string",
+          "pattern": "^[a-z][a-zA-Z0-9_.-]*$"
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-zA-Z0-9_.-]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "resolution": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "label",
+        "lessonRef",
+        "sourceRefs",
+        "resolution"
+      ]
+    },
+    "supplement": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "supplement"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unitRef": {
+          "type": "string",
+          "pattern": "^[a-z][a-zA-Z0-9_.-]*$"
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-zA-Z0-9_.-]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "resolution": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "label",
+        "unitRef",
+        "sourceRefs",
+        "resolution"
+      ]
+    },
+    "ambiguity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "ambiguity"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tagRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-zA-Z0-9_.-]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "decision": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "evidence": {
+              "type": "string",
+              "minLength": 1
+            },
+            "ifUnresolved": {
+              "type": "string",
+              "minLength": 1
+            },
+            "autoAccept": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "evidence",
+            "ifUnresolved",
+            "autoAccept"
+          ]
+        },
+        "operationRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-zA-Z0-9_.-]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "label",
+        "tagRefs",
+        "alternatives",
+        "decision",
+        "operationRefs",
+        "scope"
+      ]
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "rule"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tagRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-zA-Z0-9_.-]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "when": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "pos": {
+              "enum": [
+                "noun",
+                "verb",
+                "particle",
+                "pronoun",
+                "punctuation",
+                "unknown"
+              ]
+            },
+            "case": {
+              "enum": [
+                "nom",
+                "acc",
+                "gen"
+              ]
+            },
+            "mood": {
+              "enum": [
+                "indicative",
+                "subjunctive",
+                "jussive"
+              ]
+            },
+            "gender": {
+              "enum": [
+                "masculine",
+                "feminine",
+                "common"
+              ]
+            },
+            "number": {
+              "enum": [
+                "singular",
+                "dual",
+                "soundFPlural",
+                "soundMPlural",
+                "brokenPlural",
+                "plural"
+              ]
+            },
+            "tense": {
+              "enum": [
+                "past",
+                "present",
+                "imperative"
+              ]
+            },
+            "person": {
+              "enum": [
+                "first",
+                "second",
+                "third"
+              ]
+            },
+            "voice": {
+              "enum": [
+                "active",
+                "passive"
+              ]
+            },
+            "form": {
+              "enum": [
+                "fiveVerbs",
+                "weakFinalSimple",
+                "soundSimple",
+                "other"
+              ]
+            },
+            "role": {
+              "enum": [
+                "agent",
+                "passiveAgent",
+                "object",
+                "possessor",
+                "innaNoun",
+                "innaPredicate",
+                "kanaNoun",
+                "kanaPredicate",
+                "subject",
+                "predicate",
+                "verb",
+                "adjective",
+                "adverb",
+                "circumstantial",
+                "emphaticObject",
+                "prepositional",
+                "complement",
+                "connector",
+                "dependent",
+                "exception",
+                "other"
+              ]
+            },
+            "governor": {
+              "enum": [
+                "lan",
+                "lamNegative",
+                "laProhibitive",
+                "inna",
+                "kana",
+                "preposition",
+                "other"
+              ]
+            },
+            "declension": {
+              "enum": [
+                "inflected",
+                "fixed"
+              ]
+            },
+            "marker": {
+              "enum": [
+                "damma",
+                "fatha",
+                "kasra",
+                "sukun",
+                "alif",
+                "ya",
+                "waw",
+                "retainNun",
+                "dropNun",
+                "dropWeak",
+                "other"
+              ]
+            },
+            "reason": {
+              "enum": [
+                "original",
+                "substitute"
+              ]
+            },
+            "realization": {
+              "enum": [
+                "visible",
+                "estimated",
+                "local"
+              ]
+            },
+            "definiteness": {
+              "enum": [
+                "definite",
+                "indefinite",
+                "construct"
+              ]
+            },
+            "animacy": {
+              "enum": [
+                "rational",
+                "nonrational"
+              ]
+            },
+            "clitic": {
+              "enum": [
+                "proclitic",
+                "host",
+                "enclitic",
+                "independent"
+              ]
+            },
+            "polarity": {
+              "enum": [
+                "positive",
+                "negative"
+              ]
+            },
+            "pattern": {
+              "enum": [
+                "narrative",
+                "descriptive",
+                "explanatory",
+                "argumentative",
+                "dialogue",
+                "directive"
+              ]
+            }
+          },
+          "required": [],
+          "minProperties": 1
+        },
+        "infer": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "pos": {
+              "enum": [
+                "noun",
+                "verb",
+                "particle",
+                "pronoun",
+                "punctuation",
+                "unknown"
+              ]
+            },
+            "case": {
+              "enum": [
+                "nom",
+                "acc",
+                "gen"
+              ]
+            },
+            "mood": {
+              "enum": [
+                "indicative",
+                "subjunctive",
+                "jussive"
+              ]
+            },
+            "gender": {
+              "enum": [
+                "masculine",
+                "feminine",
+                "common"
+              ]
+            },
+            "number": {
+              "enum": [
+                "singular",
+                "dual",
+                "soundFPlural",
+                "soundMPlural",
+                "brokenPlural",
+                "plural"
+              ]
+            },
+            "tense": {
+              "enum": [
+                "past",
+                "present",
+                "imperative"
+              ]
+            },
+            "person": {
+              "enum": [
+                "first",
+                "second",
+                "third"
+              ]
+            },
+            "voice": {
+              "enum": [
+                "active",
+                "passive"
+              ]
+            },
+            "form": {
+              "enum": [
+                "fiveVerbs",
+                "weakFinalSimple",
+                "soundSimple",
+                "other"
+              ]
+            },
+            "role": {
+              "enum": [
+                "agent",
+                "passiveAgent",
+                "object",
+                "possessor",
+                "innaNoun",
+                "innaPredicate",
+                "kanaNoun",
+                "kanaPredicate",
+                "subject",
+                "predicate",
+                "verb",
+                "adjective",
+                "adverb",
+                "circumstantial",
+                "emphaticObject",
+                "prepositional",
+                "complement",
+                "connector",
+                "dependent",
+                "exception",
+                "other"
+              ]
+            },
+            "governor": {
+              "enum": [
+                "lan",
+                "lamNegative",
+                "laProhibitive",
+                "inna",
+                "kana",
+                "preposition",
+                "other"
+              ]
+            },
+            "declension": {
+              "enum": [
+                "inflected",
+                "fixed"
+              ]
+            },
+            "marker": {
+              "enum": [
+                "damma",
+                "fatha",
+                "kasra",
+                "sukun",
+                "alif",
+                "ya",
+                "waw",
+                "retainNun",
+                "dropNun",
+                "dropWeak",
+                "other"
+              ]
+            },
+            "reason": {
+              "enum": [
+                "original",
+                "substitute"
+              ]
+            },
+            "realization": {
+              "enum": [
+                "visible",
+                "estimated",
+                "local"
+              ]
+            },
+            "definiteness": {
+              "enum": [
+                "definite",
+                "indefinite",
+                "construct"
+              ]
+            },
+            "animacy": {
+              "enum": [
+                "rational",
+                "nonrational"
+              ]
+            },
+            "clitic": {
+              "enum": [
+                "proclitic",
+                "host",
+                "enclitic",
+                "independent"
+              ]
+            },
+            "polarity": {
+              "enum": [
+                "positive",
+                "negative"
+              ]
+            },
+            "pattern": {
+              "enum": [
+                "narrative",
+                "descriptive",
+                "explanatory",
+                "argumentative",
+                "dialogue",
+                "directive"
+              ]
+            }
+          },
+          "required": [],
+          "minProperties": 1
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "label",
+        "tagRefs",
+        "when",
+        "infer",
+        "scope"
+      ]
+    },
+    "feature": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "feature"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "kind",
+        "label",
+        "values"
+      ]
+    },
+    "progression": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "progression"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fromRef": {
+          "type": "string",
+          "pattern": "^[a-z][a-zA-Z0-9_.-]*$"
+        },
+        "toRef": {
+          "type": "string",
+          "pattern": "^[a-z][a-zA-Z0-9_.-]*$"
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "label",
+        "fromRef",
+        "toRef",
+        "scope"
+      ]
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "scope"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "baseline": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewed": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-zA-Z0-9_.-]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "notice": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "label",
+        "baseline",
+        "reviewed",
+        "sourceRefs",
+        "notice"
+      ]
+    },
+    "analysis": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "analysis"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "offsets": {
+          "const": "unicode-codepoint-half-open"
+        },
+        "lessonRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-zA-Z0-9_.-]*$"
+          },
+          "minItems": 1
+        },
+        "readings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-zA-Z0-9_.-]*$"
+              },
+              "segments": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-zA-Z0-9_.-]*$"
+                    },
+                    "span": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "start": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "end": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "surface": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "start",
+                        "end",
+                        "surface"
+                      ]
+                    },
+                    "lemma": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "features": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "pos": {
+                          "enum": [
+                            "noun",
+                            "verb",
+                            "particle",
+                            "pronoun",
+                            "punctuation",
+                            "unknown"
+                          ]
+                        },
+                        "case": {
+                          "enum": [
+                            "nom",
+                            "acc",
+                            "gen"
+                          ]
+                        },
+                        "mood": {
+                          "enum": [
+                            "indicative",
+                            "subjunctive",
+                            "jussive"
+                          ]
+                        },
+                        "gender": {
+                          "enum": [
+                            "masculine",
+                            "feminine",
+                            "common"
+                          ]
+                        },
+                        "number": {
+                          "enum": [
+                            "singular",
+                            "dual",
+                            "soundFPlural",
+                            "soundMPlural",
+                            "brokenPlural",
+                            "plural"
+                          ]
+                        },
+                        "tense": {
+                          "enum": [
+                            "past",
+                            "present",
+                            "imperative"
+                          ]
+                        },
+                        "person": {
+                          "enum": [
+                            "first",
+                            "second",
+                            "third"
+                          ]
+                        },
+                        "voice": {
+                          "enum": [
+                            "active",
+                            "passive"
+                          ]
+                        },
+                        "form": {
+                          "enum": [
+                            "fiveVerbs",
+                            "weakFinalSimple",
+                            "soundSimple",
+                            "other"
+                          ]
+                        },
+                        "role": {
+                          "enum": [
+                            "agent",
+                            "passiveAgent",
+                            "object",
+                            "possessor",
+                            "innaNoun",
+                            "innaPredicate",
+                            "kanaNoun",
+                            "kanaPredicate",
+                            "subject",
+                            "predicate",
+                            "verb",
+                            "adjective",
+                            "adverb",
+                            "circumstantial",
+                            "emphaticObject",
+                            "prepositional",
+                            "complement",
+                            "connector",
+                            "dependent",
+                            "exception",
+                            "other"
+                          ]
+                        },
+                        "governor": {
+                          "enum": [
+                            "lan",
+                            "lamNegative",
+                            "laProhibitive",
+                            "inna",
+                            "kana",
+                            "preposition",
+                            "other"
+                          ]
+                        },
+                        "declension": {
+                          "enum": [
+                            "inflected",
+                            "fixed"
+                          ]
+                        },
+                        "marker": {
+                          "enum": [
+                            "damma",
+                            "fatha",
+                            "kasra",
+                            "sukun",
+                            "alif",
+                            "ya",
+                            "waw",
+                            "retainNun",
+                            "dropNun",
+                            "dropWeak",
+                            "other"
+                          ]
+                        },
+                        "reason": {
+                          "enum": [
+                            "original",
+                            "substitute"
+                          ]
+                        },
+                        "realization": {
+                          "enum": [
+                            "visible",
+                            "estimated",
+                            "local"
+                          ]
+                        },
+                        "definiteness": {
+                          "enum": [
+                            "definite",
+                            "indefinite",
+                            "construct"
+                          ]
+                        },
+                        "animacy": {
+                          "enum": [
+                            "rational",
+                            "nonrational"
+                          ]
+                        },
+                        "clitic": {
+                          "enum": [
+                            "proclitic",
+                            "host",
+                            "enclitic",
+                            "independent"
+                          ]
+                        },
+                        "polarity": {
+                          "enum": [
+                            "positive",
+                            "negative"
+                          ]
+                        },
+                        "pattern": {
+                          "enum": [
+                            "narrative",
+                            "descriptive",
+                            "explanatory",
+                            "argumentative",
+                            "dialogue",
+                            "directive"
+                          ]
+                        }
+                      },
+                      "required": []
+                    },
+                    "governorId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^[a-z][a-zA-Z0-9_.-]*$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "ruleRefs": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-zA-Z0-9_.-]*$"
+                      },
+                      "minItems": 0
+                    },
+                    "explanation": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "span",
+                    "lemma",
+                    "features",
+                    "governorId",
+                    "ruleRefs",
+                    "explanation"
+                  ]
+                },
+                "minItems": 1
+              },
+              "clauses": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-zA-Z0-9_.-]*$"
+                    },
+                    "memberIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-zA-Z0-9_.-]*$"
+                      },
+                      "minItems": 1
+                    },
+                    "function": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "localCase": {
+                      "enum": [
+                        "nom",
+                        "acc",
+                        "gen",
+                        "jus",
+                        "none",
+                        "unknown"
+                      ]
+                    },
+                    "parentId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^[a-z][a-zA-Z0-9_.-]*$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "memberIds",
+                    "function",
+                    "localCase",
+                    "parentId"
+                  ]
+                },
+                "minItems": 0
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 0
+              },
+              "confidence": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 1
+              },
+              "ambiguityRefs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-zA-Z0-9_.-]*$"
+                },
+                "minItems": 0
+              }
+            },
+            "required": [
+              "id",
+              "segments",
+              "clauses",
+              "evidence",
+              "confidence",
+              "ambiguityRefs"
+            ]
+          },
+          "minItems": 1
+        },
+        "decision": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "enum": [
+                "unresolved",
+                "proposed",
+                "reviewed"
+              ]
+            },
+            "selectedId": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-z][a-zA-Z0-9_.-]*$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reviewer": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "state",
+            "selectedId",
+            "reviewer"
+          ]
+        },
+        "provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "method": {
+              "enum": [
+                "human",
+                "model",
+                "hybrid"
+              ]
+            },
+            "producer": {
+              "type": "string",
+              "minLength": 1
+            },
+            "revision": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "method",
+            "producer",
+            "revision"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "label",
+        "text",
+        "offsets",
+        "lessonRefs",
+        "readings",
+        "decision",
+        "provenance"
+      ]
+    },
+    "activity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "activity"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lessonRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-zA-Z0-9_.-]*$"
+          },
+          "minItems": 1
+        },
+        "operationRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-zA-Z0-9_.-]*$"
+          },
+          "minItems": 1
+        },
+        "analysisRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-zA-Z0-9_.-]*$"
+          },
+          "minItems": 0
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "grading": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "enum": [
+                "manual",
+                "accepted-set"
+              ]
+            },
+            "accepted": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 0
+            },
+            "feedback": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "mode",
+            "accepted",
+            "feedback"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "label",
+        "lessonRefs",
+        "operationRefs",
+        "analysisRefs",
+        "prompt",
+        "hints",
+        "grading"
+      ]
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "dataset": {
+      "const": "dz.ar.primary.2022-map"
+    },
+    "version": {
+      "const": "1.0.0"
+    },
+    "records": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-zA-Z0-9_.-]*$"
+      },
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/source"
+          },
+          {
+            "$ref": "#/$defs/operation"
+          },
+          {
+            "$ref": "#/$defs/strand"
+          },
+          {
+            "$ref": "#/$defs/concept"
+          },
+          {
+            "$ref": "#/$defs/grade"
+          },
+          {
+            "$ref": "#/$defs/unit"
+          },
+          {
+            "$ref": "#/$defs/lesson"
+          },
+          {
+            "$ref": "#/$defs/variant"
+          },
+          {
+            "$ref": "#/$defs/supplement"
+          },
+          {
+            "$ref": "#/$defs/ambiguity"
+          },
+          {
+            "$ref": "#/$defs/rule"
+          },
+          {
+            "$ref": "#/$defs/feature"
+          },
+          {
+            "$ref": "#/$defs/progression"
+          },
+          {
+            "$ref": "#/$defs/scope"
+          },
+          {
+            "$ref": "#/$defs/analysis"
+          },
+          {
+            "$ref": "#/$defs/activity"
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "dataset",
+    "version",
+    "records"
+  ]
+}

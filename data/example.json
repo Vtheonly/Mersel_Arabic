@@ -1,0 +1,121 @@
+{
+  "dataset": "dz.ar.primary.2022-map",
+  "version": "1.0.0",
+  "records": {
+    "demo.k": {
+      "kind": "analysis",
+      "label": "اختبار تعدد القراءات",
+      "text": "كتب",
+      "offsets": "unicode-codepoint-half-open",
+      "lessonRefs": [
+        "g3.u01.syntax.52ab09847cf8",
+        "g3.u01.syntax.aeebfd6bd1e6",
+        "g5.u03.syntax.3ad991c5c2a3"
+      ],
+      "readings": [
+        {
+          "id": "r0",
+          "segments": [
+            {
+              "id": "t0",
+              "span": {
+                "start": 0,
+                "end": 3,
+                "surface": "كتب"
+              },
+              "lemma": "كَتَبَ",
+              "features": {
+                "pos": "verb",
+                "tense": "past",
+                "voice": "active",
+                "declension": "fixed"
+              },
+              "governorId": null,
+              "ruleRefs": [],
+              "explanation": "قراءة فعلية للمعلوم"
+            }
+          ],
+          "clauses": [],
+          "evidence": [
+            "كَتَبَ"
+          ],
+          "confidence": null,
+          "ambiguityRefs": [
+            "case.7dec143e591a"
+          ]
+        },
+        {
+          "id": "r1",
+          "segments": [
+            {
+              "id": "t0",
+              "span": {
+                "start": 0,
+                "end": 3,
+                "surface": "كتب"
+              },
+              "lemma": "كَتَبَ",
+              "features": {
+                "pos": "verb",
+                "tense": "past",
+                "voice": "passive",
+                "declension": "fixed"
+              },
+              "governorId": null,
+              "ruleRefs": [],
+              "explanation": "قراءة فعلية للمجهول"
+            }
+          ],
+          "clauses": [],
+          "evidence": [
+            "كُتِبَ"
+          ],
+          "confidence": null,
+          "ambiguityRefs": [
+            "case.7dec143e591a"
+          ]
+        },
+        {
+          "id": "r2",
+          "segments": [
+            {
+              "id": "t0",
+              "span": {
+                "start": 0,
+                "end": 3,
+                "surface": "كتب"
+              },
+              "lemma": "كِتَاب",
+              "features": {
+                "pos": "noun",
+                "number": "brokenPlural",
+                "declension": "inflected"
+              },
+              "governorId": null,
+              "ruleRefs": [],
+              "explanation": "جمع تكسير دون تعيين الموقع"
+            }
+          ],
+          "clauses": [],
+          "evidence": [
+            "كُتُب"
+          ],
+          "confidence": null,
+          "ambiguityRefs": [
+            "case.7dec143e591a"
+          ]
+        }
+      ],
+      "decision": {
+        "state": "unresolved",
+        "selectedId": null,
+        "reviewer": null
+      },
+      "provenance": {
+        "method": "human",
+        "producer": "illustrative-template",
+        "revision": "1"
+      }
+    }
+  }
+}
