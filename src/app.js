@@ -461,6 +461,8 @@ function renderProgress() {
 }
 
 function route() {
+  // Hash navigation may fire while curriculum and progress are still loading.
+  if (!data || !state) return;
   if (cleanupActive) { cleanupActive(); cleanupActive = null; }
   const hash = (location.hash || '#home').replace(/^#/, '');
   const parts = hash.split('/').filter(Boolean);
@@ -540,7 +542,8 @@ window.addEventListener('offline', refreshNetBadge);
     await registerSW();
     refreshNetBadge();
   } catch (err) {
-    mainEl.innerHTML = `<div class="card warn"><h1>تعذّر تحميل المنهاج</h1><p class="muted">${esc(err.message)}</p></div>`;
+    mainEl.innerHTML = `<div class="card warn" role="alert"><h1>تعذّر تحميل المنهاج</h1><p class="muted">${esc(err.message)}</p><p class="muted">تحقّق من الاتصال بالإنترنت وإمكانية الوصول إلى ملفات المنهاج، ثم أعد المحاولة.</p><button type="button" class="btn primary" id="retryCurriculum">إعادة المحاولة</button></div>`;
+    mainEl.querySelector('#retryCurriculum')?.addEventListener('click', () => location.reload());
     console.error(err);
   }
 })();
