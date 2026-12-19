@@ -178,6 +178,14 @@
             "minLength": 1
           },
           "minItems": 0
+        },
+        "aliases": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         }
       },
       "required": [

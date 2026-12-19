@@ -22,6 +22,7 @@
       "gradeRef": "g3",
       "order": 1,
       "sourceRefs": [
+        "src.guide3",
         "src.c1"
       ],
       "stage": "instruction",
@@ -542,6 +543,7 @@
       "gradeRef": "g3",
       "order": 2,
       "sourceRefs": [
+        "src.guide3",
         "src.c1"
       ],
       "stage": "instruction",
@@ -1067,6 +1069,7 @@
       "gradeRef": "g3",
       "order": 3,
       "sourceRefs": [
+        "src.guide3",
         "src.c1"
       ],
       "stage": "instruction",
@@ -1640,6 +1643,7 @@
       "gradeRef": "g3",
       "order": 4,
       "sourceRefs": [
+        "src.guide3",
         "src.c1"
       ],
       "stage": "instruction",
@@ -2133,10 +2137,11 @@
     },
     "g3.u05": {
       "kind": "unit",
-      "label": "الرياضة والصحة",
+      "label": "الصحة والرياضة",
       "gradeRef": "g3",
       "order": 5,
       "sourceRefs": [
+        "src.guide3",
         "src.c1"
       ],
       "stage": "instruction",
@@ -2146,7 +2151,10 @@
         "إدماج",
         "تقويم ومعالجة"
       ],
-      "gaps": []
+      "gaps": [],
+      "aliases": [
+        "الرياضة والصحة"
+      ]
     },
     "g3.u05.reading.13f92b3eed61": {
       "kind": "lesson",
@@ -2659,6 +2667,7 @@
       "gradeRef": "g3",
       "order": 6,
       "sourceRefs": [
+        "src.guide3",
         "src.c1"
       ],
       "stage": "instruction",
@@ -3181,10 +3190,11 @@
     },
     "g3.u07": {
       "kind": "unit",
-      "label": "عالم الابتكار والإبداع",
+      "label": "عالم الابتكار والاختراع",
       "gradeRef": "g3",
       "order": 7,
       "sourceRefs": [
+        "src.guide3",
         "src.c1"
       ],
       "stage": "instruction",
@@ -3194,7 +3204,10 @@
         "إدماج",
         "تقويم ومعالجة"
       ],
-      "gaps": []
+      "gaps": [],
+      "aliases": [
+        "عالم الابتكار والإبداع"
+      ]
     },
     "g3.u07.reading.f9eab3495bb9": {
       "kind": "lesson",
@@ -3731,10 +3744,11 @@
     },
     "g3.u08": {
       "kind": "unit",
-      "label": "عالم الأسفار والرحلات",
+      "label": "الأسفار والرحلات",
       "gradeRef": "g3",
       "order": 8,
       "sourceRefs": [
+        "src.guide3",
         "src.c1"
       ],
       "stage": "instruction",
@@ -3744,7 +3758,10 @@
         "إدماج",
         "تقويم ومعالجة"
       ],
-      "gaps": []
+      "gaps": [],
+      "aliases": [
+        "عالم الأسفار والرحلات"
+      ]
     },
     "g3.u08.reading.6d73d376225a": {
       "kind": "lesson",

@@ -17,11 +17,12 @@
     },
     "g1.u01": {
       "kind": "unit",
-      "label": "العائلة والمدرسة · تمهيد",
+      "label": "عائلتي",
       "gradeRef": "g1",
       "order": 1,
       "sourceRefs": [
-        "src.c0"
+        "src.c0",
+        "src.family"
       ],
       "stage": "preparation",
       "cycle": [
@@ -33,6 +34,11 @@
       "gaps": [
         "فهم المكتوب وقراءة",
         "صرف وتحويل"
+      ],
+      "aliases": [
+        "العائلة",
+        "العائلة والمدرسة",
+        "تمهيد"
       ]
     },
     "g1.u01.listening.de474eb3d338": {
@@ -404,11 +410,12 @@
     },
     "g1.u02": {
       "kind": "unit",
-      "label": "العائلة والمدرسة",
+      "label": "المدرسة",
       "gradeRef": "g1",
       "order": 2,
       "sourceRefs": [
-        "src.c0"
+        "src.c0",
+        "src.family"
       ],
       "stage": "instruction",
       "cycle": [
@@ -417,7 +424,10 @@
         "إدماج",
         "تقويم ومعالجة"
       ],
-      "gaps": []
+      "gaps": [],
+      "aliases": [
+        "العائلة والمدرسة"
+      ]
     },
     "g1.u02.reading.200a6a3cb749": {
       "kind": "lesson",
@@ -947,7 +957,8 @@
       "gradeRef": "g1",
       "order": 3,
       "sourceRefs": [
-        "src.c0"
+        "src.c0",
+        "src.family"
       ],
       "stage": "instruction",
       "cycle": [

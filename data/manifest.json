@@ -1,6 +1,6 @@
 {
   "fingerprint": "SHA-256 over recursively key-sorted, compact UTF-8 JSON. Arrays preserve order.",
-  "combined": "28664e6c1d11af1678d411e12a5203b25ca1e8ed37e9b83f1a2fff7e0d2f0a92",
+  "combined": "f85f42ed18b808144a278cfac04b57ffabf1b5f6033ec920de116970e4e2f789",
   "files": [
     {
       "file": "parts/analysis.json",
@@ -9,23 +9,23 @@
     },
     {
       "file": "parts/core.json",
-      "records": 163,
-      "sha256": "73308b02dec8261c61f1d1fe3a97be8293378e2b9b76ad798ae56aa6359f5fd5"
+      "records": 167,
+      "sha256": "b4e6adac9445aae12ceaa0decd2d1a9aa9f7ff999a9551dc547744e0803d8465"
     },
     {
       "file": "parts/grade1.json",
       "records": 167,
-      "sha256": "939417964e55cbba1d712e6b0bdbe92cef67466d64ab270b316b89f9b0bbb1bb"
+      "sha256": "4fb774273247a759ada711bc8c64d4db7b09b7ac23b3b2c4f4fb9c6a28900525"
     },
     {
       "file": "parts/grade2.json",
       "records": 143,
-      "sha256": "a2113337a7f169daded86ed553960a05276374d6578cf4b37474820d4fd74246"
+      "sha256": "c17f5a4c09aa301f762effb9c47ab0e81796f27fd7bf8bc24f69b6f60c0f0123"
     },
     {
       "file": "parts/grade3.json",
       "records": 165,
-      "sha256": "dbc26f253398044f93de8db7612e4b0ad7b2fe7f16bb3db9c6ff34d4935ca1de"
+      "sha256": "14f3aeb732317da9eedf5218a5e69875da4c04c45e40eb3ecf58bb44d62a2c8a"
     },
     {
       "file": "parts/grade4.json",
@@ -35,7 +35,7 @@
     {
       "file": "parts/grade5.json",
       "records": 153,
-      "sha256": "a8c15c90f61ae1b196ee15fbdaa40290d3d67dd34f4d3495f33ff5c517fe91ec"
+      "sha256": "b4e2ae93c8412a64e34a79f97691d76637857b821cbd5c4e2096944b2480385a"
     },
     {
       "file": "parts/variants.json",

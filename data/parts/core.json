@@ -964,6 +964,30 @@
         "src.a9"
       ],
       "notice": "خريطة تركيبية غير رسمية. لا تثبت شمول كل حصص 2026–2027. توضع البدائل في سجلات مستقلة. لا يتضمن الملف نصوص الكتب أو بنك الجمل."
+    },
+    "src.family": {
+      "kind": "source",
+      "label": "تحليل كتاب السنة الأولى، وهبة العايب، المقاطع ١–٣",
+      "url": "https://asjp.cerist.dz/en/downArticle/226/8/1/151769#page=8",
+      "category": "supplement"
+    },
+    "src.early": {
+      "kind": "source",
+      "label": "مجلة المرتقى، جدول المقاطع للسنتين الأولى والثانية",
+      "url": "https://asjp.cerist.dz/en/downArticle/607/2/2/159436#page=5",
+      "category": "supplement"
+    },
+    "src.guide3": {
+      "kind": "source",
+      "label": "دليل استخدام كتاب اللغة العربية للسنة الثالثة، ص ٦",
+      "url": "https://eddirasa.com/wp-content/uploads/2022/05/%D8%AF%D9%84%D9%8A%D9%84-%D8%A7%D9%84%D9%83%D8%AA%D8%A7%D8%A8-%D8%A7%D9%84%D9%85%D8%AF%D8%B1%D8%B3%D9%8A-%D9%84%D9%85%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-3-%D8%A7%D8%A8%D8%AA%D8%AF%D8%A7%D8%A6%D9%8A.pdf#page=6",
+      "category": "supplement"
+    },
+    "src.index5": {
+      "kind": "source",
+      "label": "جامعة ميلة، جدول محاور السنة الخامسة والصرف",
+      "url": "https://dspace.univ-mila.dz/jspui/bitstream/123456789/3700/1/%D8%A3%D8%AB%D8%B1%D8%A7%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%D9%8A%D8%AC%D9%8A%D9%91%D8%A9_%D8%A7%D9%84%D8%AA%D9%91%D8%B4%D8%AC%D9%8A%D8%B1_%D9%81%D9%8A_%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A%D9%91%D8%A9_%D8%A7%D9%84%D8%B8%D9%88%D8%A7%D9%87%D8%B1_%D8%A7%D9%84%D8%B5%D9%91%D8%B1%D9%81%D9%8A%D9%91%D8%A9%20%283%29.pdf#page=115",
+      "category": "supplement"
     }
   }
 }

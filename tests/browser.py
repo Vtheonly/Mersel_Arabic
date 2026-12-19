@@ -11,6 +11,8 @@ with sync_playwright() as pw:
         p.goto('http://127.0.0.1:4173/')
         p.wait_for_selector('#status.ready',timeout=8000)
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        assert p.locator("#units button").first.inner_text().endswith("عائلتي")
+        assert p.locator("#units button").nth(1).inner_text().endswith("المدرسة")
         p.click('#grades button:last-child')
         p.fill('#search','الأفعال الخمسة')
         p.click('.row')

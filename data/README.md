@@ -1,6 +1,6 @@
 # Arabic grammar and curriculum data for Algeria
 
-Read curriculum-ar.md first. Run npm run build:data from the repository root first. Use arabic-dz.json alone or the eight JSON files under parts/. Both forms have the same 1,030 records. The application can import engine.mjs from a static site. It performs no network calls. No npm dependency, accounts or API keys are involved.
+Read curriculum-ar.md first. Run npm run build:data from the repository root first. Use arabic-dz.json alone or the eight JSON files under parts/. Both forms have the same 1,034 records. The application can import engine.mjs from a static site. It performs no network calls. No npm dependency, accounts or API keys are involved.
 
 ## Scope and evidence
 

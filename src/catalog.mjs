@@ -9,7 +9,7 @@ export function catalog(db){
   const lessons=of('lesson').sort(([,a],[,b])=>R[a.unitRef].order-R[b.unitRef].order||
       strands.indexOf(a.strandRef)-strands.indexOf(b.strandRef)||a.order-b.order)
   const variants=of('variant')
-  const index=new Map(lessons.map(([id,l])=>[id,normalize([l.label,R[l.unitRef].label,
+  const index=new Map(lessons.map(([id,l])=>[id,normalize([l.label,R[l.unitRef].label,...(R[l.unitRef].aliases??[]),
     ...variants.filter(([,v])=>v.lessonRef===id).map(([,v])=>v.label)].join(' '))]))
   function search({grade,unit,strand,query}){
     const q=normalize(query)
