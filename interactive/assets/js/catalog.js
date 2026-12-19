@@ -1,5 +1,5 @@
 import {join} from '../../data/engine.mjs';
-import {catalog, names} from '../../src/catalog.mjs';
+import {names} from '../../src/catalog.mjs';
 const $=id=>document.getElementById(id);
 const grade=$('catalogGrade'),unit=$('catalogUnit'),strand=$('catalogStrand'),search=$('catalogSearch'),list=$('catalogList'),status=$('catalogStatus');
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -20,7 +20,7 @@ const options=(select,items,all)=>{select.innerHTML='<option value="">'+escape(a
 async function init(){
  try{
   const parts=await Promise.all(names.map(async n=>{const response=await fetch('../../data/parts/'+n+'.json');if(!response.ok)throw Error(n+' '+response.status);return response.json()}));
-  const db=join(parts);const api=catalog(db),R=db.records;
+  const db=join(parts);const R=db.records;
   const grades=Object.entries(R).filter(([,r])=>r.kind==='grade').sort((a,b)=>a[1].number-b[1].number);
   const units=Object.entries(R).filter(([,r])=>r.kind==='unit');
   const strands=Object.entries(R).filter(([,r])=>r.kind==='strand');
@@ -29,7 +29,7 @@ async function init(){
   function updateUnits(){const g=grade.value;options(unit,units.filter(([,r])=>!g||r.gradeRef===g).sort((a,b)=>a[1].order-b[1].order).map(([id,r])=>[id,r.label]),'كل المقاطع')}
   function render(){
    const g=grade.value,u=unit.value,st=strand.value,q=search.value.trim();
-   const entries=api.lessons.filter(([id,r])=>(!g||R[r.unitRef].gradeRef===g)&&(!u||r.unitRef===u)&&(!st||r.strandRef===st)&&(!q||[r.label,R[r.unitRef].label].join(' ').includes(q)));
+   const entries=Object.entries(R).filter(([,r])=>r.kind==='lesson').filter(([id,r])=>(!g||R[r.unitRef].gradeRef===g)&&(!u||r.unitRef===u)&&(!st||r.strandRef===st)&&(!q||[r.label,R[r.unitRef].label].join(' ').includes(q)));
    status.textContent='عدد الدروس في النتيجة: '+entries.length+' — فهرس تعليمي، وليس جميعها دروساً تفاعلية مكتملة.';
    list.innerHTML=entries.map(([id,r])=>{
     const key=routes.find(([re])=>re.test(r.label))?.[1];
