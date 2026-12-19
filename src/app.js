@@ -124,16 +124,39 @@ function renderCurriculum(parts) {
   setActiveTab('curriculum');
   const [, gId, uId, stId] = parts;
 
-  // Global search bar helper
+  // Search across the complete offline curriculum, including canonical concepts.
+  // Normalize only the index, never the Arabic text displayed to learners.
+  const normalizeSearch = value => String(value ?? '')
+    .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/gu, '')
+    .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي')
+    .replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
+    .toLowerCase().replace(/\s+/g, ' ').trim();
+  const searchDocs = data.lessons.map(lesson => {
+    const unit = data.R[lesson.unitRef] || {};
+    const strand = data.R[lesson.strandRef] || {};
+    const concepts = (lesson.tagRefs || []).map(id => data.R[id]?.label || '');
+    const operations = (lesson.operationRefs || []).map(id => data.R[id]?.label || '');
+    return {
+      lesson,
+      title: normalizeSearch(lesson.label),
+      metadata: normalizeSearch([unit.label, ...(unit.aliases || []),
+        strand.label, ...concepts, ...operations].join(' '))
+    };
+  });
   const renderSearchResults = q => {
-    const query = q.trim();
-    const hits = data.lessons.filter(l =>
-      [l.label, data.R[l.unitRef].label, data.R[l.strandRef].label].join(' ').includes(query)
-    ).slice(0, 80);
+    const query = normalizeSearch(q);
+    const tokens = query.split(' ').filter(Boolean);
+    const hits = searchDocs.map(doc => {
+      const titleMatch = doc.title.includes(query);
+      const metaMatch = doc.metadata.includes(query);
+      const allTokens = tokens.every(t => (doc.title + ' ' + doc.metadata).includes(t));
+      return { ...doc, score: titleMatch ? 3 : metaMatch ? 2 : allTokens ? 1 : 0 };
+    }).filter(doc => doc.score > 0)
+      .sort((a, b) => b.score - a.score || a.lesson.id.localeCompare(b.lesson.id));
     return `
-      <p class="muted" style="margin-bottom:8px">عدد النتائج: <strong>${hits.length}</strong>${hits.length === 80 ? ' (أول 80 نتيجة)' : ''}</p>
+      <p class="muted" style="margin-bottom:8px">عدد النتائج: <strong>${hits.length}</strong></p>
       <div class="grade-list">
-        ${hits.map(l => lessonCardHTML(l)).join('') || '<div class="card">لا توجد دروس مطابقة.</div>'}
+        ${hits.map(doc => lessonCardHTML(doc.lesson)).join('') || '<div class="card">لا توجد دروس مطابقة.</div>'}
       </div>`;
   };
 
