@@ -6,7 +6,7 @@ import {analyse,fieldsFor} from '../src/grade4/analysis.js';
 import {findInteractiveLessonForCanonicalId as lookup} from '../src/lessons.js';
 
 test('Every fifth-year entry has an authored lesson, word analyses and a scored quiz',()=>{
-  const {records} = JSON.parse(fs.readFileSync('data/parts/grade5.json'));
+  const {records} = JSON.parse(fs.readFileSync(new URL('../data/parts/grade5.json',import.meta.url)));
   const ids=Object.keys(records).filter(id=>records[id].kind==='lesson');
   assert.deepEqual(Object.keys(content).sort(),ids.sort());
   assert.equal(ids.length,144);
