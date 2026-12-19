@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#125b54">
+<title>مُرسَل — تعلّم اللغة العربية بالتجربة والحركة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700;800&family=Noto+Naskh+Arabic:wght@500;700&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/css/styles.css">
+<link rel="manifest" href="./manifest.webmanifest">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <button type="button" class="brand" data-nav="home">
+      <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="2" y="2" width="36" height="36" rx="12" fill="#12695e"/>
+        <path d="M9 23 L30 11 L23 30 L17.5 23.5 Z" fill="#dff1ea"/>
+        <path d="M17.5 23.5 L30 11 L21 25.5 Z" fill="#f7c873"/>
+      </svg>
+      <strong>مُرسَل</strong>
+    </button>
+
+    <nav class="nav-pills" aria-label="التنقّل الرئيسي">
+      <button type="button" class="nav-pill active" data-nav="home">الرئيسية</button>
+      <button type="button" class="nav-pill" data-nav="grades">سنوات الدراسة</button>
+      <button type="button" class="nav-pill" data-nav="irab">مختبر الإعراب</button>
+      <button type="button" class="nav-pill" data-nav="lessons">دروس متحركة</button>
+      <button type="button" class="nav-pill" data-nav="early">الحروف والصغار</button>
+      <button type="button" class="nav-pill" data-nav="playground">مختبر الجمل</button>
+      <button type="button" class="nav-pill" data-nav="practice">التمارين وتقدّمي</button>
+    </nav>
+
+    <div class="top-badges">
+      <span class="star-counter" id="starCounter" title="نجومك المكتسبة">⭐ <span>0</span></span>
+      <button type="button" class="icon-btn" id="motionBtn" aria-pressed="false">تقليل الحركة</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- =========================================================
+       VIEW 1: الرئيسية (JOYFUL STUDENT HOMEPAGE)
+       ========================================================= -->
+  <section class="view active" id="view-home">
+    <div class="hero">
+      <div>
+        <span class="hero-kicker">التعليم الابتدائي الجزائري · من السنة الأولى إلى الخامسة</span>
+        <h1>شاهد اللغة العربية تتحرّك أمام عينيك!</h1>
+        <p>مع <strong>مُرسَل</strong> لن تحفظ القواعد حفظاً جامداً. اضغط <strong>«التالي»</strong> في كل خطوة لتشاهد الكلمات تتحرّك، والأسهم تربط الفاعل بالفعل، والحركات تكبر وتشرح نفسها ببساطة!</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <button type="button" class="btn primary" data-nav="irab">🚀 ابدأ التعلّم في مختبر الإعراب</button>
+          <button type="button" class="btn" data-nav="grades">اختر سنتك الدراسية</button>
+        </div>
+      </div>
+
+      <div class="hero-preview">
+        <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:6px">
+          <div class="bob" id="homeMascot"></div>
+          <div style="text-align:right">
+            <strong style="color:var(--brand);display:block;font-size:0.95rem">جرّب الآن: اضغط على أي كلمة!</strong>
+            <small style="color:var(--muted)" id="hpTip">انظر كيف تتلوّن كل كلمة حسب وظيفتها في الجملة.</small>
+          </div>
+        </div>
+        <div class="hero-preview-sent" aria-label="جملة تفاعلية">
+          <button type="button" class="hp-word active-v" data-hp="v">كَتَبَ</button>
+          <button type="button" class="hp-word" data-hp="s">التِّلْمِيذُ</button>
+          <button type="button" class="hp-word" data-hp="o">الدَّرْسَ</button>
+        </div>
+        <div id="hpExplain" style="font-size:0.88rem;font-weight:700;color:var(--c-verb);background:var(--bg-verb);padding:7px 12px;border-radius:12px">
+          ▲ «كَتَبَ» فعل ماضٍ — يدلّ على حدث وقع في الماضي!
+        </div>
+      </div>
+    </div>
+
+    <h2 style="font-size:1.2rem;margin-bottom:12px">ماذا تريد أن تستكشف اليوم؟</h2>
+    <div class="grid-3">
+      <button type="button" class="portal-card" data-nav="irab">
+        <span class="portal-ico" style="background:var(--bg-verb);color:var(--c-verb)">🔍</span>
+        <h3>مختبر الإعراب</h3>
+        <p>حلّل «كَتَبَ التِّلْمِيذُ الدَّرْسَ» عشر خطوات متحرّكة، كبّر آخر الكلمة، واملأ هيكل الإعراب التفاعلي!</p>
+      </button>
+      <button type="button" class="portal-card" data-nav="lessons">
+        <span class="portal-ico" style="background:var(--bg-pred);color:var(--c-pred)">✨</span>
+        <h3>دروس القواعد المتحرّكة</h3>
+        <p>كان وإنّ، الجملة الاسمية، حروف الجر، المثنى والجمع، النعت، المبني للمجهول، والجذر والوزن.</p>
+      </button>
+      <button type="button" class="portal-card" data-nav="early">
+        <span class="portal-ico" style="background:var(--bg-part);color:var(--c-part)">🔤</span>
+        <h3>الحروف والصغار (س١ – س٢)</h3>
+        <p>الحركات القصيرة، المدود الطويلة بصوت بصري، أشكال الحرف، اللام الشمسية والقمرية مع الشدّة.</p>
+      </button>
+      <button type="button" class="portal-card" data-nav="playground">
+        <span class="portal-ico" style="background:var(--bg-topic);color:var(--c-topic)">🧪</span>
+        <h3>مختبر الجمل والغموض</h3>
+        <p>غيّر الفاعل أو أدخل «كانَ» و«إنّ»، واكتشف كيف يغيّر السياق قراءة كلمة «كتب»!</p>
+      </button>
+      <button type="button" class="portal-card" data-nav="grades">
+        <span class="portal-ico" style="background:var(--bg-subj);color:var(--c-subj)">🗺️</span>
+        <h3>سنوات الدراسة والمقاطع</h3>
+        <p>تصفّح السنوات الخمس والمقاطع التعليمية الـ٤٠ كما في المدرسة الجزائرية مع روابط للدروس المتحرّكة.</p>
+      </button>
+      <button type="button" class="portal-card" data-nav="practice">
+        <span class="portal-ico" style="background:var(--bg-obj);color:var(--c-obj)">🎯</span>
+        <h3>التمارين وتقدّمي</h3>
+        <p>تدريبات ذكية تشرح لك سبب الخطأ بدقة وتحفظ نجومك ودروسك المكتملة على جهازك مباشرةً.</p>
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 2: سنوات الدراسة (5 ALGERIAN PRIMARY YEARS · 40 UNITS)
+       ========================================================= -->
+  <section class="view" id="view-grades">
+    <div style="margin-bottom:14px">
+      <h2>سنوات الدراسة والمقاطع التعليمية</h2>
+      <p style="color:var(--muted);font-size:0.94rem">اختر سنتك لتشاهد مقاطعها الثمانية (مرتّبة وفق المخططات الجزائرية المعتمدة في الخريطة التربوية، مع ملاحظة أن التواريخ والطبعات قد تُحدّث وزارياً).</p>
+    </div>
+    <div class="grid-5" id="gradeWorlds"></div>
+    <div class="card" style="margin-top:16px">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
+        <div>
+          <h3 id="gwTitle"></h3>
+          <p id="gwFocus" style="color:var(--muted);font-size:0.9rem"></p>
+        </div>
+        <span class="chip gray" id="gwModeBadge"></span>
+      </div>
+      <div class="chapter-grid" id="chapterGrid"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 3: مختبر الإعراب (FLAGSHIP 10-STEP + SKELETON)
+       ========================================================= -->
+  <section class="view" id="view-irab">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:12px">
+      <div>
+        <h2>مختبر الإعراب التفاعلي</h2>
+        <p style="color:var(--muted);font-size:0.94rem">لا نبدأ بالجدول الجاهز أبداً! نمشي خطوةً بخطوة لنكتشف الفاعل، علامة الإعراب، والسبب، ثم نغيّر الجملة ونرى النتيجة!</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px" id="irabSentencePicker">
+        <button type="button" class="btn sm tab active" data-sent="kataba">كَتَبَ التِّلْمِيذُ الدَّرْسَ</button>
+        <button type="button" class="btn sm tab" data-sent="inna2">إِنَّ الطَّالِبَيْنِ لَنْ يُهْمِلَا وَاجِبَاتِهِمَا</button>
+      </div>
+    </div>
+
+    <div class="legend-bar" aria-label="دليل الألوان النحوية">
+      <strong>دليل الألوان والأشكال:</strong>
+      <span class="chip verb">▲ فعل</span>
+      <span class="chip subj">● فاعل / اسم إنّ</span>
+      <span class="chip obj">■ مفعول به</span>
+      <span class="chip part">★ حرف / ناسخ</span>
+      <span class="chip mark">قرمزي = علامة الإعراب</span>
+    </div>
+
+    <div class="stage-shell" id="irabStageShell">
+      <div class="stage-top">
+        <div class="stage-title">🔍 شاشة الإعراب المتحرّك</div>
+        <div class="stage-tools">
+          <div class="speed-box" role="group" aria-label="سرعة الحركة">
+            <span>السرعة:</span>
+            <button type="button" data-spd="1.75">بطيء</button>
+            <button type="button" data-spd="1" class="active">عادي</button>
+            <button type="button" data-spd="0.55">سريع</button>
+          </div>
+          <button type="button" class="btn sm warm" id="toggleSkelBtn">🧩 هيكل الإعراب التفاعلي</button>
+        </div>
+      </div>
+
+      <div class="stage-canvas" id="irabCanvas">
+        <div class="question-banner" id="irabQuestion" hidden></div>
+        <svg class="stage-svg" id="irabSvg" aria-hidden="true"></svg>
+        <div class="sentence-track" id="irabTrack"></div>
+        <div id="irabExtra"></div>
+      </div>
+
+      <div class="coach-bar" id="irabCoach"></div>
+      <div class="coach-footer" id="irabFooter"></div>
+    </div>
+
+    <!-- INTERACTIVE IRAB SKELETON (Modes: المساعدة / التدريب / التصحيح الذكي) -->
+    <div class="card" id="irabSkelSection">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
+        <div>
+          <h3>هيكل الإعراب التفاعلي (جرّب بنفسك!)</h3>
+          <p style="font-size:0.88rem;color:var(--muted)">أكمل الحقول الناقصة. إذا أصبت في «الوظيفة» وأخطأت في «العلامة»، <strong>نحفظ إجابتك الصحيحة</strong> ونصلح الخطأ وحده فقط!</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <button type="button" class="btn sm tab active" data-skmode="assist">وضع المساعدة</button>
+          <button type="button" class="btn sm tab" data-skmode="practice">وضع التدريب الكامل</button>
+          <select id="skelWordSel" aria-label="اختر الكلمة" class="btn sm" style="padding:5px 10px">
+            <option value="tilmidh">التِّلْمِيذُ (مفرد)</option>
+            <option value="tilmidhan">التِّلْمِيذَانِ (مثنى)</option>
+            <option value="dars">الدَّرْسَ (مفعول به)</option>
+            <option value="wajibat">وَاجِبَاتِ (جمع مؤنث)</option>
+          </select>
+        </div>
+      </div>
+      <div class="skel-card" id="skelBody"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center">
+        <button type="button" class="btn primary sm" id="skelCheckBtn">✓ تحقّق من إعرابي</button>
+        <button type="button" class="btn sm" id="skelHintBtn">💡 تلميح</button>
+        <button type="button" class="btn sm" id="skelResetBtn">إعادة المحاولة</button>
+      </div>
+      <div id="skelFb"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 4: دروس القواعد المتحرّكة (8 DEEP ANIMATED LESSONS)
+       ========================================================= -->
+  <section class="view" id="view-lessons">
+    <div style="margin-bottom:12px">
+      <h2>دروس القواعد المتحرّكة (شاهد ← افهم ← طبّق)</h2>
+      <p style="color:var(--muted);font-size:0.94rem">اختر درساً ثم تحكّم فيه خطوةً بخطوة بالضغط على <strong>«التالي»</strong> — لا تتقدّم أي حركة من تلقاء نفسها.</p>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px" id="lessonTabs"></div>
+
+    <div class="stage-shell">
+      <div class="stage-top">
+        <div class="stage-title" id="lessonTitleBar">✨ الدرس</div>
+        <div class="stage-tools">
+          <div class="speed-box" role="group" aria-label="سرعة الحركة">
+            <span>السرعة:</span>
+            <button type="button" data-spd="1.75">بطيء</button>
+            <button type="button" data-spd="1" class="active">عادي</button>
+            <button type="button" data-spd="0.55">سريع</button>
+          </div>
+          <span class="chip gray" id="lessonGradeBadge">مناسب لسنوات...</span>
+        </div>
+      </div>
+
+      <div class="stage-canvas" id="lessonCanvas">
+        <div class="question-banner" id="lessonBanner" hidden></div>
+        <svg class="stage-svg" id="lessonSvg" aria-hidden="true"></svg>
+        <div id="lessonStageBody" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:14px;z-index:5"></div>
+      </div>
+
+      <div class="coach-bar" id="lessonCoach"></div>
+      <div class="coach-footer" id="lessonFooter"></div>
+    </div>
+
+    <div class="card" id="lessonRuleBox" style="background:var(--mint-soft);border-color:#b8dbcc"></div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 5: الحروف والصغار (EARLY GRADES 1–2 ANIMATED STUDIO)
+       ========================================================= -->
+  <section class="view" id="view-early">
+    <div style="margin-bottom:12px">
+      <h2>عالم الحروف والصغار (السنتان ١ و ٢)</h2>
+      <p style="color:var(--muted);font-size:0.94rem">نتعلّم الأصوات والحركات القصيرة والمدود وأشكال الحرف واللام الشمسية والقمرية باللمس والحركة!</p>
+    </div>
+
+    <div class="grid-2">
+      <!-- الحركات القصيرة والمدود -->
+      <div class="card">
+        <h3>١. الحركة القصيرة ← المدّ الطويل</h3>
+        <p style="font-size:0.86rem;color:var(--muted);margin-bottom:12px">اضغط على زرّ الصوت لترى مدّة النطق تكبر بصرياً!</p>
+        <div style="text-align:center;background:var(--surface-soft);border-radius:18px;padding:18px 12px;border:1.5px solid var(--line)">
+          <div id="earlyVowelGlyph" style="font-family:var(--font-script);font-size:4rem;font-weight:700;color:var(--brand);line-height:1.45;transition:transform 0.3s">بَ</div>
+          <div id="earlyVowelDesc" style="font-size:0.92rem;font-weight:800;color:var(--ink-soft)">فتحة قصيرة (حركة واحدة)</div>
+          <div class="madd-bar"><div class="madd-fill" id="maddFill" style="width:28%"></div></div>
+          <small id="maddTimeLabel" style="color:var(--muted);font-weight:700">الزمن: قصير (١)</small>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px" id="vowelBtns">
+          <button type="button" class="btn sm tab active" data-v="بَ|فتحة قصيرة (حركة واحدة)|28|قصير (١)|#1565c0">بَ</button>
+          <button type="button" class="btn sm tab" data-v="بَا|بَ + ا = مدّ بالألف (حركتان!)|78|طويل (٢)|#127d5a">بَ + ا ← بَا</button>
+          <button type="button" class="btn sm tab" data-v="بُ|ضمة قصيرة|28|قصير (١)|#1565c0">بُ</button>
+          <button type="button" class="btn sm tab" data-v="بُو|بُ + و = مدّ بالواو (حركتان!)|78|طويل (٢)|#127d5a">بُ + و ← بُو</button>
+          <button type="button" class="btn sm tab" data-v="بِ|كسرة قصيرة|28|قصير (١)|#1565c0">بِ</button>
+          <button type="button" class="btn sm tab" data-v="بِي|بِ + ي = مدّ بالياء (حركتان!)|78|طويل (٢)|#127d5a">بِ + ي ← بِي</button>
+          <button type="button" class="btn sm tab" data-v="بْ|سكون (وقفة هادئة بلا حركة)|12|وقفة|#617774">بْ (سكون)</button>
+          <button type="button" class="btn sm tab" data-v="بَّ|شدّة (حرف ساكن + حرف متحرّك!)|96|مضعّف (بْ + بَ)|#c42955">بَّ (شدّة)</button>
+        </div>
+      </div>
+
+      <!-- مواضع الحرف -->
+      <div class="card">
+        <h3>٢. كيف يتغيّر شكل الحرف داخل الكلمة؟</h3>
+        <p style="font-size:0.86rem;color:var(--muted);margin-bottom:10px">اختر حرفاً ثم اضغط على أي موضع لترى شكله المتّصل الصحيح ومثالاً حقيقياً:</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px" id="letterChoice">
+          <button type="button" class="btn sm tab active" data-ltr="ب">حرف الباء (ب)</button>
+          <button type="button" class="btn sm tab" data-ltr="م">حرف الميم (م)</button>
+          <button type="button" class="btn sm tab" data-ltr="ع">حرف العين (ع)</button>
+          <button type="button" class="btn sm tab" data-ltr="ك">حرف الكاف (ك)</button>
+        </div>
+        <div class="letter-pos-grid" id="letterPosGrid"></div>
+        <div id="letterExampleBox" style="margin-top:12px;text-align:center;background:var(--mint-soft);border-radius:14px;padding:10px;border:1px solid #b9dacb;font-weight:800;font-size:1.1rem"></div>
+      </div>
+    </div>
+
+    <!-- اللام الشمسية والقمرية -->
+    <div class="card">
+      <h3>٣. اللام الشمسية والقمرية (شاهد مصير اللام والشدّة!)</h3>
+      <p style="font-size:0.88rem;color:var(--muted);margin-bottom:12px">اضغط على أي كلمة لتشاهد: هل تُنطق اللام وعليها <strong>سكون (لْ)</strong>؟ أم تختفي صوتاً وتظهر <strong>شدّة (ّ)</strong> فوق الحرف الذي بعدها؟</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px" id="sunMoonBtns">
+        <button type="button" class="btn sm tab active" data-sm="sun|الشَّمْسُ|شّ|لا تُنطق اللام! تتحوّل لصوت الشين فتظهر شدّة على «الشّ».">☀️ الشَّمْسُ</button>
+        <button type="button" class="btn sm tab" data-sm="sun|التُّفَّاحُ|تّ|حرف «ت» شمسي: اللام مكتوبة غير منطوقة وفوق التاء شدّة.">🍎 التُّفَّاحُ</button>
+        <button type="button" class="btn sm tab" data-sm="sun|السَّمَكُ|سّ|حرف «س» شمسي: اقرأ «أسّـمك» لا «ألْـسمك»!">🐟 السَّمَكُ</button>
+        <button type="button" class="btn sm tab" data-sm="moon|الْقَمَرُ|لْ|تُنطق اللام واضحةً وعليها سكون: «ألْـقَمَرُ»!">🌙 الْقَمَرُ</button>
+        <button type="button" class="btn sm tab" data-sm="moon|الْبَيْتُ|لْ|حرف «ب» قمري: نسمع اللام ساكنةً تماماً: «ألْـبَيْتُ»!">🏠 الْبَيْتُ</button>
+        <button type="button" class="btn sm tab" data-sm="moon|الْكِتَابُ|لْ|حرف «ك» قمري: اللام ظاهرة بالسكون بلا شدّة بعدها.">📘 الْكِتَابُ</button>
+      </div>
+      <div id="sunMoonStage" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px;background:var(--surface-soft);border-radius:18px;padding:18px;border:1.5px solid var(--line)"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 6: مختبر الجمل والغموض (PLAYGROUND & AMBIGUITY)
+       ========================================================= -->
+  <section class="view" id="view-playground">
+    <div style="margin-bottom:12px">
+      <h2>مختبر الجمل والغموض</h2>
+      <p style="color:var(--muted);font-size:0.94rem">جرّب التلاعب بالجملة بنفسك! أضف «كانَ» أو «إنّ»، أو غيّر العدد والجنس، أو ابنِ للمجهول — وشاهد كل كلمة تتأثّر فوراً!</p>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px">
+        <h3 style="margin:0">🧪 غيّر الجملة وشاهد سلسلة النتائج</h3>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="btn sm" id="pgUndo" disabled>↩ تراجع</button>
+          <button type="button" class="btn sm" id="pgRedo" disabled>↪ إعادة</button>
+          <button type="button" class="btn sm" id="pgReset">إعادة الأصل</button>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:12px;background:var(--surface-soft);padding:12px 14px;border-radius:14px;border:1px solid var(--line);margin-bottom:16px">
+        <div>
+          <small style="display:block;font-weight:800;color:var(--muted);margin-bottom:4px">الأداة الناسخة:</small>
+          <div style="display:flex;gap:5px" id="pgGov">
+            <button type="button" class="btn sm tab active" data-gov="none">بلا أداة</button>
+            <button type="button" class="btn sm tab" data-gov="kana">أدخل «كَانَ»</button>
+            <button type="button" class="btn sm tab" data-gov="inna">أدخل «إِنَّ»</button>
+          </div>
+        </div>
+        <div>
+          <small style="display:block;font-weight:800;color:var(--muted);margin-bottom:4px">العدد:</small>
+          <div style="display:flex;gap:5px" id="pgNum">
+            <button type="button" class="btn sm tab active" data-num="sg">مفرد (١)</button>
+            <button type="button" class="btn sm tab" data-num="du">مثنى (٢)</button>
+            <button type="button" class="btn sm tab" data-num="pl">جمع (٣+)</button>
+          </div>
+        </div>
+        <div>
+          <small style="display:block;font-weight:800;color:var(--muted);margin-bottom:4px">الجنس:</small>
+          <div style="display:flex;gap:5px" id="pgGen">
+            <button type="button" class="btn sm tab active" data-gen="m">مذكّر</button>
+            <button type="button" class="btn sm tab" data-gen="f">مؤنّث</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sentence-track" id="pgTrack" style="min-height:110px;background:linear-gradient(180deg,#fffdf8,#f3f8f5);border:1.5px solid var(--line);border-radius:18px;padding:18px 12px"></div>
+      <div id="pgExplain" class="fb-box hint" style="margin-top:14px"></div>
+    </div>
+
+    <!-- الغموض اللغوي وتعدد القراءات: كتب -->
+    <div class="card">
+      <h3>🌳 كيف نعرف قراءة الكلمة بلا تشكيل؟ (مثال: «كتب»)</h3>
+      <p style="font-size:0.9rem;color:var(--muted);margin-bottom:12px">اضغط على سياق مختلف حول كلمة <strong>«كتب»</strong> لتشاهد كيف يحسم المعنى القراءة الصحيحة — ومتى نُبقي الاحتمالات كلّها مفتوحةً!</p>
+      <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px" id="ambCtxBtns">
+        <button type="button" class="btn sm tab active" data-ctx="none">بلا سياق: «كتب» فقط</button>
+        <button type="button" class="btn sm tab" data-ctx="r0">«___ التِّلْمِيذُ الدَّرْسَ»</button>
+        <button type="button" class="btn sm tab" data-ctx="r1">«___ الدَّرْسُ بِخَطٍّ جَمِيلٍ»</button>
+        <button type="button" class="btn sm tab" data-ctx="r2">«هٰذِهِ ___ مُفِيدَةٌ»</button>
+      </div>
+      <div style="text-align:center;margin-bottom:14px">
+        <span id="ambSentShow" style="font-family:var(--font-script);font-size:2rem;font-weight:700;background:var(--surface-soft);padding:6px 24px;border-radius:16px;border:2px solid var(--line);display:inline-block">كتب</span>
+      </div>
+      <div class="branch-grid" id="ambBranches" style="margin:0 auto">
+        <div class="branch-card" data-br="r0">
+          <span class="chip verb">▲ فعل ماضٍ للمعلوم</span>
+          <div class="b-word">كَتَبَ</div>
+          <small style="color:var(--muted)">معناه: قام بالكتابة.<br>يحتاج فاعلاً بعده.</small>
+        </div>
+        <div class="branch-card" data-br="r1">
+          <span class="chip subj">● فعل ماضٍ للمجهول</span>
+          <div class="b-word">كُتِبَ</div>
+          <small style="color:var(--muted)">معناه: وقعَتْ عليه الكتابة.<br>يأتي بعده نائب فاعل!</small>
+        </div>
+        <div class="branch-card" data-br="r2">
+          <span class="chip topic">◆ اسم (جمع تكسير)</span>
+          <div class="b-word">كُتُبٌ</div>
+          <small style="color:var(--muted)">مفرده: كِتَابٌ.<br>تدلّ على عدّة كتبٍ مفيدة.</small>
+        </div>
+      </div>
+      <div id="ambResultNote" class="fb-box hint" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 7: التمارين الذكية وتقدّمي
+       ========================================================= -->
+  <section class="view" id="view-practice">
+    <div class="grid-2" style="margin-bottom:16px">
+      <div class="card" style="background:var(--mint-soft);border-color:#b8dbcc;margin:0">
+        <h3>📊 تقدّمي الحقيقي (محفوظ على جهازك)</h3>
+        <p style="font-size:0.86rem;color:var(--ink-soft);margin-bottom:10px">تزيد الأرقام فقط عندما تُنهي درساً متحرّكاً أو تجيب عن تمرينٍ إجابةً صحيحة.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:14px">
+          <div><strong id="progStars" style="font-size:1.7rem;color:#9d5d05">0</strong><br><small>⭐ نجوم مكتسبة</small></div>
+          <div><strong id="progLessons" style="font-size:1.7rem;color:var(--brand)">0</strong><br><small>📚 دروس مكتملة</small></div>
+          <div><strong id="progQuiz" style="font-size:1.7rem;color:var(--c-pred)">0 / 5</strong><br><small>🎯 تمارين متقنة</small></div>
+        </div>
+        <button type="button" class="btn sm" id="resetProgBtn" style="margin-top:12px">تصفير التقدّم المحفوظ</button>
+      </div>
+      <div class="card" style="margin:0;display:flex;align-items:center;gap:14px">
+        <div id="pracMascot" class="bob"></div>
+        <div>
+          <h3 style="color:var(--brand)">تعلّم من أخطائك بثقة!</h3>
+          <p style="font-size:0.9rem;color:var(--ink-soft)">لا نقل لك أبداً «خطأ، حاول مجدداً» فقط — بل نضيء لك السبب ونريك الفرق حتى تفهم القاعدة وحدك.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🎯 تمارين تفاعلية مع تصحيح مفسّر</h3>
+      <div id="quizContainer" style="display:grid;gap:14px;margin-top:12px"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>مُرسَل</strong> — تعلّم اللغة العربية بالتجربة والحركة · يعمل داخل المتصفح ويحفظ تقدّمك محلياً على جهازك.
+</footer>
+
+<script defer src="./assets/js/app.js"></script>
+</body>
+</html>
