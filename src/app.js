@@ -454,18 +454,6 @@ async function registerSW() {
     swRegistration = await navigator.serviceWorker.register('./sw.js', { scope: './' });
     refreshNetBadge();
     navigator.serviceWorker.addEventListener('controllerchange', () => location.reload());
-    swRegistration.addEventListener('updatefound', () => {
-      const nw = swRegistration.installing;
-      if (!nw) return;
-      nw.addEventListener('statechange', () => {
-        if (nw.state === 'installed' && navigator.serviceWorker.controller) {
-          const toast = document.getElementById('updateToast');
-          toast.hidden = false;
-          document.getElementById('reloadUpdateBtn').onclick = () => nw.postMessage({ type: 'SKIP_WAITING' });
-        }
-        refreshNetBadge();
-      });
-    });
   } catch (err) {
     console.warn('SW registration failed:', err);
   }

@@ -57,3 +57,21 @@ test('iPhone users get Arabic instructions and standalone users see no install b
   assert.match(installSteps.textContent,/مشاركة/);
   assert.ok(setup({standalone:true}).installAppBtn.hidden);
 });
+
+test('An already waiting update is offered without interrupting practice',async()=>{
+  const messages=[];
+  const registration=Object.assign(new EventTarget(),{
+    waiting:{postMessage:m=>messages.push(m)}
+  });
+  const toast={hidden:true},button={};
+  runInNewContext(read('src/update.js'),{
+    location:{protocol:'https:'},
+    navigator:{serviceWorker:{controller:{},ready:Promise.resolve(registration)}},
+    document:{querySelector:q=>q==='#updateToast'?toast:button}
+  });
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(toast.hidden,false);
+  assert.equal(messages.length,0);
+  button.onclick();
+  assert.equal(messages[0].type,'SKIP_WAITING');
+});
