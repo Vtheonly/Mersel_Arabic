@@ -1,3 +1,4 @@
+import {icon, withIcons} from '../icons.js';
 import { inspectCodePoints } from '../engine/arabic-normalize.js';
 import { inferFeatures } from '../engine/infer-engine.js';
 
@@ -175,13 +176,13 @@ export function renderListeningLab(container, { title, sentences, characters = [
       <div class="widget-box">
         <div class="chip-row" style="margin-bottom:8px">
           <span class="chip part">${esc(provenanceLabel || 'مثال تدريبي أصلي — ليس تسجيلاً رسمياً من الكتاب')}</span>
-          <span class="chip ${arVoiceReady ? 'ready' : 'muted'}">${arVoiceReady ? '🔊 صوت المتصفّح متاح' : '📖 قراءة بصوت المعلّم أو وليّ الأمر'}</span>
+          <span class="chip ${arVoiceReady ? 'ready' : 'muted'}">${arVoiceReady ? icon('sound') + ' صوت المتصفّح متاح' : icon('books') + ' قراءة بصوت المعلّم أو وليّ الأمر'}</span>
         </div>
         <h3 style="margin-bottom:8px">${esc(title)}</h3>
         <div class="chip-row" style="margin-bottom:10px">
-          <button type="button" class="btn primary sm" id="lsPlay" ${arVoiceReady ? '' : 'disabled'}>▶ تشغيل النص</button>
-          <button type="button" class="btn sm" id="lsSlow" ${arVoiceReady ? '' : 'disabled'}>🐢 بطيء (0.65×)</button>
-          <button type="button" class="btn sm" id="lsStop" ${arVoiceReady ? '' : 'disabled'}>⏹ إيقاف</button>
+          <button type="button" class="btn primary sm" id="lsPlay" ${arVoiceReady ? '' : 'disabled'}>${icon('play')} تشغيل النص</button>
+          <button type="button" class="btn sm" id="lsSlow" ${arVoiceReady ? '' : 'disabled'}>${icon('speed')} بطيء (0.65×)</button>
+          <button type="button" class="btn sm" id="lsStop" ${arVoiceReady ? '' : 'disabled'}>${icon('stop')} إيقاف</button>
         </div>
         <div style="display:grid;gap:6px;margin-bottom:12px">
           ${sentences.map((s, i) => `
@@ -230,8 +231,8 @@ export function renderListeningLab(container, { title, sentences, characters = [
     container.querySelector('#lsSeqCheck')?.addEventListener('click', () => {
       const ok = seqOrder.every((si, pos) => si === pos);
       seqFeedback = ok
-        ? '<div class="fb-box ok">🎉 أحسنت! رتّبتَ الأحداث كما سمعتَها!</div>'
-        : '<div class="fb-box bad">💡 أعد الاستماع ثم راجع ترتيب الجملة الأولى والأخيرة.</div>';
+        ? `<div class="fb-box ok">${icon('trophy')} أحسنت! رتّبتَ الأحداث كما سمعتَها!</div>`
+        : `<div class="fb-box bad">${icon('bulb')} أعد الاستماع ثم راجع ترتيب الجملة الأولى والأخيرة.</div>`;
       paint();
     });
   }
@@ -314,7 +315,7 @@ export function renderGuidedCompositionLab(container, { prompt, bank, target, ex
           ${bank.map((w, i) => `<button type="button" class="btn sm" data-bw="${i}">${esc(w)}</button>`).join('')}
         </div>
         <div class="chip-row">
-          <button type="button" class="btn sm" id="bwUndo" ${built.length ? '' : 'disabled'}>↩ حذف آخر كلمة</button>
+          <button type="button" class="btn sm" id="bwUndo" ${built.length ? '' : 'disabled'}>${icon('undo')} حذف آخر كلمة</button>
           <button type="button" class="btn sm" id="bwClear" ${built.length ? '' : 'disabled'}>مسح الكل</button>
           <button type="button" class="btn primary sm" id="bwCheck">فحص الجملة</button>
         </div>
@@ -327,10 +328,10 @@ export function renderGuidedCompositionLab(container, { prompt, bank, target, ex
     container.querySelector('#bwClear').addEventListener('click', () => { built = []; fb = ''; paint(); });
     container.querySelector('#bwCheck').addEventListener('click', () => {
       const endsOk = expectedEndings.some(e => text.trim().endsWith(e));
-      if (built.length < 3) fb = '<div class="fb-box bad">💡 أضف كلمات أخرى لتكوين جملة مفيدة تامة.</div>';
+      if (built.length < 3) fb = `<div class="fb-box bad">${icon('bulb')} أضف كلمات أخرى لتكوين جملة مفيدة تامة.</div>`;
       else if (target && built.join(' ') !== target.join(' ')) fb = '<div class="fb-box bad">قارن ترتيب الكلمات وعلامة الوقف بالمثال.</div>';
-      else if (!endsOk) fb = '<div class="fb-box hint">✅ بداية جميلة! لا تنسَ علامة الترقيم في آخر الجملة ( . أو ؟ أو ! ).</div>';
-      else fb = '<div class="fb-box ok">🌟 ممتاز! بنيتَ جملة مترابطة ومُرقّمة! اقرأها بصوت واضح وتأكّد من التاء والهمزة.</div>';
+      else if (!endsOk) fb = `<div class="fb-box hint">${icon('check')} بداية جميلة! لا تنسَ علامة الترقيم في آخر الجملة ( . أو ؟ أو ! ).</div>`;
+      else fb = `<div class="fb-box ok">${icon('star')} ممتاز! بنيتَ جملة مترابطة ومُرقّمة! اقرأها بصوت واضح وتأكّد من التاء والهمزة.</div>`;
       paint();
     });
   }
@@ -381,7 +382,7 @@ export function renderMatchWidgetV2(container, pairs = [
   function paint() {
     const done = solvedL.size === pairs.length;
     container.innerHTML = `<div class="widget-box">
-      <div class="fb-box ${done ? 'ok' : 'hint'}" style="margin:0 0 10px">${esc(done ? '🎉 ممتاز! طابقتَ جميع الأزواج بنجاح!' : msg)}</div>
+      <div class="fb-box ${done ? 'ok' : 'hint'}" style="margin:0 0 10px">${withIcons(esc(done ? '[trophy] ممتاز! طابقتَ جميع الأزواج بنجاح!' : msg))}</div>
       <div class="match-grid">
         <div style="display:grid;gap:6px">
           ${left.map(w => `<button type="button" class="btn sm ${solvedL.has(w) ? 'active' : selL === w ? 'warm' : ''}" data-ml="${esc(w)}" ${solvedL.has(w) ? 'disabled' : ''}>${esc(w)}</button>`).join('')}
@@ -396,8 +397,8 @@ export function renderMatchWidgetV2(container, pairs = [
     container.querySelectorAll('[data-mr]').forEach(b => b.addEventListener('click', () => {
       if (!selL) { msg = 'ابدأ باختيار كلمة من العمود الأيمن.'; paint(); return; }
       const hit = pairs.find(p => p[0] === selL && p[1] === b.dataset.mr);
-      if (hit) { solvedL.add(hit[0]); solvedR.add(hit[1]); msg = `✅ أحسنت! (${hit[0]} / ${hit[1]}: ${hit[2]})`; selL = null; }
-      else { msg = '💡 ليست مطابقة. فكّر في العلاقة بين البطاقتين..'; }
+      if (hit) { solvedL.add(hit[0]); solvedR.add(hit[1]); msg = `[check] أحسنت! (${hit[0]} / ${hit[1]}: ${hit[2]})`; selL = null; }
+      else { msg = '[bulb] ليست مطابقة. فكّر في العلاقة بين البطاقتين..'; }
       paint();
     }));
     container.querySelector('#mReset')?.addEventListener('click', () => {

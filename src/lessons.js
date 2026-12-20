@@ -213,7 +213,7 @@ export const INTERACTIVE_LESSONS = {
     },
     discover: [
       { q: 'دخلت «كَانَ» على الجملة!', look: 'الخبر وحده نُصب!',
-        words: [{ id: 'kp', text: 'كَانَ', role: '★ فعل ناسخ', cls: 'role-part spotlight' }, { id: 'k0', text: 'الطَّالِبُ', role: '◆ اسم كان مرفوع', cls: 'role-topic' }, { id: 'k1', text: 'مُجْتَهِدًا', role: '◈ خبر كان منصوب', cls: 'role-pred spotlight' }],
+        words: [{ id: 'kp', text: 'كَانَ', role: '[star] فعل ناسخ', cls: 'role-part spotlight' }, { id: 'k0', text: 'الطَّالِبُ', role: '◆ اسم كان مرفوع', cls: 'role-topic' }, { id: 'k1', text: 'مُجْتَهِدًا', role: '◈ خبر كان منصوب', cls: 'role-pred spotlight' }],
         arrows: [{ from: '#kp', to: '#k1', label: 'تنصب الخبر!', color: '#c42955' }],
         loupe: { glyph: 'دًا', title: 'ضمة ← فتحة', desc: 'خبر كان منصوب!' },
         explain: '<strong>«كَانَ الطَّالِبُ مُجْتَهِدًا»</strong>: بقي الاسم مرفوعاً وتغيّر الخبر إلى منصوب.' }
@@ -246,7 +246,7 @@ export const INTERACTIVE_LESSONS = {
     },
     discover: [
       { q: 'دخلت «إِنَّ» للتوكيد!', look: 'الاسم الأول هو الذي نُصب!',
-        words: [{ id: 'ip', text: 'إِنَّ', role: '★ حرف ناسخ', cls: 'role-part spotlight' }, { id: 'i0', text: 'الطَّالِبَ', role: '◆ اسم إنّ منصوب', cls: 'role-topic spotlight' }, { id: 'i1', text: 'مُجْتَهِدٌ', role: '◈ خبر إنّ مرفوع', cls: 'role-pred' }],
+        words: [{ id: 'ip', text: 'إِنَّ', role: '[star] حرف ناسخ', cls: 'role-part spotlight' }, { id: 'i0', text: 'الطَّالِبَ', role: '◆ اسم إنّ منصوب', cls: 'role-topic spotlight' }, { id: 'i1', text: 'مُجْتَهِدٌ', role: '◈ خبر إنّ مرفوع', cls: 'role-pred' }],
         arrows: [{ from: '#ip', to: '#i0', label: 'تنصب اسمها!', color: '#c42955' }],
         loupe: { glyph: 'بَ', title: 'ضمة ← فتحة', desc: 'اسم إنّ منصوب!' },
         explain: '<strong>«إِنَّ الطَّالِبَ مُجْتَهِدٌ»</strong>: نُصب الاسم الأول وبقي الخبر مرفوعاً.' }
@@ -275,7 +275,7 @@ export const INTERACTIVE_LESSONS = {
     observe: { prompt: 'اسم مفرد وحده:', words: [{ id: 'p1', text: 'الْبَيْتُ', role: 'مرفوع بالضمة', cls: 'role-topic' }], note: 'شاهد ما يفعله حرف الجر «فِي».' },
     discover: [
       { q: 'أدخلنا «فِي»!', look: 'ظهرت الكسرة تحت التاء (تِ)',
-        words: [{ id: 'p0', text: 'فِي', role: '★ حرف جر', cls: 'role-part spotlight' }, { id: 'p1', text: 'الْبَيْتِ', role: '◆ اسم مجرور', cls: 'role-topic spotlight' }],
+        words: [{ id: 'p0', text: 'فِي', role: '[star] حرف جر', cls: 'role-part spotlight' }, { id: 'p1', text: 'الْبَيْتِ', role: '◆ اسم مجرور', cls: 'role-topic spotlight' }],
         arrows: [{ from: '#p0', to: '#p1', label: 'يجرّ الاسم!', color: '#a65f06' }],
         loupe: { glyph: 'تِ', title: 'ضمة ← كسرة', desc: 'علامة الجر الأصلية الكسرة.' },
         explain: 'حرف الجر يدخل على الاسم فيجعله <strong>مجروراً</strong>: فِي الْبَيْتِ!' }
@@ -452,7 +452,7 @@ export const INTERACTIVE_LESSONS = {
     observe: { prompt: 'مضارع مرفوع بثبوت النون:', words: [{ id: 'fv0', text: 'يَكْتُبَانِ', role: '▲ مرفوع بثبوت النون', cls: 'role-verb' }], note: 'انظر ماذا تفعل «لَنْ» أو «لَمْ» بالنون!' },
     discover: [
       { q: 'دخلت «لَنْ» فحُذفت النون!', look: 'يُهْمِلَانِ ← لَنْ يُهْمِلَا',
-        words: [{ id: 'fv1', text: 'لَنْ', role: '★ أداة نصب', cls: 'role-part spotlight' }, { id: 'fv2', text: 'يَكْتُبَا', role: '▲ منصوب بحذف النون', cls: 'role-verb spotlight' }],
+        words: [{ id: 'fv1', text: 'لَنْ', role: '[star] أداة نصب', cls: 'role-part spotlight' }, { id: 'fv2', text: 'يَكْتُبَا', role: '▲ منصوب بحذف النون', cls: 'role-verb spotlight' }],
         arrows: [{ from: '#fv1', to: '#fv2', label: 'حُذفت النون!', color: '#c42955' }],
         loupe: { glyph: 'بَا', title: 'حذف النون', desc: 'ألف الاثنين فاعل!' },
         explain: 'تُرفع الأفعال الخمسة بثبوت النون وتُنصب وتُجزم بحذفها!' }
@@ -569,7 +569,7 @@ export const INTERACTIVE_LESSONS = {
     observe: { prompt: 'قارن كلمتين تبدآن بـ «الـ»:', words: [{ id: 'sm0', text: 'الشَّمْسُ', role: 'شمسية', cls: 'role-part' }, { id: 'sm1', text: 'الْقَمَرُ', role: 'قمرية', cls: 'role-verb' }], note: 'انظر إلى السكون على اللام مقابل الشدّة!' },
     discover: [
       { q: 'الشمسية: تذوب اللام صوتاً وتظهر شدّة!', look: 'الشَّمْسُ — لا ننطق اللام',
-        words: [{ id: 'sm0', text: 'الشَّمْسُ', role: '★ شمسية', cls: 'role-part spotlight' }],
+        words: [{ id: 'sm0', text: 'الشَّمْسُ', role: '[star] شمسية', cls: 'role-part spotlight' }],
         loupe: { glyph: 'شّ', title: 'شدّة فوق الشين', desc: 'تُكتب اللام ولا تُنطق.' },
         explain: 'في <strong>الشَّمْسُ</strong> نقفز من الهمزة إلى الشين المشدّدة!' },
       { q: 'القمرية: اللام واضحة بالسكون!', look: 'الْقَمَرُ — ننطق «ألْ»',

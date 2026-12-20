@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="home" viewBox="0 0 24 24"><path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/></symbol>
+  <symbol id="books" viewBox="0 0 24 24"><path d="M3 4Q8 3 12 6Q16 3 21 4V19Q16 18 12 21Q8 18 3 19ZM12 6V21"/></symbol>
+  <symbol id="flask" viewBox="0 0 24 24"><path d="M8 3H16M10 3V10L3 20Q3 21 5 21H19Q21 21 21 20L14 10V3M7 15H17"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><path d="M3 3V21H22M8 16V11M13 16V5M18 16V8"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 2 15 8.5 22 9.5 17 14.5 18 21.5 12 18 6 21.5 7 14.5 2 9.5 9 8.5Z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 3 20 12 6 21Z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M6 4H9V20H6ZM15 4H18V20H15Z"/></symbol>
+  <symbol id="stop" viewBox="0 0 24 24"><path d="M5 5H19V19H5Z"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12ZM15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12Z"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M10 4Q11 12 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 4ZM19 2V8M16 5H22"/></symbol>
+  <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 17C9 13 5 14 5 9A7 7 0 1 1 19 9C19 14 15 13 15 17ZM10 21H14"/></symbol>
+  <symbol id="puzzle" viewBox="0 0 24 24"><path d="M3 4H9A3 3 0 1 0 15 4H20V9A3 3 0 1 1 20 15V21H14A3 3 0 1 0 8 21H3V15A3 3 0 1 0 3 9Z"/></symbol>
+  <symbol id="target" viewBox="0 0 24 24"><path d="M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12ZM17 12A5 5 0 1 1 7 12A5 5 0 1 1 17 12ZM12 12H12.1"/></symbol>
+  <symbol id="trophy" viewBox="0 0 24 24"><path d="M6 3H18V9A6 6 0 0 1 6 9ZM6 5H2Q2 12 7 12M18 5H22Q22 12 17 12M12 15V21M8 21H16"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M4 12 10 18 21 6"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><path d="M17 10A7 7 0 1 1 3 10A7 7 0 1 1 17 10ZM15 15 21 21"/></symbol>
+  <symbol id="undo" viewBox="0 0 24 24"><path d="M9 4 3 10 9 16M3 10H14Q21 10 21 19"/></symbol>
+  <symbol id="redo" viewBox="0 0 24 24"><path d="M15 4 21 10 15 16M21 10H10Q3 10 3 19"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><path d="M17 12A5 5 0 1 1 7 12A5 5 0 1 1 17 12ZM12 2V4M12 20V22M2 12H4M20 12H22M5 5L6 6M18 18L19 19M5 19L6 18M18 6L19 5"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M21 15A10 10 0 0 1 9 3A10 10 0 1 0 21 15Z"/></symbol>
+  <symbol id="time" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 3 13A9 9 0 1 1 21 13ZM12 9V13L15 15M10 1H14"/></symbol>
+  <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9H7L12 4V20L7 15H3ZM16 8Q20 12 16 16M19 5Q25 12 19 19"/></symbol>
+  <symbol id="speed" viewBox="0 0 24 24"><path d="M3 18A10 10 0 1 1 21 18ZM12 14 7 10M12 5V7M19 10 18 11"/></symbol>
+  <symbol id="branch" viewBox="0 0 24 24"><path d="M9 3H15V9H9ZM12 9V13M5 16V13H19V16M2 16H8V22H2ZM16 16H22V22H16Z"/></symbol>
+  <symbol id="letters" viewBox="0 0 24 24"><path d="M6 4L8 2M7 6V19M11 13Q10 17 14 17H18Q22 17 21 12M16 21H16.1"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M9 3H21V15L17 12L12 17L7 12L12 7ZM9 15 3 21"/></symbol>
+  <symbol id="warning" viewBox="0 0 24 24"><path d="M12 3 22 21H2ZM12 10V14M12 17H12.1"/></symbol>
+  <symbol id="cloud" viewBox="0 0 24 24"><path d="M6 19A5 5 0 0 1 5 9A7 7 0 0 1 19 10A4.6 4.6 0 0 1 18 19Z"/></symbol>
+  <symbol id="offline" viewBox="0 0 24 24"><path d="M3 3 21 21M5 9A5 5 0 0 0 6 19H14M9 5A7 7 0 0 1 19 10Q24 11 21 16"/></symbol>
+  <symbol id="map" viewBox="0 0 24 24"><path d="M2 5 9 2 15 5 22 2V19L15 22 9 19 2 22ZM9 2V19M15 5V22"/></symbol>
+  <symbol id="card" viewBox="0 0 24 24"><path d="M2 5H22V19H2ZM6 10H9M6 14H12M16 10H18V14H16Z"/></symbol>
+  <symbol id="settings" viewBox="0 0 24 24"><path d="M3 6H8M12 6H21M3 17H13M17 17H21M8 4H12V8H8ZM13 15H17V19H13Z"/></symbol>
+  <symbol id="refresh" viewBox="0 0 24 24"><path d="M21 10A9 9 0 0 0 5 6L3 9M3 4V9H8M3 14A9 9 0 0 0 19 18L21 15M21 20V15H16"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M6 2H18V22H6ZM11 18H13"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 21 6V11Q21 18 12 22Q3 18 3 11V6ZM8 12 11 15 16 9"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="M6 6 18 18M18 6 6 18"/></symbol>
+  <symbol id="install" viewBox="0 0 24 24"><path d="M12 2V15M6 9 12 15 18 9M3 15V21H21V15"/></symbol>
+</svg>

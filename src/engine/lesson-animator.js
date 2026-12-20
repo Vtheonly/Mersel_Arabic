@@ -1,3 +1,4 @@
+import {icon, withIcons} from '../icons.js';
 import { createStepController, mountArcSync } from './animation-controller.js';
 import { buildLetterPairAnimation } from './letter-pairs-data.js';
 import { CONCEPT_ANIMATIONS, buildStrandAnimation, vocabularyFor, exampleFor } from './concept-animations.js';
@@ -88,14 +89,14 @@ export function mountAnimatedLessonStage(container, {
     container.innerHTML = `
       <div class="anim-shell">
         <div class="anim-topbar">
-          <strong>✨ ${esc(canonicalLesson.label)} (${curState.step + 1}/${steps.length})</strong>
+          <strong>${icon('spark')} ${esc(canonicalLesson.label)} (${curState.step + 1}/${steps.length})</strong>
           <div class="stage-tools">
             <span class="anim-provenance">${esc(animData.provenance)}</span>
             <div class="speed-box" role="group" aria-label="سرعة الحركة">
               ${[['1.75', 'بطيء'], ['1', 'عادي'], ['0.55', 'سريع']].map(([v, l]) =>
                 `<button type="button" data-aspd="${v}" class="${String(curState.speed) === v ? 'active' : ''}">${l}</button>`).join('')}
             </div>
-            <button type="button" class="btn sm" id="aPlayBtn" ${reduceMotion ? "hidden" : ""}>${curState.playing ? '⏸ إيقاف' : '▶ تشغيل'}</button>
+            <button type="button" class="btn sm" id="aPlayBtn" ${reduceMotion ? "hidden" : ""}>${curState.playing ? icon('pause') + ' إيقاف' : icon('play') + ' تشغيل'}</button>
           </div>
         </div>
 
@@ -124,7 +125,7 @@ export function mountAnimatedLessonStage(container, {
           ${s.words?.length ? `<div class="anim-track">
             ${s.words.map(w => `<div class="atile ${esc(w.cls || '')}" id="${esc(w.id)}">
               <span class="a-word">${esc(w.text)}</span>
-              ${w.role ? `<span class="a-role">${esc(w.role)}</span>` : ''}
+              ${w.role ? `<span class="a-role">${withIcons(esc(w.role))}</span>` : ''}
               ${w.sub ? `<span class="a-sub">${esc(w.sub)}</span>` : ''}
             </div>`).join('')}
           </div>` : ''}
@@ -144,7 +145,7 @@ export function mountAnimatedLessonStage(container, {
 
         <div class="coach-bar">
           <div class="coach-meta">
-            <span class="chip part">👀 ${esc(s.look || 'تأمّل الحركة')}</span>
+            <span class="chip part">${icon('eye')} ${esc(s.look || 'تأمّل الحركة')}</span>
           </div>
           <p class="coach-text">${s.explain}</p>
           ${s.why && showWhy ? `<div class="coach-why"><strong>لماذا؟</strong> ${esc(s.why)}</div>` : ''}

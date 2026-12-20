@@ -176,7 +176,7 @@
       <div class="coach-content">
         <div class="coach-head">
           <span class="step-tag">الخطوة ${idx + 1} من ${steps.length}</span>
-          ${s.look ? `<span class="look-here">👀 انظر هنا: ${s.look}</span>` : ''}
+          ${s.look ? `<span class="look-here"><svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#eye"/></svg> انظر هنا: ${s.look}</span>` : ''}
         </div>
         <p class="coach-explain">${s.explain}</p>
         ${s.why && showWhyState ? `<div class="coach-why"><strong>لماذا حدث هذا؟</strong> ${s.why}</div>` : ''}
@@ -192,7 +192,7 @@
         <button type="button" class="btn sm" data-cact="replay">↺ إعادة الخطوة</button>
         <button type="button" class="btn sm" data-cact="restart" ${idx === 0 ? 'disabled' : ''}>⟲ إعادة الدرس</button>
         <button type="button" class="btn sm" data-cact="prev" ${idx === 0 ? 'disabled' : ''}>→ السابق</button>
-        <button type="button" class="btn sm primary" data-cact="next" ${idx === steps.length - 1 ? 'disabled' : ''}>${idx === steps.length - 1 ? 'أتممت الخطوات ✓' : 'التالي ←'}</button>
+        <button type="button" class="btn sm primary" data-cact="next" ${idx === steps.length - 1 ? 'disabled' : ''}>${idx === steps.length - 1 ? 'أتممت الخطوات <svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#check"/></svg>' : 'التالي ←'}</button>
       </div>
     `;
     footerEl.querySelectorAll('[data-jump]').forEach(d => d.addEventListener('click', () => handlers.go(Number(d.dataset.jump))));
@@ -290,7 +290,7 @@
           <strong style="font-size:0.98rem">${uName}</strong>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:6px">
-          ${links.map(lk => `<button type="button" class="lesson-link-chip" data-open="${lk.nav}" data-lid="${lk.l || ''}">▶ ${lk.t}</button>`).join('')}
+          ${links.map(lk => `<button type="button" class="lesson-link-chip" data-open="${lk.nav}" data-lid="${lk.l || ''}"><svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#play"/></svg> ${lk.t}</button>`).join('')}
         </div>
       </div>
     `).join('');
@@ -430,7 +430,7 @@
     {
       q: 'ماذا تفعل «إِنَّ»؟', look: 'السهم من «إِنَّ» إلى «الطَّالِبَيْنِ»', mood: 'look',
       words: [
-        { id: 'w0', text: 'إِنَّ', role: '★ حرف توكيد ونصب', cls: 'role-part spotlight', sub: 'ناسخ' },
+        { id: 'w0', text: 'إِنَّ', role: '<svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#star"/></svg> حرف توكيد ونصب', cls: 'role-part spotlight', sub: 'ناسخ' },
         { id: 'w1', text: 'الطَّالِبَيْنِ', role: '● اسم إنّ منصوب', cls: 'role-subj spotlight show-end', sub: 'مثنى!' },
         { id: 'w2', text: 'لَنْ', role: '', cls: 'dim', sub: '' },
         { id: 'w3', text: 'يُهْمِلَا', role: '', cls: 'dim', sub: '' },
@@ -446,7 +446,7 @@
       words: [
         { id: 'w0', text: 'إِنَّ', role: '', cls: 'dim', sub: '' },
         { id: 'w1', text: 'الطَّالِبَيْنِ', role: '', cls: 'dim', sub: '' },
-        { id: 'w2', text: 'لَنْ', role: '★ أداة نصب', cls: 'role-part spotlight', sub: 'نفي المستقبل' },
+        { id: 'w2', text: 'لَنْ', role: '<svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#star"/></svg> أداة نصب', cls: 'role-part spotlight', sub: 'نفي المستقبل' },
         { id: 'w3', text: 'يُهْمِلَا', role: '▲ مضارع منصوب', cls: 'role-verb spotlight show-end', sub: 'الأفعال الخمسة' },
         { id: 'w4', text: 'وَاجِبَاتِهِمَا', role: '', cls: 'dim', sub: '' }
       ],
@@ -458,9 +458,9 @@
     {
       q: 'لماذا تحت «وَاجِبَاتِ» كسرة وهي مفعول به؟', look: 'الكسرة نيابةً عن الفتحة!', mood: 'cheer',
       words: [
-        { id: 'w0', text: 'إِنَّ', role: '★ ناسخ', cls: 'role-part dim', sub: '' },
+        { id: 'w0', text: 'إِنَّ', role: '<svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#star"/></svg> ناسخ', cls: 'role-part dim', sub: '' },
         { id: 'w1', text: 'الطَّالِبَيْنِ', role: '● اسم إنّ', cls: 'role-subj dim', sub: '' },
-        { id: 'w2', text: 'لَنْ', role: '★ نصب', cls: 'role-part dim', sub: '' },
+        { id: 'w2', text: 'لَنْ', role: '<svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#star"/></svg> نصب', cls: 'role-part dim', sub: '' },
         { id: 'w3', text: 'يُهْمِلَا', role: '▲ مضارع منصوب', cls: 'role-verb', sub: 'ماذا يهملا؟' },
         { id: 'w4', text: 'وَاجِبَاتِهِمَا', role: '■ مفعول به + مضاف إليه', cls: 'role-obj spotlight show-end', sub: 'وَاجِبَاتِ + هِمَا' }
       ],
@@ -618,7 +618,7 @@
       const locked = skMode === 'assist' && f.prefill;
       html += `<div class="skel-row"><div class="skel-label">${f.label}</div><div class="skel-opts">`;
       if (locked) {
-        html += `<span class="skel-locked">✓ ${f.ans} (مُعطاة)</span>`;
+        html += `<span class="skel-locked"><svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#check"/></svg> ${f.ans} (مُعطاة)</span>`;
       } else {
         f.opts.forEach(o => {
           let cls = skPicks[f.k] === o ? 'picked' : '';
@@ -651,7 +651,7 @@
   document.getElementById('skelWordSel').addEventListener('change', e => { skWord = e.target.value; initSkel(); });
   document.getElementById('skelResetBtn').addEventListener('click', initSkel);
   document.getElementById('skelHintBtn').addEventListener('click', () => {
-    document.getElementById('skelFb').innerHTML = `<div class="fb-box hint">💡 تلميح: ${skelSpecs[skWord].hint}</div>`;
+    document.getElementById('skelFb').innerHTML = `<div class="fb-box hint"><svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#bulb"/></svg> تلميح: ${skelSpecs[skWord].hint}</div>`;
   });
   document.getElementById('skelCheckBtn').addEventListener('click', () => {
     const spec = skelSpecs[skWord];
@@ -664,11 +664,11 @@
     const fb = document.getElementById('skelFb');
     if (wrong.length === 0) {
       addStar('skel_' + skWord, false);
-      fb.innerHTML = `<div class="fb-box ok">🎉 أحسنت يا بطل! أصبتَ في كلّ الحقول لكلمة «${spec.word}» وربطتَ الوظيفة بالعلامة والسبب!</div>`;
+      fb.innerHTML = `<div class="fb-box ok"><svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#trophy"/></svg> أحسنت يا بطل! أصبتَ في كلّ الحقول لكلمة «${spec.word}» وربطتَ الوظيفة بالعلامة والسبب!</div>`;
     } else {
       fb.innerHTML = `<div class="fb-box bad">
-        ${right.length ? `✅ <strong>حافظنا على إجاباتك الصحيحة:</strong> ${right.join('، ')}.<br>` : ''}
-        🔍 <strong>راجع هذا الجزء فقط:</strong> ${wrong.join(' · ')}.
+        ${right.length ? `<svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#check"/></svg> <strong>حافظنا على إجاباتك الصحيحة:</strong> ${right.join('، ')}.<br>` : ''}
+        <svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#search"/></svg> <strong>راجع هذا الجزء فقط:</strong> ${wrong.join(' · ')}.
       </div>`;
     }
   });
@@ -716,7 +716,7 @@
           explain: 'في الأصل: <strong>الطَّالِبُ</strong> مبتدأ مرفوع، و<strong>مُجْتَهِدٌ</strong> خبر مرفوع بالضمة.' },
         { banner: 'دخول «كَانَ» على الجملة!', look: 'راقب الخبر «مُجْتَهِداً»!', mood: 'look',
           words: [
-            { id: 'kp', text: 'كَانَ', role: '★ فعل ماضٍ ناقص', cls: 'role-part spotlight' },
+            { id: 'kp', text: 'كَانَ', role: '<svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#star"/></svg> فعل ماضٍ ناقص', cls: 'role-part spotlight' },
             { id: 'k0', text: 'الطَّالِبُ', role: '◆ اسم كان مرفوع', cls: 'role-topic' },
             { id: 'k1', text: 'مُجْتَهِدًا', role: '◈ خبر كان منصوب!', cls: 'role-pred spotlight show-end' }
           ],
@@ -738,7 +738,7 @@
           explain: 'نفس الجملة الأصلية: <strong>الطَّالِبُ مُجْتَهِدٌ</strong>.' },
         { banner: 'دخول «إِنَّ» للتوكيد!', look: 'هذه المرّة تغيّر الاسم الأول!', mood: 'look',
           words: [
-            { id: 'ip', text: 'إِنَّ', role: '★ حرف ناسخ', cls: 'role-part spotlight' },
+            { id: 'ip', text: 'إِنَّ', role: '<svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#star"/></svg> حرف ناسخ', cls: 'role-part spotlight' },
             { id: 'i0', text: 'الطَّالِبَ', role: '◆ اسم إنّ منصوب!', cls: 'role-topic spotlight show-end' },
             { id: 'i1', text: 'مُجْتَهِدٌ', role: '◈ خبر إنّ مرفوع', cls: 'role-pred' }
           ],
@@ -756,7 +756,7 @@
           explain: 'كلمة <strong>«الْبَيْتُ»</strong> وحدها مرفوعة بالضمة.' },
         { banner: 'أدخلنا حرف الجر «فِي»!', look: 'الكسرة ظهرت تحت التاء (تِ)', mood: 'look',
           words: [
-            { id: 'p0', text: 'فِي', role: '★ حرف جر', cls: 'role-part spotlight' },
+            { id: 'p0', text: 'فِي', role: '<svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#star"/></svg> حرف جر', cls: 'role-part spotlight' },
             { id: 'p1', text: 'الْبَيْتِ', role: 'اسم مجرور بـ«فِي»', cls: 'role-topic spotlight show-end' }
           ],
           arrows: [{ from: '#p0', to: '#p1', label: 'يجرّ الاسم!', color: 'amber' }],
@@ -901,7 +901,8 @@
   function renderLessonStage() {
     const l = lessons[curLessonKey];
     const s = l.steps[lessonIdx];
-    document.getElementById('lessonTitleBar').textContent = '✨ ' + l.title;
+    document.getElementById('lessonTitleBar').innerHTML = '<svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#spark"/></svg> ';
+    document.getElementById('lessonTitleBar').append(l.title);
     document.getElementById('lessonGradeBadge').textContent = 'مناسب لـ: ' + l.grades;
     const banner = document.getElementById('lessonBanner');
     banner.hidden = !s.banner; banner.textContent = s.banner || '';
@@ -933,7 +934,7 @@
       body.innerHTML = h;
     }
 
-    document.getElementById('lessonRuleBox').innerHTML = `<strong>📌 القاعدة المبسّطة:</strong> ${l.rule}`;
+    document.getElementById('lessonRuleBox').innerHTML = `<strong><svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#pin"/></svg> القاعدة المبسّطة:</strong> ${l.rule}`;
 
     renderCoach(document.getElementById('lessonCoach'), document.getElementById('lessonFooter'), l.steps, lessonIdx, {
       go(i) { lessonIdx = i; lessonWhy = false; renderLessonStage(); },
@@ -999,7 +1000,7 @@
     document.getElementById('sunMoonStage').innerHTML = `
       <div style="text-align:center">
         <div style="font-family:var(--font-script);font-size:2.9rem;font-weight:700;color:${isSun ? '#b46908' : '#1565c0'};line-height:1.5">${word}</div>
-        <span class="chip ${isSun ? 'part' : 'verb'}">${isSun ? '☀️ لام شمسية (تُكتب ولا تُنطق)' : '🌙 لام قمرية (تُكتب وتُنطق)'}</span>
+        <span class="chip ${isSun ? 'part' : 'verb'}">${isSun ? '<svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#sun"/></svg> لام شمسية (تُكتب ولا تُنطق)' : '<svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#moon"/></svg> لام قمرية (تُكتب وتُنطق)'}</span>
       </div>
       <div class="loupe" style="border-color:${isSun ? '#b46908' : '#1565c0'}">
         <div class="loupe-circle" style="background:${isSun ? 'var(--bg-part)' : 'var(--bg-verb)'};border-color:${isSun ? '#b46908' : '#1565c0'};color:${isSun ? '#b46908' : '#1565c0'}">${badge}</div>
@@ -1042,12 +1043,12 @@
     let exp = '';
     if (st.gov === 'kana') {
       const kv = st.gen === 'f' ? 'كَانَتِ' : 'كَانَ';
-      tiles.push({ t: kv, r: '★ فعل ناسخ', c: 'role-part' });
+      tiles.push({ t: kv, r: '<svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#star"/></svg> فعل ناسخ', c: 'role-part' });
       tiles.push({ t: sNom, r: '◆ اسم كان مرفوع', c: 'role-topic' });
       tiles.push({ t: pAcc, r: '◈ خبر كان منصوب!', c: 'role-pred spotlight show-end' });
       exp = `دخلت <strong>«${kv}»</strong> فبقي <strong>${sNom}</strong> مرفوعاً وتغيّر الخبر إلى منصوب: <strong>${pAcc}</strong>!`;
     } else if (st.gov === 'inna') {
-      tiles.push({ t: 'إِنَّ', r: '★ حرف ناسخ', c: 'role-part' });
+      tiles.push({ t: 'إِنَّ', r: '<svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#star"/></svg> حرف ناسخ', c: 'role-part' });
       tiles.push({ t: sAcc, r: '◆ اسم إنّ منصوب!', c: 'role-topic spotlight show-end' });
       tiles.push({ t: pNom, r: '◈ خبر إنّ مرفوع', c: 'role-pred' });
       exp = `دخلت <strong>«إِنَّ»</strong> فنصبت اسمها الأول (<strong>${sAcc}</strong>) وبقي الخبر مرفوعاً (<strong>${pNom}</strong>)!`;
@@ -1062,7 +1063,7 @@
     document.getElementById('pgTrack').innerHTML = tiles.map(w => `
       <div class="wtile ${w.c}"><span class="w-text">${w.t}</span><span class="ending-underline"></span><span class="w-badge show">${w.r}</span></div>
     `).join('');
-    document.getElementById('pgExplain').innerHTML = '✨ ' + exp;
+    document.getElementById('pgExplain').innerHTML = '<svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#spark"/></svg> ' + exp;
   }
   document.querySelectorAll('#pgGov button').forEach(b => b.addEventListener('click', () => pushPg({ gov: b.dataset.gov })));
   document.querySelectorAll('#pgNum button').forEach(b => b.addEventListener('click', () => pushPg({ num: b.dataset.num })));
@@ -1119,7 +1120,7 @@
   function renderQuizzes() {
     document.getElementById('quizContainer').innerHTML = quizzes.map((q, qi) => `
       <div style="border:1.5px solid var(--line);border-radius:16px;padding:14px;background:var(--surface-soft)">
-        <div style="font-weight:800;margin-bottom:10px">${qi + 1}. ${q.q} ${state.solvedQuizzes.includes(q.id) ? '<span class="chip subj">✓ متقن</span>' : ''}</div>
+        <div style="font-weight:800;margin-bottom:10px">${qi + 1}. ${q.q} ${state.solvedQuizzes.includes(q.id) ? '<span class="chip subj"><svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#check"/></svg> متقن</span>' : ''}</div>
         <div style="display:flex;flex-wrap:wrap;gap:8px">
           ${q.opts.map(o => `<button type="button" class="btn sm" data-qid="${q.id}" data-qo="${o}">${o}</button>`).join('')}
         </div>
@@ -1129,7 +1130,7 @@
       btn.addEventListener('click', () => {
         const q = quizzes.find(x => x.id === btn.dataset.qid);
         const ok = btn.dataset.qo === q.ans;
-        document.getElementById('qfb-' + q.id).innerHTML = `<div class="fb-box ${ok ? 'ok' : 'bad'}">${ok ? '🎉 ' + q.ok : '💡 ' + q.bad}</div>`;
+        document.getElementById('qfb-' + q.id).innerHTML = `<div class="fb-box ${ok ? 'ok' : 'bad'}">${ok ? '<svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#trophy"/></svg> ' + q.ok : '<svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#bulb"/></svg> ' + q.bad}</div>`;
         if (ok) { addStar(q.id, false); }
       });
     });

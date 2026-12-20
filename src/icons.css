@@ -1,0 +1,16 @@
+.ui-icon {
+  display: inline-block;
+  width: 1.2em;
+  height: 1.2em;
+  flex: none;
+  vertical-align: -0.22em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.star-pill .ui-icon { fill: #ffd677; }
+.bnav-ico .ui-icon { display: block; width: 22px; height: 22px; }
+.bnav-item[aria-current="page"] .ui-icon { stroke-width: 2.35; }

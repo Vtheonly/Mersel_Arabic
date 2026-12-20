@@ -1,3 +1,4 @@
+import {icon} from './icons.js';
 
 (() => {
   'use strict';
@@ -71,7 +72,7 @@
         <div class="coach-body">
           <div class="coach-meta">
             <span class="step-badge">Step ${idx + 1} of ${steps.length}</span>
-            ${s.look ? `<span class="look-pill">👀 Look here: ${s.look}</span>` : ''}
+            ${s.look ? `<span class="look-pill">${icon('eye')} Look here: ${s.look}</span>` : ''}
           </div>
           <p class="coach-text">${s.text}</p>
           <div class="step-dots">${dots}</div>
@@ -79,7 +80,7 @@
         <div class="coach-controls">
           <button type="button" class="btn sm" data-act="reset" ${idx === 0 ? 'disabled' : ''}>↺ Reset</button>
           <button type="button" class="btn sm" data-act="prev" ${idx === 0 ? 'disabled' : ''}>← Prev</button>
-          <button type="button" class="btn sm primary" data-act="next" ${idx === steps.length - 1 ? 'disabled' : ''}>${idx === steps.length - 1 ? 'Done ✓' : 'Next →'}</button>
+          <button type="button" class="btn sm primary" data-act="next" ${idx === steps.length - 1 ? 'disabled' : ''}>${idx === steps.length - 1 ? 'Done ' + icon('check') : 'Next →'}</button>
         </div>
       `;
       containerEl.querySelectorAll('[data-act]').forEach(btn => {
@@ -463,7 +464,7 @@
         } else if (r.blocked) {
           cls = 'blocked'; status = 'Premise missing';
         } else {
-          cls = 'fired'; status = 'Fired ✓';
+          cls = 'fired'; status = 'Fired ' + icon('check');
           Object.assign(outFacts, r.infer);
           trace.push(r.id);
         }
@@ -478,7 +479,7 @@
     outEl.innerHTML = Object.entries(outFacts).map(([k, v]) => {
       const isNew = !(k in sc.input);
       const isConf = sc.conflictKey === k && phase >= 1;
-      return `<div class="fact-chip ${isConf ? 'conflict-fact' : isNew ? 'new-fact' : ''}"><span>${k}</span><b>${v}${isNew ? ' ★' : ''}</b></div>`;
+      return `<div class="fact-chip ${isConf ? 'conflict-fact' : isNew ? 'new-fact' : ''}"><span>${k}</span><b>${v}${isNew ? ' ' + icon('star') : ''}</b></div>`;
     }).join('');
 
     a1.classList.toggle('active', phase >= 1 && !sc.rules[0].blocked);
@@ -672,7 +673,7 @@
     const listEl = document.getElementById('irabStepsList');
     const finalEl = document.getElementById('irabFinalLine');
     if (depth === 1) {
-      listEl.innerHTML = `<div class="irab-step-item current"><span class="irab-step-num">★</span><div><div class="ar" style="font-weight:700;font-size:1.05rem">${w.simple}</div><small style="color:var(--muted)">Year 1–2 avoids formal grammar labels — same data, gentler words!</small></div></div>`;
+      listEl.innerHTML = `<div class="irab-step-item current"><span class="irab-step-num">${icon('star')}</span><div><div class="ar" style="font-weight:700;font-size:1.05rem">${w.simple}</div><small style="color:var(--muted)">Year 1–2 avoids formal grammar labels — same data, gentler words!</small></div></div>`;
       finalEl.hidden = true;
     } else if (depth === 2) {
       listEl.innerHTML = `<div class="irab-step-item current"><span class="irab-step-num">1</span><div><div class="ar" style="font-weight:700">${w.guided}</div><small style="color:var(--muted)">Year 3–4 introduces guided classification before full case formulas.</small></div></div>`;
@@ -695,7 +696,7 @@
       <p style="margin:0 0 8px"><b>Word class:</b> <span class="ar">${w.clsAr}</span> · <b>Role:</b> <span class="ar">${w.roleAr}</span></p>
       <p style="margin:0 0 8px">${w.gov ? `<b>Governed by:</b> <span class="ar" style="font-weight:700;color:var(--amber-ink)">${heroSentence.find(x => x.id === w.gov).text}</span> (watch the amber arc!)` : '<b>No parent governor:</b> this particle initiates a governing rule.'}</p>
       <div class="card amber" style="margin:10px 0 0;padding:10px 12px;font-size:0.82rem">
-        <b>⚠️ Common Mistake / Ambiguity:</b><br>${w.mistake}
+        <b>${icon('warning')} Common Mistake / Ambiguity:</b><br>${w.mistake}
       </div>
     `;
     requestAnimationFrame(drawDependencyArcs);
@@ -819,7 +820,7 @@
     const fb = document.getElementById('skelFeedback');
     if (right === ans.length) {
       fb.style.color = 'var(--green)';
-      fb.textContent = `🎉 Excellent! All ${right}/${ans.length} blanks match!`;
+      fb.innerHTML = `${icon('trophy')} Excellent! All ${right}/${ans.length} blanks match!`;
     } else {
       fb.style.color = 'var(--coral)';
       fb.textContent = `${right}/${ans.length} right — try clicking any red blank to swap it!`;
@@ -1009,9 +1010,9 @@
     if (phase < 2) {
       out.textContent = '// Click "Next →" to run reconcile(base, left, right)…';
     } else if (curMerge === 'clean') {
-      out.innerHTML = `<span class="ok">✓ merged: { label: "المثنى", status: "verified", tagRefs: ["tag.dual","tag.case"] }\nconflictingPaths: []</span>`;
+      out.innerHTML = `<span class="ok">${icon('check')} merged: { label: "المثنى", status: "verified", tagRefs: ["tag.dual","tag.case"] }\nconflictingPaths: []</span>`;
     } else {
-      out.innerHTML = `<span class="err">✗ value: null\nconflictingPaths: [ "label" ]  // Human review required!</span>`;
+      out.innerHTML = `<span class="err">${icon('cross')} value: null\nconflictingPaths: [ "label" ]  // Human review required!</span>`;
     }
   }
   const mergeCoach = createStepper(document.getElementById('mergeCoach'), mergeScenarios.clean.steps, (_, s) => renderMerge(s.phase));
@@ -1030,21 +1031,21 @@
   createStepper(document.getElementById('swCoach'), [
     { ver: 'mersel-ar:...:2', vault: [], net: 'online', p1: true, p2: true, badge: 'Online · First Visit', focus: 'sw-worker', mood: 'look', look: 'install event',
       text: 'On the student\'s first visit, <code>sw.js</code> opens cache <code>mersel-ar:...:2</code> and downloads the app shell plus all 8 JSON packs.' },
-    { ver: 'mersel-ar:...:2', vault: ['shell', 'core', 'g1–g5', 'analysis', 'variants'], net: 'online', p1: false, p2: false, badge: 'متاح دون اتصال ✓', focus: 'sw-worker', mood: 'happy', look: 'Cache Vault filled!',
+    { ver: 'mersel-ar:...:2', vault: ['shell', 'core', 'g1–g5', 'analysis', 'variants'], net: 'online', p1: false, p2: false, badge: 'متاح دون اتصال ' + icon('check'), focus: 'sw-worker', mood: 'happy', look: 'Cache Vault filled!',
       text: 'All 8 packs are safely stored inside the browser! The green badge turns on (<span class="ar" style="font-weight:700">متاح دون اتصال</span> — Ready offline).' },
     { ver: 'mersel-ar:...:3', vault: ['shell v3', '8 packs v3'], net: 'online', p1: false, p2: true, badge: 'Cache Upgraded → v3', focus: 'sw-worker', mood: 'explain', look: 'activate event',
       text: 'When a new version releases, bump <code>version</code> in <code>sw.js</code>. On <code>activate</code>, it deletes ONLY old <code>mersel-ar:...:2</code> caches — leaving unrelated apps on the same domain untouched!' },
-    { ver: 'mersel-ar:...:3', vault: ['shell v3', '8 packs v3'], net: 'offline', p1: false, p2: false, badge: '✈️ Offline Mode', focus: 'sw-net', mood: 'warn', look: 'Internet disconnected!',
+    { ver: 'mersel-ar:...:3', vault: ['shell v3', '8 packs v3'], net: 'offline', p1: false, p2: false, badge: icon('offline') + ' Offline Mode', focus: 'sw-net', mood: 'warn', look: 'Internet disconnected!',
       text: 'Student loses Wi-Fi (just like <code>ctx.set_offline(True)</code> in <code>tests/browser.py</code>). Origin cloud is unreachable!' },
-    { ver: 'mersel-ar:...:3', vault: ['shell v3', '8 packs v3'], net: 'offline', p1: true, p2: false, badge: '✈️ Loaded from Cache!', focus: 'sw-browser', mood: 'cheer', look: 'Instant offline reload!',
+    { ver: 'mersel-ar:...:3', vault: ['shell v3', '8 packs v3'], net: 'offline', p1: true, p2: false, badge: icon('offline') + ' Loaded from Cache!', focus: 'sw-browser', mood: 'cheer', look: 'Instant offline reload!',
       text: 'Student hits Reload! The Service Worker intercepts the <code>GET</code> request, matches cache with <code>{ignoreSearch: true}</code>, and serves Grade 5 with zero internet!' }
   ], (_, step) => {
     document.getElementById('sw-ver-txt').textContent = step.ver;
-    document.getElementById('swStatusPill').textContent = step.badge;
+    document.getElementById('swStatusPill').innerHTML = step.badge;
     document.getElementById('sw-vault').innerHTML = step.vault.map(x => `<span class="pill green" style="font-size:0.65rem;padding:2px 6px">${x}</span>`).join('');
     const netNode = document.getElementById('sw-net');
     netNode.classList.toggle('offline', step.net === 'offline');
-    document.getElementById('sw-net-ico').textContent = step.net === 'offline' ? '🚫' : '☁️';
+    document.getElementById('sw-net-ico').innerHTML = step.net === 'offline' ? icon('offline') : icon('cloud');
     document.getElementById('sw-net-sub').textContent = step.net === 'offline' ? 'No Internet' : 'Connected';
     document.getElementById('sw-p1').classList.toggle('active', step.p1);
     document.getElementById('sw-p2').classList.toggle('active', step.p2);

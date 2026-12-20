@@ -15,6 +15,7 @@
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
   <link rel="stylesheet" href="./src/styles.css">
   <link rel="stylesheet" href="./src/styles/animations.css">
+  <link rel="stylesheet" href="./src/icons.css">
 </head>
 <body>
   <div class="app-shell">
@@ -28,8 +29,11 @@
         </span>
       </a>
       <div class="topbar-actions">
+        <button type="button" id="installAppBtn" aria-label="تثبيت التطبيق" hidden>
+          <svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#install"/></svg>تثبيت
+        </button>
         <span class="offline-dot" id="netBadge" title="حالة الاتصال" aria-live="polite">جارٍ التجهيز</span>
-        <span class="star-pill" id="starPill" aria-label="النجوم المكتسبة">⭐ <span>0</span></span>
+        <span class="star-pill" id="starPill" aria-label="النجوم المكتسبة"><svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#star"/></svg> <span>0</span></span>
       </div>
     </header>
 
@@ -42,19 +46,19 @@
 
     <nav class="bottom-nav" aria-label="التنقّل الرئيسي" id="bottomNav">
       <a href="#home" class="bnav-item" data-tab="home">
-        <span class="bnav-ico" aria-hidden="true">🏠</span>
+        <span class="bnav-ico" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#home"/></svg></span>
         <span>الرئيسية</span>
       </a>
       <a href="#curriculum" class="bnav-item" data-tab="curriculum">
-        <span class="bnav-ico" aria-hidden="true">📚</span>
+        <span class="bnav-ico" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#books"/></svg></span>
         <span>المنهاج</span>
       </a>
       <a href="#labs" class="bnav-item" data-tab="labs">
-        <span class="bnav-ico" aria-hidden="true">🧪</span>
+        <span class="bnav-ico" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#flask"/></svg></span>
         <span>المختبر</span>
       </a>
       <a href="#progress" class="bnav-item" data-tab="progress">
-        <span class="bnav-ico" aria-hidden="true">📊</span>
+        <span class="bnav-ico" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#chart"/></svg></span>
         <span>تقدّمي</span>
       </a>
     </nav>
@@ -65,14 +69,13 @@
     <button type="button" class="btn primary sm" id="reloadUpdateBtn">تحديث الآن</button>
   </div>
 
-  <div class="toast-banner install" id="installToast" role="region" aria-label="تثبيت التطبيق" hidden>
-    <span>ثبّت «مُرسَل» على هاتفك للتعلّم السريع دون إنترنت.</span>
-    <div style="display:flex;gap:6px">
-      <button type="button" class="btn primary sm" id="installAppBtn">تثبيت</button>
-      <button type="button" class="btn sm" id="dismissInstallBtn" aria-label="إغلاق">×</button>
-    </div>
-  </div>
+  <dialog id="installHelp" aria-labelledby="installTitle" aria-describedby="installSteps">
+    <h2 id="installTitle">تثبيت مُرسَل</h2>
+    <p id="installSteps"></p>
+    <form method="dialog"><button class="btn primary">إغلاق</button></form>
+  </dialog>
 
+  <script src="./src/install.js" type="module"></script>
   <script type="module" src="./src/app.js"></script>
 </body>
 </html>

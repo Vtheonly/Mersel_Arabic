@@ -1,3 +1,4 @@
+import {icon, withIcons} from './icons.js';
 import {governors,mountGuide,mountApplication} from './guide.js';
 import {mountIrab, mountWorkshop} from './grade4/lab.js';
 import { renderActivePassiveLab, renderPrepPhraseLab, renderFiveVerbsMoodLab, renderRootWidgetV2, renderMatchWidgetV2 } from './visualizations/domain-labs.js';
@@ -8,12 +9,12 @@ export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
 }[c]));
 
 export const STAGES = [
-  { key: 'observe',    label: 'ألاحظ',  ico: '👀' },
-  { key: 'discover',   label: 'أكتشف',  ico: '✨' },
-  { key: 'understand', label: 'أفهم',   ico: '💡' },
-  { key: 'apply',      label: 'أطبّق',  ico: '🧩' },
-  { key: 'quiz',       label: 'أتدرّب', ico: '🎯' },
-  { key: 'master',     label: 'أتقن',   ico: '⭐' }
+  { key: 'observe',    label: 'ألاحظ',  ico: icon('eye') },
+  { key: 'discover',   label: 'أكتشف',  ico: icon('spark') },
+  { key: 'understand', label: 'أفهم',   ico: icon('bulb') },
+  { key: 'apply',      label: 'أطبّق',  ico: icon('puzzle') },
+  { key: 'quiz',       label: 'أتدرّب', ico: icon('target') },
+  { key: 'master',     label: 'أتقن',   ico: icon('star') }
 ];
 
 export function drawArrows(svgEl, canvasEl, arrows = [], reduceMotion = false) {
@@ -141,14 +142,14 @@ export function renderTransformWidget(container, opts = {}) {
     if (gov?.verb) {
       const kv=state.gen==='f'?gov.fem:gov.name;
       tiles = [
-        { t: kv, r: '★ ناسخ', c: 'role-part' },
+        { t: kv, r: '[star] ناسخ', c: 'role-part' },
         { t: sN, r: '◆ اسم الناسخ', c: 'role-topic' },
         { t: pA, r: '◈ خبر منصوب', c: 'role-pred spotlight' }
       ];
       msg = `دخلت «${kv}» فبقي الاسم مرفوعاً ونُصب الخبر: ${pA}`;
     } else if (gov) {
       tiles = [
-        { t: gov.name, r: '★ ناسخ', c: 'role-part' },
+        { t: gov.name, r: '[star] ناسخ', c: 'role-part' },
         { t: sA, r: '◆ اسم منصوب', c: 'role-topic spotlight' },
         { t: pN, r: '◈ خبر مرفوع', c: 'role-pred' }
       ];
@@ -171,9 +172,9 @@ export function renderTransformWidget(container, opts = {}) {
     container.innerHTML = `
       <div class="widget-box">
         <div class="word-track" style="margin-bottom:10px">
-          ${tiles.map(w => `<div class="wtile ${w.c}"><span class="w-text">${esc(w.t)}</span><span class="w-badge">${esc(w.r)}</span></div>`).join('')}
+          ${tiles.map(w => `<div class="wtile ${w.c}"><span class="w-text">${esc(w.t)}</span><span class="w-badge">${withIcons(esc(w.r))}</span></div>`).join('')}
         </div>
-        <div class="fb-box hint" style="margin-bottom:10px">${esc(msg)}</div>
+        <div class="fb-box hint" style="margin-bottom:10px">${withIcons(esc(msg))}</div>
         <div style="display:grid;gap:8px">
           <div class="chip-row">
             ${[['none', 'بلا أداة'], ...governors.map(g=>[g.id,g.name])].map(([v, l]) => `<button type="button" class="btn sm ${state.gov === v ? 'active' : ''}" data-tg="${v}">${l}</button>`).join('')}
@@ -183,8 +184,8 @@ export function renderTransformWidget(container, opts = {}) {
             ${[['m', 'مذكّر'], ['f', 'مؤنّث']].map(([v, l]) => `<button type="button" class="btn sm ${state.gen === v ? 'active' : ''}" data-tx="${v}">${l}</button>`).join('')}
           </div>
           <div class="chip-row">
-            <button type="button" class="btn sm" id="tfUndo" ${pos === 0 ? 'disabled' : ''}>↩ تراجع</button>
-            <button type="button" class="btn sm" id="tfRedo" ${pos >= hist.length - 1 ? 'disabled' : ''}>↪ إعادة</button>
+            <button type="button" class="btn sm" id="tfUndo" ${pos === 0 ? 'disabled' : ''}>${icon('undo')} تراجع</button>
+            <button type="button" class="btn sm" id="tfRedo" ${pos >= hist.length - 1 ? 'disabled' : ''}>${icon('redo')} إعادة</button>
           </div>
         </div>
       </div>`;
@@ -228,8 +229,8 @@ export function renderSkeletonWidget(container, initialWord = 'tilmidh') {
       const right = spec.fields.filter(f => picks[f.k] === f.ans).map(f => f.label);
       const wrong = spec.fields.filter(f => picks[f.k] !== f.ans).map(f => `${f.label}: الصواب «${f.ans}»`);
       container.querySelector('#skFb').innerHTML = wrong.length === 0
-        ? '<div class="fb-box ok">🎉 أحسنت! أصبتَ في جميع الحقول!</div>'
-        : `<div class="fb-box bad">${right.length ? `✅ إجاباتك الصحيحة: ${right.join('، ')}<br>` : ''}🔍 راجع فقط: ${wrong.join(' · ')}</div>`;
+        ? `<div class="fb-box ok">${icon('trophy')} أحسنت! أصبتَ في جميع الحقول!</div>`
+        : `<div class="fb-box bad">${right.length ? `${icon('check')} إجاباتك الصحيحة: ${right.join('، ')}<br>` : ''}${icon('search')} راجع فقط: ${wrong.join(' · ')}</div>`;
     }
     container.querySelectorAll('[data-skw]').forEach(b => b.addEventListener('click', () => { wKey = b.dataset.skw; picks = {}; checked = false; paint(); }));
     container.querySelectorAll('[data-sf]').forEach(b => b.addEventListener('click', () => { picks[b.dataset.sf] = b.dataset.sv; checked = false; paint(); }));
@@ -312,7 +313,7 @@ export function renderSunMoonWidget(container) {
     container.innerHTML = `<div class="widget-box">
       <div class="conj-stage" style="border-color:${isSun ? 'var(--c-part)' : 'var(--c-verb)'}">
         <div class="conj-phrase" style="color:${isSun ? 'var(--c-part)' : 'var(--c-verb)'}">${w}</div>
-        <span class="chip ${isSun ? 'part' : 'verb'}">${isSun ? '☀️ لام شمسية' : '🌙 لام قمرية'} (${gl})</span>
+        <span class="chip ${isSun ? 'part' : 'verb'}">${isSun ? icon('sun') + ' لام شمسية' : icon('moon') + ' لام قمرية'} (${gl})</span>
         <p class="conj-note">${d}</p>
       </div>
       <div class="chip-row" style="justify-content:center">
@@ -353,7 +354,7 @@ export function renderMatchWidget(container) {
   const right = ['صَغِيرٌ', 'فَرِحٌ', 'مَنْزِلٌ', 'بَطِيءٌ'];
   function paint() {
     container.innerHTML = `<div class="widget-box">
-      <p class="muted" style="margin-bottom:8px">${esc(msg)}</p>
+      <p class="muted" style="margin-bottom:8px">${withIcons(esc(msg))}</p>
       <div class="match-grid">
         <div style="display:grid;gap:6px">${left.map(w => `<button type="button" class="btn sm ${solved.has(w) ? 'active' : selected === w ? 'warm' : ''}" data-ml="${w}" ${solved.has(w) ? 'disabled' : ''}>${w}</button>`).join('')}</div>
         <div style="display:grid;gap:6px">${right.map(w => `<button type="button" class="btn sm" data-mr="${w}">${w}</button>`).join('')}</div>
@@ -363,8 +364,8 @@ export function renderMatchWidget(container) {
     container.querySelectorAll('[data-mr]').forEach(b => b.addEventListener('click', () => {
       if (!selected) { msg = 'ابدأ باختيار كلمة من العمود الأيمن.'; paint(); return; }
       const hit = pairs.find(p => p[0] === selected && p[1] === b.dataset.mr);
-      if (hit) { solved.add(selected); msg = `✅ أحسنت! (${hit[0]} / ${hit[1]}: ${hit[2]})`; selected = null; }
-      else { msg = '💡 ليست مطابقة. جرّب التفكير في المعنى.'; }
+      if (hit) { solved.add(selected); msg = `[check] أحسنت! (${hit[0]} / ${hit[1]}: ${hit[2]})`; selected = null; }
+      else { msg = '[bulb] ليست مطابقة. جرّب التفكير في المعنى.'; }
       paint();
     }));
   }
@@ -403,8 +404,8 @@ export function renderSequenceWidget(container) {
     }));
     container.querySelector('#seqCheck').addEventListener('click', () => {
       const ok = items.every((t, i) => t === goal[i]);
-      fb = ok ? '<div class="fb-box ok">🎉 ممتاز! القصة الآن مترابطة من البداية إلى النهاية.</div>'
-        : '<div class="fb-box bad">💡 تلميح: ابدأ بـ «في الصباح»، ثم «فجأةً»، ثم «ساعده»، واختم بـ «وفي المساء».</div>';
+      fb = ok ? `<div class="fb-box ok">${icon('trophy')} ممتاز! القصة الآن مترابطة من البداية إلى النهاية.</div>`
+        : `<div class="fb-box bad">${icon('bulb')} تلميح: ابدأ بـ «في الصباح»، ثم «فجأةً»، ثم «ساعده»، واختم بـ «وفي المساء».</div>`;
       paint();
     });
   }
@@ -443,8 +444,8 @@ export function mountLessonPlayer(root, { module, records, canonicalLesson, save
       <div class="card mint" style="margin-bottom:10px">
         <div class="chip-row" style="margin-bottom:6px">
           <span class="chip ready">درس تفاعلي · جاهز للمراجعة التربوية</span>
-          <span class="chip muted">⏱ ${esc(module.duration)}</span>
-          ${savedProgress?.status === 'mastered' ? '<span class="chip subj">✓ متقن</span>' : ''}
+          <span class="chip muted">${icon('time')} ${esc(module.duration)}</span>
+          ${savedProgress?.status === 'mastered' ? `<span class="chip subj">${icon('check')} متقن</span>` : ''}
         </div>
         <h1 style="font-size:1.18rem;margin-bottom:4px">${esc(canonicalLesson.label)}</h1>
         ${canonicalLesson.label !== module.title ? `<p class="muted">مرتبط بالدرس التفاعلي: <strong>${esc(module.title)}</strong></p>` : ''}
@@ -469,11 +470,11 @@ export function mountLessonPlayer(root, { module, records, canonicalLesson, save
       body.innerHTML = `
         <div class="stage-shell">
            ${module.lessonData?'<div data-intro></div>':''}
-          <div class="stage-top"><strong>👀 ألاحظ</strong><span class="chip muted">تأمّل المثال</span></div>
+          <div class="stage-top"><strong>${icon('eye')} ألاحظ</strong><span class="chip muted">تأمّل المثال</span></div>
           <div class="stage-canvas">
             <div class="q-banner">${esc(module.observe.prompt)}</div>
             <div class="word-track">
-              ${module.observe.words.map(w => `<div class="wtile ${w.cls}"><span class="w-text">${esc(w.text)}</span>${w.role ? `<span class="w-badge">${esc(w.role)}</span>` : ''}</div>`).join('')}
+              ${module.observe.words.map(w => `<div class="wtile ${w.cls}"><span class="w-text">${esc(w.text)}</span>${w.role ? `<span class="w-badge">${withIcons(esc(w.role))}</span>` : ''}</div>`).join('')}
             </div>
           </div>
           ${module.lessonData?'<div id="g4Workshop"></div>':`<div class="coach-bar"><p class="coach-text">${esc(module.observe.note)}</p></div>`}
@@ -490,25 +491,25 @@ export function mountLessonPlayer(root, { module, records, canonicalLesson, save
       body.innerHTML = `
         <div class="stage-shell">
           <div class="stage-top">
-            <strong>✨ أكتشف (${stepIdx + 1}/${steps.length})</strong>
+            <strong>${icon('spark')} أكتشف (${stepIdx + 1}/${steps.length})</strong>
             <div class="stage-tools">
               <div class="speed-box" role="group" aria-label="سرعة الحركة">
                 ${[['1.75', 'بطيء'], ['1', 'عادي'], ['0.55', 'سريع']].map(([v, l]) =>
                   `<button type="button" data-spd="${v}" class="${String(settings.speed) === v ? 'active' : ''}">${l}</button>`).join('')}
               </div>
-              <button type="button" class="btn sm" id="playPauseBtn" ${settings.reduceMotion || matchMedia("(prefers-reduced-motion: reduce)").matches ? "hidden" : ""}>${playing ? '⏸ إيقاف' : '▶ تشغيل'}</button>
+              <button type="button" class="btn sm" id="playPauseBtn" ${settings.reduceMotion || matchMedia("(prefers-reduced-motion: reduce)").matches ? "hidden" : ""}>${playing ? icon('pause') + ' إيقاف' : icon('play') + ' تشغيل'}</button>
             </div>
           </div>
           <div class="stage-canvas" id="discCanvas">
             <div class="q-banner">${esc(cur.q)}</div>
             <svg class="stage-svg" id="discSvg" aria-hidden="true"></svg>
             <div class="word-track">
-              ${cur.words.map(w => `<div class="wtile ${w.cls || ''}" id="${esc(w.id)}"><span class="w-text">${esc(w.text)}</span>${w.role ? `<span class="w-badge">${esc(w.role)}</span>` : ''}</div>`).join('')}
+              ${cur.words.map(w => `<div class="wtile ${w.cls || ''}" id="${esc(w.id)}"><span class="w-text">${esc(w.text)}</span>${w.role ? `<span class="w-badge">${withIcons(esc(w.role))}</span>` : ''}</div>`).join('')}
             </div>
             ${cur.loupe ? `<div class="loupe"><div class="loupe-glyph">${esc(cur.loupe.glyph)}</div><div><strong>${esc(cur.loupe.title)}</strong><span>${esc(cur.loupe.desc)}</span></div></div>` : ''}
           </div>
           <div class="coach-bar">
-            <div class="coach-meta"><span class="chip part">👀 ${esc(cur.look || '')}</span></div>
+            <div class="coach-meta"><span class="chip part">${icon('eye')} ${esc(cur.look || '')}</span></div>
             <p class="coach-text">${cur.explain}</p>
             ${cur.why && showWhy ? `<div class="coach-why"><strong>لماذا؟</strong> ${cur.why}</div>` : ''}
           </div>
@@ -543,7 +544,7 @@ export function mountLessonPlayer(root, { module, records, canonicalLesson, save
     if (st.key === 'understand') {
       body.innerHTML = `
         <div class="card">
-          <h2 style="font-size:1.08rem;margin-bottom:8px">💡 أفهم القاعدة</h2>
+          <h2 style="font-size:1.08rem;margin-bottom:8px">${icon('bulb')} أفهم القاعدة</h2>
           <p style="margin-bottom:12px">${module.understand.rule}</p>
           <div class="compare-grid">
             ${module.understand.compare.map(c => `
@@ -559,7 +560,7 @@ export function mountLessonPlayer(root, { module, records, canonicalLesson, save
     }
 
     if (st.key === 'apply') {
-      body.innerHTML = `<div class="card"><h2 style="font-size:1.08rem;margin-bottom:8px">🧩 أطبّق وأجرّب</h2><div id="applyMount"></div>
+      body.innerHTML = `<div class="card"><h2 style="font-size:1.08rem;margin-bottom:8px">${icon('puzzle')} أطبّق وأجرّب</h2><div id="applyMount"></div>
         <button type="button" class="btn primary block" style="margin-top:12px" id="goQuiz">أتدرّب بالأسئلة ←</button></div>`;
       const mount = body.querySelector('#applyMount');
       const a = module.apply || {};
@@ -617,7 +618,7 @@ export function mountLessonPlayer(root, { module, records, canonicalLesson, save
                   return `<button type="button" class="btn sm ${cls}" data-qi="${qi}" data-qo="${esc(o)}">${esc(o)}</button>`;
                 }).join('')}
               </div>
-              ${quizChecked ? `<div class="fb-box ${quizAnswers[qi] === q.ans ? 'ok' : 'bad'}">${esc(quizAnswers[qi] === q.ans ? '✅ ' + q.ok : '💡 ' + q.bad)}</div>` : ''}
+              ${quizChecked ? `<div class="fb-box ${quizAnswers[qi] === q.ans ? 'ok' : 'bad'}">${quizAnswers[qi] === q.ans ? icon('check') + ' ' + esc(q.ok) : icon('bulb') + ' ' + esc(q.bad)}</div>` : ''}
             </div>`).join('')}
           <button type="button" class="btn primary block" id="checkQuizBtn" ${quizChecked || Object.keys(quizAnswers).length < module.quiz.length ? "disabled" : ""}>تصحيح الإجابات وحفظ التقدّم</button>
           ${quizChecked ? `<button type="button" class="btn warm block" style="margin-top:8px" id="goMasterBtn">عرض نتيجة الإتقان ←</button>` : ''}
@@ -647,14 +648,14 @@ export function mountLessonPlayer(root, { module, records, canonicalLesson, save
       const mastered = resultSaved ? resultSaved.mastered : savedProgress?.status === 'mastered';
       body.innerHTML = `
         <div class="card ${mastered ? 'mint' : 'warn'}" style="text-align:center">
-          <div style="font-size:2.4rem">${mastered ? '🌟' : '💪'}</div>
+          <div style="font-size:2.4rem">${mastered ? icon('star') : icon('target')}</div>
           <h2>${mastered ? 'أحسنت! أتقنت هذا الدرس' : 'أحسنت المحاولة! نوصي بمراجعة خفيفة'}</h2>
           <p class="muted" style="margin:6px 0 12px">
             ${resultSaved ? `نتيجتك في هذه المحاولة: <strong>${score} / ${total} (${pct}%)</strong>` : `أفضل نتيجة محفوظة: <strong>${pct}%</strong>`}
             · يُعدّ الدرس متقناً عند تحقيق <strong>75% فأكثر</strong>.
           </p>
           <div class="chip-row" style="justify-content:center;margin-bottom:12px">
-            <span class="chip ${mastered ? 'subj' : 'part'}">${mastered ? '✓ متقن' : '↺ يحتاج مراجعة'}</span>
+            <span class="chip ${mastered ? 'subj' : 'part'}">${mastered ? icon('check') + ' متقن' : '↺ يحتاج مراجعة'}</span>
           </div>
           <div style="display:grid;gap:8px">
             ${!mastered ? '<button type="button" class="btn primary block" id="retryQuizBtn">إعادة التدريب الآن</button>' : ''}

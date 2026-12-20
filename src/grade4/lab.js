@@ -1,10 +1,11 @@
+import {icon, withIcons} from '../icons.js';
 import {familyTerms} from '../guide.js';
 import {framesFor} from './contrasts.js';
 import {analyse, fieldsFor, labels} from './analysis.js';
 import {normalizeArabicSearch as normalize} from '../engine/arabic-normalize.js';
 
 const esc = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-const button = (attr,label,active=false) => `<button type="button" class="btn sm ${active?'active':''}" ${attr}>${esc(label)}</button>`;
+const button = (attr,label,active=false) => `<button type="button" class="btn sm ${active?'active':''}" ${attr}>${withIcons(esc(label))}</button>`;
 
 export function mountIndex(root,data,progress,grade='g4') {
   const year=grade==='g5'?'الخامسة':'الرابعة';
@@ -34,7 +35,7 @@ export function mountIndex(root,data,progress,grade='g4') {
       if(!selected.length) return '';
       return `<details class="info-box" ${term||unit.value||strand.value||u.order===1?'open':''}>
         <summary>${u.order} · ${esc(u.label)} (${selected.length})</summary>
-        ${selected.map(l=>`<a class="g4-link" href="#labs/irab/${l.id}"><span>${esc(l.label)} ${progress[l.id]?.status==='mastered'?'✓':''}</span><small>${esc(data.R[l.strandRef].label)} ←</small></a>`).join('')}
+        ${selected.map(l=>`<a class="g4-link" href="#labs/irab/${l.id}"><span>${esc(l.label)} ${progress[l.id]?.status==='mastered'?icon('check'):''}</span><small>${esc(data.R[l.strandRef].label)} ←</small></a>`).join('')}
       </details>`;
     }).join('') || '<p>لا توجد نتائج. جرّب كلمة أخرى.</p>';
   };
@@ -68,7 +69,7 @@ export function mountIrab(root,id,settings) {
       ${step===3?`<p class="g4-proof">${word.reason}</p>`:''}
       <div class="chip-row">
         ${button('data-act="next"',step===3?'الكلمة التالية ←':'اكشف '+labels[step])}
-        ${reduced()?'':button('data-act="play"',timer?'إيقاف':'▶ تشغيل')}
+        ${reduced()?'':button('data-act="play"',timer?'إيقاف':'[play] تشغيل')}
         ${button('data-act="reset"','↺ إعادة الشرح')}
         ${button('data-act="try"','أجرّب بنفسي')}</div>
       <div class="g4-try"><h3>أعرب «${word.text}»</h3>

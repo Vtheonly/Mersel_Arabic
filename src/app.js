@@ -1,3 +1,4 @@
+import {icon} from './icons.js';
 import {mountGuide} from './guide.js';
 import {mountFinder} from './finder.js';
 import {mountIndex, mountIrab} from './grade4/lab.js';
@@ -34,7 +35,6 @@ const SOURCE_STATUS_LABEL = {
 let data = null;
 let state = null;
 let cleanupActive = null;
-let deferredInstall = null;
 let swRegistration = null;
 
 function applyMotionAndSpeed() {
@@ -105,7 +105,7 @@ function renderHome() {
 
     ${lastLesson ? `
       <a class="continue-card" href="#lesson/${esc(lastLesson.id)}">
-        <span class="cc-ico" aria-hidden="true">▶</span>
+        <span class="cc-ico" aria-hidden="true">${icon('play')}</span>
         <span class="cc-meta">
           <small>أكمل من حيث توقفت</small>
           <strong>${esc(lastLesson.label)}</strong>
@@ -237,10 +237,10 @@ function lessonCardHTML(l) {
   return `<a class="lesson-row ${mod ? 'is-ready' : ''}" href="#lesson/${esc(l.id)}">
     <div class="lesson-row-head">
       <h3>${esc(l.label)}</h3>
-      ${prog?.status === 'mastered' ? '<span class="chip subj">✓ متقن</span>' : ''}
+      ${prog?.status === 'mastered' ? `<span class="chip subj">${icon('check')} متقن</span>` : ''}
     </div>
     <div class="chip-row">
-      <span class="chip ${mod ? 'ready' : 'muted'}">${mod ? '✨ شرح تفاعلي' : activityLabels[resolveLessonAnimation(l, data.R).source]}</span>
+      <span class="chip ${mod ? 'ready' : 'muted'}">${mod ? icon('spark') + ' شرح تفاعلي' : activityLabels[resolveLessonAnimation(l, data.R).source]}</span>
       <span class="chip muted">${esc(grade.label)} · ${esc(unit.label)} · ${esc(strand.label)}</span>
     </div>
   </a>`;
@@ -401,11 +401,11 @@ function renderLabs(sub = 'menu', id) {
   setHeader({ title: 'المختبر التفاعلي', sub: 'تعلّم بالتجربة المباشرة' });
   mainEl.innerHTML = `
     <div class="grid-2">
-      <a class="nav-card" href="#labs/irab"><span class="nc-badge" style="background:#1565c0">🔍</span><span class="nc-body"><strong>مختبر الإعراب · السنة الرابعة</strong><small>اختر الدرس ثم حلّل كلّ كلمة خطوة بخطوة</small></span></a>
-      <a class="nav-card" href="#labs/irab/g5"><span class="nc-badge" style="background:#a65f06">🔍</span><span class="nc-body"><strong>مختبر الإعراب · السنة الخامسة</strong><small>اختر الدرس ثم حلّل كلّ كلمة خطوة بخطوة</small></span></a>
-      <a class="nav-card" href="#labs/playground"><span class="nc-badge" style="background:#6b41b3">🧪</span><span class="nc-body"><strong>مختبر الجمل والنسخ</strong><small>كان وإنّ · مفرد ومثنى وجمع · تراجع وإعادة</small></span></a>
-      <a class="nav-card" href="#labs/ambiguity"><span class="nc-badge" style="background:#a65f06">🌳</span><span class="nc-body"><strong>مختبر الغموض («كتب»)</strong><small>كيف يحسم السياق القراءة دون تخمين</small></span></a>
-      <a class="nav-card" href="#labs/early"><span class="nc-badge" style="background:#127d5a">🔤</span><span class="nc-body"><strong>الحروف والصغار (س1–س2)</strong><small>المدود · مواضع الحرف · الشمسية والقمرية</small></span></a>
+      <a class="nav-card" href="#labs/irab"><span class="nc-badge" style="background:#1565c0">${icon('search')}</span><span class="nc-body"><strong>مختبر الإعراب · السنة الرابعة</strong><small>اختر الدرس ثم حلّل كلّ كلمة خطوة بخطوة</small></span></a>
+      <a class="nav-card" href="#labs/irab/g5"><span class="nc-badge" style="background:#a65f06">${icon('search')}</span><span class="nc-body"><strong>مختبر الإعراب · السنة الخامسة</strong><small>اختر الدرس ثم حلّل كلّ كلمة خطوة بخطوة</small></span></a>
+      <a class="nav-card" href="#labs/playground"><span class="nc-badge" style="background:#6b41b3">${icon('flask')}</span><span class="nc-body"><strong>مختبر الجمل والنسخ</strong><small>كان وإنّ · مفرد ومثنى وجمع · تراجع وإعادة</small></span></a>
+      <a class="nav-card" href="#labs/ambiguity"><span class="nc-badge" style="background:#a65f06">${icon('branch')}</span><span class="nc-body"><strong>مختبر الغموض («كتب»)</strong><small>كيف يحسم السياق القراءة دون تخمين</small></span></a>
+      <a class="nav-card" href="#labs/early"><span class="nc-badge" style="background:#127d5a">${icon('letters')}</span><span class="nc-body"><strong>الحروف والصغار (س1–س2)</strong><small>المدود · مواضع الحرف · الشمسية والقمرية</small></span></a>
     </div>`;
 }
 
@@ -419,8 +419,8 @@ function renderProgress() {
 
   mainEl.innerHTML = `
     <div class="grid-3">
-      <div class="card"><strong style="font-size:1.5rem;color:#a65f06">${state.stars}</strong><div class="muted">⭐ نجوم مكتسبة</div></div>
-      <div class="card"><strong style="font-size:1.5rem;color:var(--brand)">${mastered.length}</strong><div class="muted">✓ دروس متقنة</div></div>
+      <div class="card"><strong style="font-size:1.5rem;color:#a65f06">${state.stars}</strong><div class="muted">${icon('star')} نجوم مكتسبة</div></div>
+      <div class="card"><strong style="font-size:1.5rem;color:var(--brand)">${mastered.length}</strong><div class="muted">${icon('check')} دروس متقنة</div></div>
       <div class="card"><strong style="font-size:1.5rem;color:var(--c-obj)">${reviewList.length}</strong><div class="muted">↺ للمراجعة</div></div>
     </div>
 
@@ -520,24 +520,6 @@ async function registerSW() {
     console.warn('SW registration failed:', err);
   }
 }
-
-window.addEventListener('beforeinstallprompt', e => {
-  e.preventDefault();
-  deferredInstall = e;
-  if (localStorage.getItem('mersel_install_dismissed')) return;
-  const toast = document.getElementById('installToast');
-  toast.hidden = false;
-  document.getElementById('installAppBtn').onclick = async () => {
-    toast.hidden = true;
-    deferredInstall.prompt();
-    await deferredInstall.userChoice;
-    deferredInstall = null;
-  };
-  document.getElementById('dismissInstallBtn').onclick = () => {
-    toast.hidden = true;
-    localStorage.setItem('mersel_install_dismissed', '1');
-  };
-});
 
 window.addEventListener('hashchange', route);
 window.addEventListener('online', refreshNetBadge);

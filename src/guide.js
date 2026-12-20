@@ -1,3 +1,4 @@
+import {icon} from './icons.js';
 // Each entry has both subject forms and both predicate forms, so the animation
 // changes the right word without detaching Arabic combining marks.
 const verbs = [
@@ -119,7 +120,7 @@ export function mountApplication(root,data){
     <p>${escape(item.q)}</p>
     ${assembled?`<b>${escape(assembled)}</b>`:''}
     <div class="chip-row">${order.map((o,j)=>`<button class="btn sm" data-pick="${j}" aria-pressed="${o===choice}">${escape(o)}</button>`).join('')}</div>
-    <p role="status">${!choice?'':right?'✓ '+escape(item.ok):'حاول مجدّدًا. '+escape(family.length?rule(familyFor(data.title)[i]):matching?data.note:data.words[i].reason)}</p>
+    <p role="status">${!choice?'':right?icon('check') + ' '+escape(item.ok):'حاول مجدّدًا. '+escape(family.length?rule(familyFor(data.title)[i]):matching?data.note:data.words[i].reason)}</p>
     ${right?`<button class="btn sm primary" data-advance>${i===items.length-1?'أحسنت! أعد التدريب':'التالي ←'}</button>`:''}
    </div>`;
    root.onclick=e=>{

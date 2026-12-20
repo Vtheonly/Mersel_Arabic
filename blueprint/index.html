@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Kufi+Arabic:wght@500;700;800&family=Noto+Naskh+Arabic:wght@500;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../src/app.css">
+<link rel="stylesheet" href="../src/icons.css">
 </head>
 <body>
 
@@ -61,7 +62,7 @@
             <div class="mascot-bob" id="heroMascot"></div>
             <div>
               <strong style="display:block;font-size:0.95rem;color:var(--green)">Meet Little Mersel!</strong>
-              <p><strong>Nothing auto-plays here.</strong> Every animation waits for your click on <strong>Next →</strong>, explains itself in plain words, and shows a glowing <span style="background:var(--amber-bg);color:var(--amber-ink);padding:1px 6px;border-radius:6px;font-weight:700">👀 Look here</span> spotlight.</p>
+              <p><strong>Nothing auto-plays here.</strong> Every animation waits for your click on <strong>Next →</strong>, explains itself in plain words, and shows a glowing <span style="background:var(--amber-bg);color:var(--amber-ink);padding:1px 6px;border-radius:6px;font-weight:700"><svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#eye"/></svg> Look here</span> spotlight.</p>
             </div>
           </div>
         </div>
@@ -101,14 +102,14 @@
       </div>
 
       <div class="analogy-box">
-        <span style="font-size:1.3rem">📚</span>
+        <span style="font-size:1.3rem"><svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#books"/></svg></span>
         <div><b>Everyday Analogy:</b> Think of <em>Mersel_Arabic</em> today like a <b>well-labeled library with strict catalog cards and a small reading desk</b>. The books (all 1,034 curriculum records) are neatly boxed into 8 JSON packs. Meanwhile, the massive master specification asks us to build the <b>interactive classrooms, animation theater, grammar lab, and teacher office</b> right on top of those same cards — without throwing away the catalog!</div>
       </div>
 
       <!-- STEP-BY-STEP ARCHITECTURE MAP -->
       <div class="lab-shell" id="archLab">
         <div class="lab-topbar">
-          <div class="lab-title">🗺️ Live Architecture Map <span class="manual-pill">Manual Step-by-Step</span></div>
+          <div class="lab-title"><svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#map"/></svg> Live Architecture Map <span class="manual-pill">Manual Step-by-Step</span></div>
           <div class="pill-list" style="margin:0">
             <span class="pill green">Exists in Export</span>
             <span class="pill amber">Referenced / Missing</span>
@@ -166,7 +167,8 @@
             <!-- Layer 3b: Missing from export! -->
             <g id="arch-missing" style="transition:all 0.35s">
               <rect x="470" y="138" width="175" height="97" rx="16" fill="#fff2dc" stroke="#c97a26" stroke-width="2" stroke-dasharray="6 4"/>
-              <text x="557" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#80480c">⚠️ Not in Export</text>
+              <use href="/icons/ui.svg#warning" class="ui-icon" x="496" y="148" style="width:14px;height:14px;color:#80480c"/>
+              <text x="557" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#80480c">Not in Export</text>
               <text x="557" y="179" text-anchor="middle" font-size="10" fill="#80480c">data/engine.mjs · package.json</text>
               <text x="557" y="195" text-anchor="middle" font-size="10" fill="#80480c">src/app.mjs · src/catalog.mjs</text>
               <text x="557" y="211" text-anchor="middle" font-size="10" fill="#80480c">mark.svg · books.svg</text>
@@ -215,7 +217,7 @@
       </div>
 
       <div class="analogy-box">
-        <span style="font-size:1.3rem">🪪</span>
+        <span style="font-size:1.3rem"><svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#card"/></svg></span>
         <div><b>Everyday Analogy:</b> Imagine giving every student in a school a <b>seat number</b> instead of a name. The moment one student switches chairs, every teacher's notes point to the wrong kid! Mersel gives every lesson a <b>permanent passport ID</b> built from its Grade, Unit, Strand, and a mini SHA-256 fingerprint of its original title.</div>
       </div>
 
@@ -240,7 +242,7 @@
       <!-- STEP-BY-STEP LINK FOLLOWER -->
       <div class="lab-shell" id="kgLab">
         <div class="lab-topbar">
-          <div class="lab-title">🕸️ Following <code class="mono">tag.fpl</code> (<span class="ar">جمع المؤنث السالم</span>) Across 5 Years <span class="manual-pill">Manual Step-by-Step</span></div>
+          <div class="lab-title"><svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#branch"/></svg> Following <code class="mono">tag.fpl</code> (<span class="ar">جمع المؤنث السالم</span>) Across 5 Years <span class="manual-pill">Manual Step-by-Step</span></div>
           <span class="pill teal">Spiral Curriculum</span>
         </div>
         <div class="lab-stage">
@@ -378,19 +380,19 @@
       </div>
 
       <div class="analogy-box">
-        <span style="font-size:1.3rem">🁣</span>
+        <span style="font-size:1.3rem"><svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#puzzle"/></svg></span>
         <div><b>Everyday Analogy:</b> Call <code>infer()</code> a <b>domino machine</b>. You place known facts on the left table (like "it's a noun", "it's a direct object", "it's inflected"). A rule watches those facts like a sensor — if every condition matches, it tips over and drops a <b>brand-new fact</b> onto the table, which can wake up the <b>next</b> domino! If two facts disagree, it hits the emergency brake instead of lying.</div>
       </div>
 
       <div class="lab-shell" id="inferLab">
         <div class="lab-topbar">
-          <div class="lab-title">⚙️ Interactive <code>infer()</code> Simulator <span class="manual-pill">Manual Step-by-Step</span></div>
+          <div class="lab-title"><svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#settings"/></svg> Interactive <code>infer()</code> Simulator <span class="manual-pill">Manual Step-by-Step</span></div>
           <div style="display:flex;flex-wrap:wrap;gap:6px" id="inferPresets">
             <button type="button" class="btn sm active-tab" data-preset="fpl">جمع المؤنث (README demo)</button>
             <button type="button" class="btn sm" data-preset="dual">المثنى (اسم إنّ)</button>
             <button type="button" class="btn sm" data-preset="five">الأفعال الخمسة (لن)</button>
-            <button type="button" class="btn sm" data-preset="conflict">⚠️ Conflict Guard</button>
-            <button type="button" class="btn sm" data-preset="missing">⏸ Missing Premise</button>
+            <button type="button" class="btn sm" data-preset="conflict"><svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#warning"/></svg> Conflict Guard</button>
+            <button type="button" class="btn sm" data-preset="missing"><svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#pause"/></svg> Missing Premise</button>
           </div>
         </div>
         <div class="lab-stage">
@@ -448,7 +450,7 @@
 
       <div class="lab-shell" id="irabLab">
         <div class="lab-topbar">
-          <div class="lab-title">✨ Hero Sentence Workspace <span class="manual-pill">Click Words or Press Next</span></div>
+          <div class="lab-title"><svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#spark"/></svg> Hero Sentence Workspace <span class="manual-pill">Click Words or Press Next</span></div>
           <div style="display:flex;flex-wrap:wrap;gap:6px" id="irabModes">
             <button type="button" class="btn sm active-tab" data-imode="step">Step-by-Step Analysis</button>
             <button type="button" class="btn sm" data-imode="skeleton">Blank Skeleton Exercise</button>
@@ -535,7 +537,7 @@
       <!-- STEP-BY-STEP كتب AMBIGUITY LAB (REAL example.json DATA) -->
       <div class="lab-shell" id="ambLab">
         <div class="lab-topbar">
-          <div class="lab-title">🔍 Real Fixture: <code>data/example.json</code> → <span class="ar" style="font-size:1.15rem">كتب</span> <span class="manual-pill">Manual Step-by-Step</span></div>
+          <div class="lab-title"><svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#search"/></svg> Real Fixture: <code>data/example.json</code> → <span class="ar" style="font-size:1.15rem">كتب</span> <span class="manual-pill">Manual Step-by-Step</span></div>
           <span class="pill amber">state: "unresolved" · selectedId: null</span>
         </div>
         <div class="lab-stage">
@@ -606,7 +608,7 @@
 
       <div class="lab-shell" id="morphLab">
         <div class="lab-topbar">
-          <div class="lab-title">🔄 Transformation Studio <span class="manual-pill">Manual Step-by-Step</span></div>
+          <div class="lab-title"><svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#refresh"/></svg> Transformation Studio <span class="manual-pill">Manual Step-by-Step</span></div>
           <div style="display:flex;flex-wrap:wrap;gap:6px" id="morphPresets">
             <button type="button" class="btn sm active-tab" data-mp="passive">Active → Passive (المجهول)</button>
             <button type="button" class="btn sm" data-mp="student">Number: الطالبُ</button>
@@ -637,7 +639,7 @@
       <!-- 3-WAY MERGE STEPPER -->
       <div class="lab-shell" id="mergeLab">
         <div class="lab-topbar">
-          <div class="lab-title">🔀 3-Way JSON Merge (<code>reconcile(base, left, right)</code>) <span class="manual-pill">Manual Step-by-Step</span></div>
+          <div class="lab-title"><svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#branch"/></svg> 3-Way JSON Merge (<code>reconcile(base, left, right)</code>) <span class="manual-pill">Manual Step-by-Step</span></div>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
             <button type="button" class="btn sm active-tab" id="mergeCleanBtn">Clean Merge</button>
             <button type="button" class="btn sm" id="mergeConflictBtn">Conflict Detected</button>
@@ -656,26 +658,26 @@
       <!-- SERVICE WORKER OFFLINE STEPPER -->
       <div class="lab-shell" id="swLab">
         <div class="lab-topbar">
-          <div class="lab-title">📡 Offline-First Service Worker (<code>sw.js</code>) <span class="manual-pill">Manual Step-by-Step</span></div>
+          <div class="lab-title"><svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#cloud"/></svg> Offline-First Service Worker (<code>sw.js</code>) <span class="manual-pill">Manual Step-by-Step</span></div>
           <span class="pill green" id="swStatusPill">Online · Cache v2</span>
         </div>
         <div class="lab-stage">
           <div class="sw-diagram">
             <div class="sw-node" id="sw-browser">
-              <div class="sw-ico">📱</div>
+              <div class="sw-ico"><svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#phone"/></svg></div>
               <strong>Student Browser</strong>
               <small id="sw-browser-sub">Requests index + JSON</small>
             </div>
             <div class="sw-pipe" id="sw-p1"><span>GET</span><div class="line"></div></div>
             <div class="sw-node" id="sw-worker">
-              <div class="sw-ico">🛡️</div>
+              <div class="sw-ico"><svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#shield"/></svg></div>
               <strong>Service Worker</strong>
               <small class="mono" id="sw-ver-txt">mersel-ar:...:2</small>
               <div id="sw-vault" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center"></div>
             </div>
             <div class="sw-pipe" id="sw-p2"><span>fetch</span><div class="line"></div></div>
             <div class="sw-node" id="sw-net">
-              <div class="sw-ico" id="sw-net-ico">☁️</div>
+              <div class="sw-ico" id="sw-net-ico"><svg class="ui-icon" aria-hidden="true"><use href="/icons/ui.svg#cloud"/></svg></div>
               <strong>Internet / Origin</strong>
               <small id="sw-net-sub">Connected</small>
             </div>

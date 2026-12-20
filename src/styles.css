@@ -734,7 +734,6 @@ details.info-box[open] summary { margin-bottom: 8px; }
   font-size: 0.86rem;
   font-weight: 600;
 }
-.toast-banner.install { background: #fff; color: var(--ink); border: 1.5px solid var(--brand); }
 .toast-banner[hidden] { display: none; }
 @media (min-width: 960px) {
   .toast-banner { bottom: 20px; inset-inline-start: 116px; }
@@ -769,3 +768,24 @@ details.info-box[open] summary { margin-bottom: 8px; }
 .guided-round h3 {font-size:1rem;color:#264d74}
 .guided-round p,.guided-round b {display:block;margin-block:8px}
 .guided-round [aria-pressed=true] {background:#d1e6fd;color:#133659}
+
+#installAppBtn:not([hidden]) {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: var(--brand); color: white; border: 0; border-radius: 12px;
+  min-height: 44px; padding: 0 11px; font: inherit; font-weight: 700;
+  font-size: .88rem; cursor: pointer;
+}
+#installHelp {
+  width: min(92vw, 390px); margin: auto; padding: 22px;
+  border: 1px solid var(--line); border-radius: 20px; color: var(--ink);
+}
+#installHelp::backdrop { background: rgba(12, 45, 40, .45); }
+#installHelp p { margin: 12px 0 20px; line-height: 1.9; }
+@media (max-width: 480px) {
+  #installAppBtn:not([hidden]) ~ .offline-dot { display: none; }
+  .topbar { gap: 5px; padding-inline: 8px; }
+  .star-pill { padding-inline: 6px; }
+}
+@media (max-width: 359px) {
+  #backBtn:not([hidden]) + .brand img { display: none; }
+}
