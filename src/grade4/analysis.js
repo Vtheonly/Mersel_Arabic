@@ -1,3 +1,4 @@
+import {syntaxExamples} from './examples.js';
 import { content as fifth } from '../grade5/content.js';
 import { content } from './content.js';
 
@@ -6,6 +7,22 @@ const up = 'مرفوع', down = 'منصوب', gen = 'مجرور', fixed = 'مب�
 const u = 'الضمّة الظاهرة', a = 'الفتحة الظاهرة', i = 'الكسرة الظاهرة', silent = 'السكون';
 const subject = 'فاعل', object = 'مفعول به', past = 'فعل ماضٍ', present = 'فعل مضارع';
 const roles = {
+  Ad:['نعت',down,a,'يتبع الموصوف المنصوب في نصبه.'],
+  Ag:['نعت',gen,i,'يتبع الموصوف المجرور في جرّه.'],
+  Op:[object,down,'الياء','وقع عليه الفعل، وهو جمع مذكّر سالم يُنصب بالياء.'],
+  Gd:['اسم مجرور',gen,'الياء','جرّته على، وعلامة الجرّ الياء لأنّه مثنّى.'],
+  Pln:[present,down,a,'سبقته لن فنصبته، وظهرت الفتحة على آخره.'],
+  Pnp:[present,down,'حذف النون','نصبته لن بحذف النون لأنّه من الأفعال الخمسة، والواو في محلّ رفع فاعل.'],
+  Pjs:[present,'مجزوم',silent,'جزمته لم، وهو صحيح الآخر فظهرت عليه علامة السكون.'],
+  Ofive:[object,down,'الألف','أبا من الأسماء الخمسة، وهو مضاف والكاف في محلّ جرّ مضاف إليه.'],
+  Gfive:['اسم مجرور',gen,'الياء','أبي من الأسماء الخمسة، جرّته على، وهو مضاف والكاف في محلّ جرّ مضاف إليه.'],
+  Wf:['اسم معطوف',up,u,'الفاء للعطف مع التعقيب، وخالد معطوف على الفاعل المرفوع.'],
+  Th:['حرف عطف',fixed,'الفتح','يفيد الترتيب مع التراخي، ولا محلّ له من الإعراب.'],
+  Wa:['اسم معطوف',up,u,'يتبع الفاعل المرفوع قبل ثمّ.'],
+  Xg:['مستثنى',down,a,'الكلام تامّ مثبت، فننصب غير وما بعدها مضاف إليه.'],
+  Xs:['مستثنى',down,'الفتحة المقدّرة','الكلام تامّ مثبت، ويتعذّر ظهور الفتحة على ألف سوى.'],
+  Do:['اسم إشارة',fixed,silent,'الهاء للتنبيه وذا في محلّ نصب مفعول به.'],
+  Dg:['اسم إشارة',fixed,silent,'الهاء للتنبيه وذا في محلّ جرّ بعلى.'],
   Vta:[past,fixed,'الفتح المقدّر','الفتح مقدّر على الألف المحذوفة قبل تاء التأنيث. التاء ساكنة في الأصل، حُرّكت بالكسر عند الوصل لالتقاء الساكنين ولا محلّ لها.'],
   Vd:[past,fixed,'الفتح','الفعل كَتَبَ مبنيّ على الفتح. ألف الاثنين ضمير متّصل مبنيّ على السكون في محلّ رفع فاعل.'],
   Vp:[past,fixed,'الضمّ','الفعل مبنيّ على الضمّ لاتّصاله بواو الجماعة. الواو ضمير في محلّ رفع فاعل، والألف الفارقة لا تُنطق.'],
@@ -74,7 +91,7 @@ const roles = {
   K:['خبر',up,u,'يتمّم المعنى ويخبرنا بشيء عن المبتدأ.'],
   A:['نعت',up,u,'وصف الاسم المرفوع قبله فتبعه في الرفع.'],
   W:['اسم معطوف',up,u,'الواو حرف عطف. الاسم بعد الواو معطوف على الاسم المرفوع قبله فتبعه في الرفع.'],
-  H:['حال',down,a,'تجيب عن كيف عاد؟ وتصف هيئة العدّاء عند العودة.'],
+  H:['حال',down,a,'تجيب عن كيف؟ وتصف هيئة الفاعل وقت حدوث الفعل.'],
   Z:['ظرف زمان',down,a,'يجيب عن متى وقع الفعل؟'],
   Zp:['ظرف مكان',down,a,'يحدّد جهة السير.'],
   L:['ظرف مكان',down,a,'يجيب عن أين؟ وهو مضاف إلى الاسم بعده.'],
@@ -95,9 +112,19 @@ const roles = {
 
 export function analyse(id) {
   const [title, sentence, codes, note, question, answer, other] = content[id] ?? fifth[id];
+  return {id,title,sentence,words:parseWords(sentence,codes),note,question,answer,other};
+}
+
+function parseWords(sentence,codes) {
+  if(sentence.split(' ').length!==codes.length) throw Error(sentence);
   const words = sentence.split(' ').map((text,index) => {
     const code = codes[index];
     let [role,state,mark,reason] = roles[code];
+    if (['N','Ns','Na'].includes(code)) {
+      const verb=sentence.split(' ')[0];
+      if(code!=='N') role=(code==='Ns'?'اسم ':'خبر ')+verb;
+      reason=verb+' فعل ناقص يرفع اسمه وينصب خبره.';
+    }
     if (code === 'J' && text === 'عَنِ') reason += ' حُرّكت النون بالكسر عند الوصل.';
     if (code === 'J' && text === 'مِنَ') reason += ' حُرّكت النون بالفتح عند الوصل.';
     if (code === 'J' && ['عَلَى','إِلَى'].includes(text)) mark = 'السكون المقدّر';
@@ -119,7 +146,35 @@ export function analyse(id) {
     const cls = state === fixed ? 'role-part' : state === up ? 'role-subj' : state === down ? 'role-obj' : 'role-topic';
     return { text, role, state, mark, reason, cls, id:'token'+index };
   });
-  return {id,title,sentence,words,note,question,answer,other};
+  return words;
+}
+
+// Outside grammar lessons, practise the same role in other texts from this year.
+// Keep the original lesson ID so the pupil can always open the source.
+const pools=new Map();
+export function examplesFor(id) {
+  const base=analyse(id);
+  if(id.includes('.syntax.')) {
+    return [base,...syntaxExamples.get(base.title).map(({sentence,codes})=>({
+      id,title:base.title,sentence,words:parseWords(sentence,codes)
+    }))];
+  }
+  const year=id.slice(0,2);
+  if(!pools.has(year)) pools.set(year,Object.keys(year==='g4'?content:fifth)
+    .flatMap(key=>key.includes('.syntax.')?examplesFor(key):[analyse(key)]));
+  const rank=other=>base.words.reduce((sum,w,i)=>sum+Math.max(0,...other.words.map((b,j)=>
+    w.role===b.role ? 4+Number(w.mark===b.mark)+Number(i===j) : 0)),0)
+    +Number(other.words.length===base.words.length);
+  const seen=new Set([base.sentence]);
+  const extra=pools.get(year).map(other=>({other,score:rank(other)+(other.id.slice(0,7)===id.slice(0,7)?2:0)}))
+    .sort((a,b)=>b.score-a.score).filter(({other})=>{
+      if(seen.has(other.sentence))return false;
+      seen.add(other.sentence);return true;
+    }).slice(0,3).map(x=>x.other);
+  return [base,...extra.map(other=>{
+    const shared=base.words.findLast(w=>other.words.some(b=>b.role===w.role));
+    return {...other,shared};
+  })];
 }
 
 export const labels = ['الوظيفة أو النوع','الإعراب أو البناء','العلامة'];

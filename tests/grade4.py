@@ -16,6 +16,13 @@ with sync_playwright() as p:
     page.context.set_offline(True)
     page.reload(wait_until="networkidle")
     page.wait_for_selector('.g4-link')
+    assert page.locator('.lab-year option').count()==2
+    current='g5' if fifth else 'g4'
+    page.select_option('.lab-year','g4' if fifth else 'g5')
+    page.wait_for_function("count=>document.querySelectorAll('.g4-link').length===count",arg=298-expected)
+    page.select_option('.lab-year',current)
+    page.wait_for_function("count=>document.querySelectorAll('.g4-link').length===count",arg=expected)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     ids=page.locator('.g4-link').evaluate_all("links=>links.map(a=>a.hash.split('/').pop())")
     assert len(set(ids))==len(ids)==expected
     if fifth:
@@ -27,6 +34,11 @@ with sync_playwright() as p:
     page.fill('.g4-filter input','')
     page.locator('.g4-link').first.click()
     page.wait_for_selector('.g4-lab')
+    page.locator('[data-field="0"]').first.click()
+    page.click('[data-example="1"]')
+    assert not page.locator('.skel-opt.picked').count()
+    page.click('[data-example="0"]')
+    assert page.locator('.skel-opt.picked').count()==1
     for start in range(0,len(ids),12):
         page.evaluate("""async ids=>{
           const {analyse}=await import('/src/grade4/analysis.js');
@@ -118,6 +130,6 @@ with sync_playwright() as p:
     page.reload(wait_until='networkidle')
     page.evaluate("hash=>location.hash=hash",index)
     page.wait_for_selector('.g4-link')
-    assert page.locator('.g4-link').filter(has_text='✓').count()==expected
+    assert page.locator('.g4-link use[href="/icons/ui.svg#check"]').count()==expected
     print(f'Verified {expected} offline lessons and every selectable word')
     browser.close()

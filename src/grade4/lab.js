@@ -1,57 +1,86 @@
 import {icon, withIcons} from '../icons.js';
 import {familyTerms} from '../guide.js';
 import {framesFor} from './contrasts.js';
-import {analyse, fieldsFor, labels} from './analysis.js';
+import {examplesFor, fieldsFor, labels} from './analysis.js';
 import {normalizeArabicSearch as normalize} from '../engine/arabic-normalize.js';
 
 const esc = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const button = (attr,label,active=false) => `<button type="button" class="btn sm ${active?'active':''}" ${attr}>${withIcons(esc(label))}</button>`;
 
-export function mountIndex(root,data,progress,grade='g4') {
-  const year=grade==='g5'?'الخامسة':'الرابعة';
-  const lessons=data.lessons.filter(l=>l.id.startsWith(grade+'.'));
+const filters = new Map();
+export function mountIndex(root,data,progress,grade='g4',interactive=false) {
+  const grades=data.grades.filter(g=>interactive||['g4','g5'].includes(g.id));
+  const lessons=data.lessons.filter(l=>data.R[l.unitRef].gradeRef===grade);
   const units=data.unitsByGrade.get(grade);
   const strands=data.strands.filter(s=>lessons.some(l=>l.strandRef===s.id));
   const options=items=>items.map(item=>`<option value="${item.id}">${esc(item.label)}</option>`).join('');
-  root.innerHTML=`<div class="card g4-filter"><div class="chip-row">
-    <a class="btn sm ${grade==='g4'?'primary':''}" href="#labs/irab">الرابعة</a>
-    <a class="btn sm ${grade==='g5'?'primary':''}" href="#labs/irab/g5">الخامسة</a></div>
-    <h1>إعراب السنة ${year}</h1>
-    ${grade==='g5'?'<details><summary>عن الدروس والنصوص</summary>نتّبع مخطّطات سبتمبر ٢٠٢٢ ودليل الأستاذ للسنة الخامسة ابتدائي. النصوص والأمثلة تدريبية من إعدادنا، وقد تختلف بعض العناوين بين المراجع.</details>':''}
-    <p>اختر درسًا، ثم اضغط على أيّ كلمة في مثاله لتكتشف إعرابها وتتدرّب عليه.</p>
-    <input type="search" aria-label="البحث في دروس ${year}" placeholder="ابحث عن درس أو كلمة…">
-    <div><select aria-label="المقطع"><option value="">كل المقاطع</option>${options(units)}</select>
-    <select aria-label="المجال"><option value="">كل المجالات</option>${options(strands)}</select></div>
-    <strong role="status"></strong></div><div class="g4-index"></div>`;
-  const [unit,strand]=root.querySelectorAll('select');
-  const search=root.querySelector('input');
-  const paint=()=>{
+  const route=interactive?'lessons':'irab';
+  const key=route+'/'+grade;
+  const saved=filters.get(key)||{};
+  root.innerHTML=`<nav class="lab-tabs" aria-label="نوع النشاط">
+    <a href="#labs/irab/${['g4','g5'].includes(grade)?grade:'g4'}" ${interactive?'':'aria-current="page"'}>${icon('search')} مختبر الإعراب</a>
+    <a href="#labs/lessons/${grade}" ${interactive?'aria-current="page"':''}>${icon('play')} الدروس التفاعلية</a>
+  </nav>
+  <section class="card g4-filter">
+    <header><div><h1>${interactive?'أستكشف دروسي':'أعرب الجملة خطوةً خطوة'}</h1>
+    <p>${interactive?'اختر درسًا لمشاهدة شرحه وتجربة نشاطه.':'اختر درسًا، ثمّ جرّب أربع جمل. اضغط على أيّ كلمة لتعرف وظيفتها وعلامتها.'}</p></div>
+    <label>السنة الدراسية<select class="lab-year">${options(grades)}</select></label></header>
+    <section class="lab-fields">
+      <label class="lab-search">${icon('search')}<input type="search" aria-label="البحث في المختبر" placeholder="${interactive?'ابحث عن درس…':'ابحث عن درس أو كلمة أو وظيفة…'}"></label>
+      <select aria-label="المقطع"><option value="">كل المقاطع</option>${options(units)}</select>
+      <select aria-label="المجال"><option value="">كل المجالات</option>${options(strands)}</select>
+    </section>
+    <footer><strong role="status"></strong><button class="btn sm" type="button" hidden>مسح التصفية</button></footer>
+  </section><div class="g4-index"></div>`;
+  const [year,unit,strand]=root.querySelectorAll('select');
+  const search=root.querySelector('input'),clear=root.querySelector('footer button');
+  year.value=grade;
+  unit.value=saved.unit||'';strand.value=saved.strand||'';search.value=saved.term||'';
+  year.onchange=()=>{location.hash='#labs/'+route+'/'+year.value;};
+  const docs=lessons.map(l=>{
+    const examples=interactive?[]:examplesFor(l.id);
+    const names=[l.label,familyTerms(l.label),...(data.variantsByLesson.get(l.id)||[]).map(v=>v.label),
+      data.R[l.strandRef].label,data.R[l.unitRef].label,...(l.tagRefs||[]).map(t=>data.R[t]?.label)];
+    return {l,examples,names:normalize(names.join(' ')),texts:examples.map(x=>normalize([x.sentence,...x.words.map(w=>w.role)].join(' ')))};
+  });
+  function paint(){
     const term=normalize(search.value);
-    const list=lessons.filter(l=>(!unit.value||unit.value===l.unitRef)&&(!strand.value||strand.value===l.strandRef)
-      &&normalize([l.label,familyTerms(l.label),...(data.variantsByLesson.get(l.id)||[]).map(v=>v.label),analyse(l.id).sentence,data.R[l.strandRef].label,data.R[l.unitRef].label].join(' ')).includes(term));
+    filters.set(key,{unit:unit.value,strand:strand.value,term:search.value});
+    const list=docs.filter(({l,names,texts})=>(!unit.value||unit.value===l.unitRef)&&(!strand.value||strand.value===l.strandRef)
+      &&(names.includes(term)||texts.some(text=>text.includes(term))));
+    clear.hidden=!(term||unit.value||strand.value);
     root.querySelector('[role=status]').textContent=list.length+' من '+lessons.length+' درسًا';
     root.lastElementChild.innerHTML=units.map(u=>{
-      const selected=list.filter(l=>l.unitRef===u.id);
-      if(!selected.length) return '';
-      return `<details class="info-box" ${term||unit.value||strand.value||u.order===1?'open':''}>
-        <summary>${u.order} · ${esc(u.label)} (${selected.length})</summary>
-        ${selected.map(l=>`<a class="g4-link" href="#labs/irab/${l.id}"><span>${esc(l.label)} ${progress[l.id]?.status==='mastered'?icon('check'):''}</span><small>${esc(data.R[l.strandRef].label)} ←</small></a>`).join('')}
-      </details>`;
-    }).join('') || '<p>لا توجد نتائج. جرّب كلمة أخرى.</p>';
-  };
-  root.oninput=paint;
+      const selected=list.filter(({l})=>l.unitRef===u.id);
+      if(!selected.length)return '';
+      return `<details class="lab-unit" ${!clear.hidden||u.order===1?'open':''}>
+        <summary>${u.order} · ${esc(u.label)} <small>${selected.length}</small></summary>
+        <div class="lab-grid">${selected.map(({l,examples,texts,names})=>{
+          const sample=names.includes(term)?0:Math.max(0,texts.findIndex(text=>text.includes(term)));
+          const href=interactive?'#lesson/'+l.id:'#labs/irab/'+l.id+(sample?'/'+sample:'');
+          return `<a class="g4-link" href="${href}"><span class="lab-symbol">${icon(interactive?'play':'books')}</span>
+            <span><small>${esc(data.R[l.strandRef].label)}</small><b>${esc(l.label)} ${progress[l.id]?.status==='mastered'?icon('check'):''}</b>
+            ${interactive?'':'<span class="lab-preview">'+esc(examples[sample].sentence)+'</span>'}</span><span aria-hidden="true">←</span></a>`;
+        }).join('')}</div></details>`;
+    }).join('') || '<p>لا توجد نتائج. جرّب كلمة أخرى أو غيّر المقطع.</p>';
+  }
+  search.oninput=unit.onchange=strand.onchange=paint;
+  clear.onclick=()=>{unit.value=strand.value=search.value='';paint();search.focus();};
   paint();
 }
-
-export function mountIrab(root,id,settings) {
-  const {words,title}=analyse(id);
+export function mountIrab(root,id,settings,initial=0) {
+  const examples=examplesFor(id);
+  const title=examples[0].title;
+  let selected=Number.isInteger(initial)&&examples[initial]?initial:0;
   const frames=framesFor(id,title);
   let frame=0;
-  const answers=words.map(()=>({picks:[],checked:false}));
+  const drafts=examples.map(e=>e.words.map(()=>({picks:[],checked:false})));
   let index=0, step=0, timer;
   const stop=()=>{clearTimeout(timer);timer=null;};
   const reduced=()=>settings.reduceMotion||matchMedia('(prefers-reduced-motion: reduce)').matches;
   function paint(){
+    const {words,id:source,title:sourceTitle,shared}=examples[selected];
+    const answers=drafts[selected];
     const word=words[index];
     const fields=fieldsFor(word,index+parseInt(id.slice(-3),16));
     const current=answers[index];
@@ -63,7 +92,11 @@ export function mountIrab(root,id,settings) {
         <div class="chip-row">${frames.map(([label],i)=>button('data-frame="'+i+'" aria-pressed="'+(frame===i)+'"',label,frame===i)).join('')}</div>
         <div class="g4-example" aria-live="polite">${esc(frames[frame][1])}</div>
         </div>`:''}
-      <h2>أفكّك الجملة</h2><p class="muted">اختر كلمة ثم اكشف التحليل خطوةً خطوة أو جرّب بنفسك.</p>
+      <h2>أفكّك الجملة</h2>
+      <div class="lab-samples" role="group" aria-label="اختر الجملة">${examples.map((ex,i)=>
+        button('data-example="'+i+'" aria-pressed="'+(i===selected)+'"','مثال '+(i+1),i===selected)).join('')}</div>
+      ${source===id?'':'<p class="lab-source">تدريب من درس <a href="#lesson/'+esc(source)+'">'+esc(sourceTitle)+'</a></p>'}<p class="muted">اختر كلمة ثم اكشف التحليل خطوةً خطوة أو جرّب بنفسك.</p>
+      ${shared?'<p class="lab-clue">في الجملة الأولى «'+esc(shared.text)+'» '+esc(shared.role)+'. أين تجد الوظيفة نفسها هنا؟</p>':''}
       <div class="g4-sentence">${words.map((w,i)=>button('data-token="'+i+'" aria-pressed="'+(i===index)+'"',w.text,i===index)).join('')}</div>
       <div class="g4-steps" aria-live="polite">${labels.map((label,i)=>`<div class="${i<step?'revealed':''}"><small>${label}</small><strong>${i<step?values[i]:'؟'}</strong></div>`).join('')}</div>
       ${step===3?`<p class="g4-proof">${word.reason}</p>`:''}
@@ -100,6 +133,14 @@ export function mountIrab(root,id,settings) {
       const {token,act,field,option}=b.dataset;
       const running=Boolean(timer);
       stop();
+      if(b.dataset.example!=null){
+        selected=Number(b.dataset.example);
+        index=step=0;
+        paint();
+        root.querySelector('[data-example="'+selected+'"]').focus({preventScroll:true});
+        if(!reduced()) root.querySelector('.g4-sentence').animate([{opacity:.25,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:240});
+        return;
+      }
       if(token!=null){index=Number(token);step=0;}
       if(act==='next'){
         if(step<3) step++;

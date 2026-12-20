@@ -14,7 +14,7 @@ const activityLabels = {
 import { loadCurriculum } from './catalog.mjs';
 import { loadState, recordLessonResult, saveState, touchRecent } from './store.js';
 import { INTERACTIVE_LESSONS, findInteractiveLessonForCanonicalId } from './lessons.js';
-import { esc, mountLessonPlayer, renderLetterPosWidget, renderSkeletonWidget, renderSunMoonWidget, renderTransformWidget, renderVowelsWidget } from './player.js';
+import { esc, mountLessonPlayer } from './player.js';
 
 const mainEl = document.getElementById('appMain');
 const backBtn = document.getElementById('backBtn');
@@ -331,13 +331,13 @@ function renderLesson(lessonId) {
     </details>`;
 }
 
-function renderLabs(sub = 'menu', id) {
+function renderLabs(sub, id, sample) {
   setActiveTab('labs');
-  if (sub === 'irab') {
-    const fifth = id==='g5' || id?.startsWith('g5.');
-    const year = fifth ? 'الخامسة' : 'الرابعة';
-    const indexHash = fifth ? '#labs/irab/g5' : '#labs/irab';
-    const lesson = (id?.startsWith('g4.') || id?.startsWith('g5.')) && data.R[id]?.kind === 'lesson' ? data.R[id] : null;
+  if(sub==='irab'){
+    const fifth=id?.startsWith('g5');
+    const year=fifth?'الخامسة':'الرابعة';
+    const indexHash='#labs/irab/'+(fifth?'g5':'g4');
+    const lesson=/^g[45]\./.test(id)&&data.R[id]?.kind==='lesson'?data.R[id]:null;
     if (lesson) {
       setHeader({title: lesson.label, sub: 'مختبر الإعراب · '+year, backHash:indexHash});
       mainEl.innerHTML = `<div class="chip-row g4-heading"><a class="btn sm" href="${indexHash}">كلّ دروس ${year}</a>
@@ -345,68 +345,16 @@ function renderLabs(sub = 'menu', id) {
         <h1>${esc(lesson.label)}</h1><p class="muted">${esc(data.R[lesson.unitRef].label)} · ${esc(data.R[lesson.strandRef].label)} · مثال تدريبي</p>
         <div id="guideMount"></div><div id="labMount"></div>`;
       mountGuide(mainEl.querySelector('#guideMount'),findInteractiveLessonForCanonicalId(id).lessonData,state.settings);
-      cleanupActive=mountIrab(mainEl.querySelector('#labMount'),id,state.settings);
-    } else {
-      setHeader({ title: 'مختبر الإعراب', sub: 'دروس السنة '+year, backHash: '#labs' });
-      mainEl.innerHTML = '<div id="gradeLab"></div><details class="info-box"><summary>تمارين إضافية · التلميذ والتلميذان وواجبات</summary><div id="labMount"></div></details>';
-      mountIndex(mainEl.querySelector('#gradeLab'),data,state.lessons,fifth?'g5':'g4');
-      renderSkeletonWidget(mainEl.querySelector('#labMount'), 'tilmidh');
+      cleanupActive=mountIrab(mainEl.querySelector('#labMount'),id,state.settings,Number(sample));
+      return;
     }
-    return;
   }
-  if (sub === 'playground') {
-    setHeader({ title: 'مختبر الجمل', sub: 'كان وإنّ والمثنى والجمع', backHash: '#labs' });
-    mainEl.innerHTML = `<div id="labMount"></div>`;
-    renderTransformWidget(mainEl.querySelector('#labMount'));
-    return;
-  }
-  if (sub === 'ambiguity') {
-    setHeader({ title: 'الغموض وتعدّد القراءات', sub: 'مثال حقيقي: كلمة «كتب»', backHash: '#labs' });
-    const ctxs = {
-      none: ['كتب', 'بلا سياق وبلا حركات تبقى القراءات الثلاث كلّها ممكنة؛ لا نخمّن أبداً.'],
-      r0: ['كَتَبَ التِّلْمِيذُ الدَّرْسَ', 'وجود الفاعل والمفعول به حسم القراءة: كَتَبَ (مبني للمعلوم).'],
-      r1: ['كُتِبَ الدَّرْسُ بِخَطٍّ جَمِيلٍ', 'الفاعل محذوف وبعده نائب فاعل مرفوع: كُتِبَ (مبني للمجهول).'],
-      r2: ['هٰذِهِ كُتُبٌ مُفِيدَةٌ', 'اسم الإشارة للمؤنث غير العاقل يثبت أنها جمع تكسير: كُتُبٌ.']
-    };
-    let cur = 'none';
-    const paint = () => {
-      mainEl.innerHTML = `
-        <div class="card">
-          <div class="chip-row" style="margin-bottom:10px">
-            ${[['none', 'بلا سياق'], ['r0', 'معلوم'], ['r1', 'مجهول'], ['r2', 'اسم جمع']].map(([k, l]) =>
-              `<button type="button" class="btn sm ${cur === k ? 'active' : ''}" data-ctx="${k}">${l}</button>`).join('')}
-          </div>
-          <div class="conj-stage"><div class="conj-phrase">${esc(ctxs[cur][0])}</div><p class="conj-note">${esc(ctxs[cur][1])}</p></div>
-          <div class="grid-3">
-            ${[['r0', 'كَتَبَ', 'فعل ماضٍ للمعلوم'], ['r1', 'كُتِبَ', 'فعل ماضٍ للمجهول'], ['r2', 'كُتُبٌ', 'جمع تكسير (مفرده كتاب)']].map(([k, w, d]) => `
-              <div class="compare-card" style="opacity:${cur === 'none' || cur === k ? 1 : 0.35};border-color:${cur === k ? 'var(--brand)' : 'var(--line)'}">
-                <div class="cc-big">${w}</div><span class="muted">${d}</span>
-              </div>`).join('')}
-          </div>
-        </div>`;
-      mainEl.querySelectorAll('[data-ctx]').forEach(b => b.addEventListener('click', () => { cur = b.dataset.ctx; paint(); }));
-    };
-    paint();
-    return;
-  }
-  if (sub === 'early') {
-    setHeader({ title: 'الحروف والصغار', sub: 'المدود · مواضع الحرف · الشمسية والقمرية', backHash: '#labs' });
-    mainEl.innerHTML = `<div id="lV"></div><div style="height:10px"></div><div id="lP"></div><div style="height:10px"></div><div id="lS"></div>`;
-    renderVowelsWidget(mainEl.querySelector('#lV'));
-    renderLetterPosWidget(mainEl.querySelector('#lP'));
-    renderSunMoonWidget(mainEl.querySelector('#lS'));
-    return;
-  }
-
-  setHeader({ title: 'المختبر التفاعلي', sub: 'تعلّم بالتجربة المباشرة' });
-  mainEl.innerHTML = `
-    <div class="grid-2">
-      <a class="nav-card" href="#labs/irab"><span class="nc-badge" style="background:#1565c0">${icon('search')}</span><span class="nc-body"><strong>مختبر الإعراب · السنة الرابعة</strong><small>اختر الدرس ثم حلّل كلّ كلمة خطوة بخطوة</small></span></a>
-      <a class="nav-card" href="#labs/irab/g5"><span class="nc-badge" style="background:#a65f06">${icon('search')}</span><span class="nc-body"><strong>مختبر الإعراب · السنة الخامسة</strong><small>اختر الدرس ثم حلّل كلّ كلمة خطوة بخطوة</small></span></a>
-      <a class="nav-card" href="#labs/playground"><span class="nc-badge" style="background:#6b41b3">${icon('flask')}</span><span class="nc-body"><strong>مختبر الجمل والنسخ</strong><small>كان وإنّ · مفرد ومثنى وجمع · تراجع وإعادة</small></span></a>
-      <a class="nav-card" href="#labs/ambiguity"><span class="nc-badge" style="background:#a65f06">${icon('branch')}</span><span class="nc-body"><strong>مختبر الغموض («كتب»)</strong><small>كيف يحسم السياق القراءة دون تخمين</small></span></a>
-      <a class="nav-card" href="#labs/early"><span class="nc-badge" style="background:#127d5a">${icon('letters')}</span><span class="nc-body"><strong>الحروف والصغار (س1–س2)</strong><small>المدود · مواضع الحرف · الشمسية والقمرية</small></span></a>
-    </div>`;
+  const interactive=['lessons','early','playground','ambiguity'].includes(sub);
+  const grade=interactive?(data.grades.some(g=>g.id===id)?id:sub==='early'?'g1':'g4'):id==='g5'?'g5':'g4';
+  setHeader({title:'المختبر',sub:interactive?'الدروس التفاعلية':'تحليل الجمل'});
+  document.querySelector('.finder').hidden=true;
+  mainEl.innerHTML='<div id="gradeLab"></div>';
+  mountIndex(mainEl.firstElementChild,data,state.lessons,grade,interactive);
 }
 
 function renderProgress() {
@@ -472,6 +420,7 @@ function route() {
   // Hash navigation may fire while curriculum and progress are still loading.
   if (!data || !state) return;
   closeFinder?.();
+  document.querySelector('.finder').hidden=false;
   if (cleanupActive) { cleanupActive(); cleanupActive = null; }
   const hash = (location.hash || '#home').replace(/^#/, '');
   const parts = hash.split('/').filter(Boolean);
@@ -479,7 +428,7 @@ function route() {
   if (head === 'home') renderHome();
   else if (head === 'curriculum') renderCurriculum(parts);
   else if (head === 'lesson' && parts[1]) renderLesson(decodeURIComponent(parts[1]));
-  else if (head === 'labs') renderLabs(parts[1] || 'menu', parts[2]);
+  else if (head === 'labs') renderLabs(parts[1],parts[2],parts[3]);
   else if (head === 'progress') renderProgress();
   else renderHome();
   window.scrollTo({ top: 0 });

@@ -68,5 +68,9 @@ export function addUpperYears(registry) {
     }
     module.quiz.push(...familyQuiz(title));
     registry[id]=module;
+    // Retire a template only after its final lesson has absorbed its activities.
+    if(previous && !previous.canonicalIds.length) {
+      for(const key of Object.keys(registry)) if(registry[key]===previous) delete registry[key];
+    }
   }
 }

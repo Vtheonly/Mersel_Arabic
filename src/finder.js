@@ -53,7 +53,7 @@ export function mountFinder(main,data,lookup,card,esc){
     results.innerHTML=`<div class="chip-row"><strong role="status">${found.total} نتيجة</strong>
       <button class="btn sm" data-close>العودة للصفحة</button></div>`+
       found.ambiguityNotices.map(a=>`<div class="card warn">«${esc(a.label)}» لها أكثر من قراءة. ${esc(a.evidence)}
-      ${a.label==='كتب'?'<a href="#labs/ambiguity">جرّب القراءات</a>':''}</div>`).join('')+
+      ${a.label==='كتب'?'<div class="chip-row"><a class="btn sm" href="#lesson/g4.u02.syntax.9106650f2c9f">كَتَبَ · الفاعل</a><a class="btn sm" href="#labs/irab/g5.u03.syntax.3ad991c5c2a3/1">كُتِبَ · نائب الفاعل</a><a class="btn sm" href="#lesson/g4.u06.syntax.990f23b79069">كُتُب · جمع التكسير</a></div>':''}</div>`).join('')+
       '<div class="grade-list"></div>';
     q('[data-close]').onclick=close;
     let offset=0;

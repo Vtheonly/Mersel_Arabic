@@ -58,7 +58,10 @@ with sync_playwright() as pw:
         page.fill("#globalSearch","الأَفْعَال الخمسة")
         assert page.locator(".lesson-row").count()
         page.fill("#globalSearch","كتب")
-        page.wait_for_selector('a[href="#labs/ambiguity"]')
+        page.wait_for_selector('a[href="#labs/irab/g5.u03.syntax.3ad991c5c2a3/1"]')
+        page.click('a[href="#labs/irab/g5.u03.syntax.3ad991c5c2a3/1"]')
+        page.wait_for_selector('[data-example="1"][aria-pressed="true"]')
+        assert page.locator('[data-token]').first.inner_text()=='كُتِبَ'
         page.emulate_media(reduced_motion="reduce")
         page.evaluate("id=>location.hash='#lesson/'+id",ids[0])
         page.wait_for_selector("#aNext")
