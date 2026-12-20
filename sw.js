@@ -1,6 +1,6 @@
 // Increment VERSION whenever app shell or curriculum JSON changes.
 const PREFIX = 'mersel-ar:';
-const VERSION = `${PREFIX}v12`;
+const VERSION = `${PREFIX}v13`;
 
 const ASSETS = [
   './icons/ui.svg',

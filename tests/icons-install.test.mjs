@@ -26,7 +26,7 @@ function setup(navigator = {}) {
   const window = new EventTarget();
   const installAppBtn = new EventTarget();
   const installHelp = {showModal(){this.open=true}, close(){this.open=false}};
-  const elements = {installAppBtn,installHelp,installSteps:{}};
+  const elements = {installAppBtn,installHelp,installHint:{},installSteps:{}};
   runInNewContext(read('src/install.js'), {
     window, navigator, matchMedia: () => new EventTarget(),
     document: {getElementById: id => elements[id]}
@@ -74,4 +74,14 @@ test('An already waiting update is offered without interrupting practice',async(
   assert.equal(messages.length,0);
   button.onclick();
   assert.equal(messages[0].type,'SKIP_WAITING');
+});
+
+test('Messenger shows browser instructions before installation',()=>{
+  const {installAppBtn,installHint,installSteps}=setup({userAgent:'Android [FBAN/Messenger;FBAV/1]'});
+  assert.equal(installHint.hidden,false);
+  assert.match(installHint.textContent,/الخيارات.*فتح في المتصفّح.*Chrome.*تثبيت/);
+  installAppBtn.dispatchEvent(new Event('click'));
+  assert.match(installSteps.textContent,/ماسنجر/);
+  assert.equal(setup({userAgent:'Android Chrome/140'}).installHint.hidden,true);
+  assert.match(setup({userAgent:'iPhone FBAN/Messenger'}).installHint.textContent,/سفاري/);
 });

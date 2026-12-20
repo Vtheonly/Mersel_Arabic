@@ -789,3 +789,9 @@ details.info-box[open] summary { margin-bottom: 8px; }
 @media (max-width: 359px) {
   #backBtn:not([hidden]) + .brand img { display: none; }
 }
+#installHint {
+  margin: 10px auto 0; width: min(92%, 680px); padding: 9px 14px;
+  color: var(--brand-dark); background: var(--mint-soft);
+  border-inline-start: 3px solid var(--brand); border-radius: 10px;
+  font-size: .88rem; line-height: 1.8;
+}
