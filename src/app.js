@@ -342,8 +342,9 @@ function renderLabs(sub, id, sample) {
       setHeader({title: lesson.label, sub: 'مختبر الإعراب · '+year, backHash:indexHash});
       mainEl.innerHTML = `<div class="chip-row g4-heading"><a class="btn sm" href="${indexHash}">كلّ دروس ${year}</a>
         <a class="btn sm primary" href="#lesson/${esc(id)}">الشرح والتدريب ←</a></div>
-        <h1>${esc(lesson.label)}</h1><p class="muted">${esc(data.R[lesson.unitRef].label)} · ${esc(data.R[lesson.strandRef].label)} · مثال تدريبي</p>
-        <div id="guideMount"></div><div id="labMount"></div>`;
+        <h1>${esc(lesson.label)}</h1><p class="muted">${esc(data.R[lesson.unitRef].label)} · ${esc(data.R[lesson.strandRef].label)}</p>
+        <div id="labMount"></div>
+        <details class="card ir-guide"><summary>أراجع شرح الدرس · ${esc(lesson.label)}</summary><div id="guideMount"></div></details>`;
       mountGuide(mainEl.querySelector('#guideMount'),findInteractiveLessonForCanonicalId(id).lessonData,state.settings);
       cleanupActive=mountIrab(mainEl.querySelector('#labMount'),id,state.settings,Number(sample));
       return;

@@ -34,3 +34,17 @@ test('Dual case and sister verbs change the actual analysis',()=>{
   assert.equal(verb.words[1].role,'اسم أَصْبَحَ');
   assert.equal(verb.words[2].state,'منصوب');
 });
+
+test('The simile lab compares four matching sentences before and after كأنّ',async()=>{
+  const {governorChange,wordPrompt}=await import('../src/grade4/analysis.js');
+  const examples=examplesFor('g4.u04.oral.8035f65cc7e9');
+  assert.deepEqual(examples.map(e=>governorChange(e).before),
+    ['القَمَرُ مِصْبَاحٌ','الثَّلْجُ قُطْنٌ','البَحْرُ مِرْآةٌ','النُّجُومُ مَصَابِيحُ']);
+  for(const ex of examples){
+    assert(governorChange(ex).similarity);
+    assert.match(wordPrompt(ex.words,0),/وجه الشبه/);
+    assert.equal(ex.words[1].state,'منصوب');
+    assert.equal(ex.words[2].state,'مرفوع');
+  }
+  assert.equal(governorChange(examplesFor('g4.u05.syntax.9c4b3293b036')[0]).before,'الجِسْمُ قَوِيٌّ');
+});

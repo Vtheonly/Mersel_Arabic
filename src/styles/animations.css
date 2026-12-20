@@ -448,3 +448,71 @@ body.reduce-motion .anim-stage {
   .lab-fields select {font-size:.87rem}
 }
 .lab-clue {background:var(--mint-soft);border-inline-start:3px solid var(--brand);padding:10px;border-radius:8px;margin-block:10px}
+
+/* Sentence-first parsing workspace */
+#labMount { margin-top:14px; }
+.g4-lab.card { padding:clamp(10px,2vw,20px); border-radius:22px; }
+.ir-top,.ir-meter,.ir-change,.ir-recap > div {display:flex;align-items:center;gap:12px}
+.ir-top {justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.ir-top h2 {color:var(--brand-dark);margin:0}
+.ir-top .lab-samples {margin:0;flex:1 1 300px;max-width:420px}
+.ir-stage {
+  border-radius:18px; border:1px solid #b8dfd3;
+  background:linear-gradient(115deg,#edf8f4,#f3f9ff);
+  padding:14px; scroll-margin-block:80px;
+}
+.ir-stage .g4-sentence {padding:8px 0 16px;gap:clamp(6px,1vw,12px)}
+.ir-stage .g4-sentence button {
+  background:white;color:var(--brand-dark);border:1px solid #c5dfd8;
+  font:700 clamp(1.45rem,3.3vw,2.1rem)/1.85 var(--font-script);
+  border-radius:15px;box-shadow:0 3px 0 #cce3db;
+  padding:3px clamp(9px,2vw,22px);position:relative;max-width:100%;overflow-wrap:anywhere;
+}
+.ir-stage .g4-sentence button.active {background:var(--brand);color:white;border-color:var(--brand-dark);box-shadow:0 4px 0 #09443c;animation:none}
+.ir-stage .g4-sentence svg {position:absolute;top:-6px;inset-inline-end:-4px;font-size:14px;background:#fce4a0;color:#604000;border-radius:50%;padding:2px}
+.ir-meter {justify-content:center;font-size:.82rem;font-weight:700;color:#305b53;flex-wrap:wrap}
+.ir-meter progress {width:100px;max-width:30%;height:8px;accent-color:var(--brand)}
+.ir-change {justify-content:center;flex-wrap:wrap;margin:12px 0 0;background:#fff9ed;border:1px solid #f0dfb9;border-radius:14px;padding:10px 14px;color:#75480d}
+.ir-change div {text-align:center;line-height:1.5}
+.ir-change b {display:block;font:700 1.25rem/1.8 var(--font-script)}
+.ir-change span {font-weight:600;font-size:.96rem}
+.ir-work {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.ir-work > section {padding:16px;border-radius:16px;border:1px solid var(--line);min-width:0;margin:0;overflow-wrap:anywhere}
+.ir-learn {background:#f8fbfa}
+.ir-work h3 {color:var(--brand-dark);font-size:1.14rem;line-height:1.8}
+.ir-question {line-height:1.9;margin:8px 0 12px}
+.ir-work .g4-steps {grid-template-columns:1fr}
+.ir-work .g4-steps > div {grid-template-columns:1fr 1.25fr;align-items:center;text-align:start;padding:10px 12px;min-height:50px}
+.ir-work .g4-steps small {font-weight:700}
+.ir-work .g4-steps strong {text-align:center;font-size:1.07rem}
+.ir-work .g4-proof {background:white;line-height:1.9;border-radius:10px}
+.ir-work [data-act="next"],.ir-work [data-act="advance"] {background:var(--brand);color:white;border-color:var(--brand)}
+.ir-work .skel-row {padding:9px 0;font-size:.9rem}
+.ir-work .skel-opts button {flex:1 1 auto;padding:6px 10px;border-radius:12px}
+.ir-work .g4-try .chip-row {margin-top:12px}
+.ir-work .g4-try .chip-row button:first-child {flex:1}
+.g4-lab details,.ir-guide {scroll-margin-top:75px}
+.g4-lab details {margin:14px 0 0;padding:0;border:1px solid var(--line);border-radius:14px}
+.g4-lab summary,.ir-guide summary {cursor:pointer;font-weight:800;color:var(--brand-dark)}
+.g4-lab summary {padding:14px}
+.ir-recap > div {padding:12px;border-top:1px solid var(--line);line-height:1.8}
+.ir-recap button {min-width:24%;font:700 1.15rem/1.6 var(--font-script)}
+.ir-recap p {color:var(--ink-soft);font-size:.94rem}
+.ir-guide[open] summary {margin-bottom:10px}
+.g4-lab .g4-compare .chip-row {padding-inline:12px}
+@media(max-width:760px){
+  .ir-work {grid-template-columns:1fr}
+  .ir-top .lab-samples {max-width:none}
+  .ir-stage {padding:8px}
+  .ir-stage .g4-sentence button {font-size:clamp(1.14rem,5.7vw,1.55rem);padding:3px 8px}
+  .ir-meter {font-size:.74rem;gap:6px}
+  .ir-meter progress {width:50px}
+  .ir-work > section {padding:11px}
+  .ir-recap > div {align-items:start;flex-direction:column;gap:6px}
+  .ir-change {gap:5px}
+}
+@media(max-width:760px) and (min-height:600px){
+  .ir-stage {position:sticky;top:calc(var(--topbar-h) + env(safe-area-inset-top) + 4px);z-index:4;box-shadow:0 4px 10px #113b3210}
+  .ir-work button,.ir-recap,.g4-compare {scroll-margin-top:235px}
+}
+.ir-top {scroll-margin-top:calc(var(--topbar-h) + env(safe-area-inset-top) + 10px)}

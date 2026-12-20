@@ -1,7 +1,7 @@
 import {icon, withIcons} from '../icons.js';
 import {familyTerms} from '../guide.js';
 import {framesFor} from './contrasts.js';
-import {examplesFor, fieldsFor, labels} from './analysis.js';
+import {governorChange, wordPrompt, examplesFor, fieldsFor, labels} from './analysis.js';
 import {normalizeArabicSearch as normalize} from '../engine/arabic-normalize.js';
 
 const esc = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -73,7 +73,8 @@ export function mountIrab(root,id,settings,initial=0) {
   const title=examples[0].title;
   let selected=Number.isInteger(initial)&&examples[initial]?initial:0;
   const frames=framesFor(id,title);
-  let frame=0;
+  let frame=0,lastExample;
+  const isCorrect=(answer,w)=>answer.checked && [w.role,w.state,w.mark].every((value,i)=>answer.picks[i]===value);
   const drafts=examples.map(e=>e.words.map(()=>({picks:[],checked:false})));
   let index=0, step=0, timer;
   const stop=()=>{clearTimeout(timer);timer=null;};
@@ -86,35 +87,65 @@ export function mountIrab(root,id,settings,initial=0) {
     const current=answers[index];
     const solved=fields.every((f,i)=>f.answer===current.picks[i]);
     const values=[word.role,word.state,word.mark];
+    const done=answers.map((a,i)=>isCorrect(a,words[i]));
+    const count=done.filter(Boolean).length;
+    const complete=count===words.length;
+    const recap=root.querySelector('.ir-recap')?.open && lastExample===selected;
+    const compare=root.querySelector('.g4-compare')?.open && lastExample===selected;
+    lastExample=selected;
+    const change=governorChange(examples[selected]);
+    const prompt=wordPrompt(words,index);
+    const remaining=fields.filter((f,i)=>f.answer!==current.picks[i]);
+    const progress=examples.map((ex,i)=>drafts[i].every((a,k)=>isCorrect(a,ex.words[k])));
     root.innerHTML=`<section class="card g4-lab">
-      ${frames?`<div class="g4-compare">
-        <h3>أقارن الأمثلة</h3>
+      <div class="ir-top">
+        <h2>${icon('books')} أُعرب الجملة</h2>
+        <div class="lab-samples" role="group" aria-label="اختر الجملة">${examples.map((ex,i)=>
+          button('data-example="'+i+'" aria-pressed="'+(i===selected)+'"','مثال '+(i+1)+(progress[i]?' · تمّ':''),i===selected)).join('')}</div>
+      </div>
+      <div class="ir-stage">
+        <div class="g4-sentence" aria-label="كلمات الجملة">${words.map((w,i)=>
+          `<button type="button" data-token="${i}" class="btn ${i===index?'active':''}" aria-pressed="${i===index}">${esc(w.text)}${done[i]?icon('check'):''}</button>`).join('')}</div>
+        <div class="ir-meter"><span>اختر كلمة من الجملة</span><progress value="${count}" max="${words.length}" aria-label="الكلمات الصحيحة"></progress><span role="status">${complete?'أتممت الجملة!':count+' من '+words.length+' صحيحة'}</span></div>
+      </div>
+      ${source===id?'':'<p class="lab-source">من درس <a href="#lesson/'+esc(source)+'">'+esc(sourceTitle)+'</a></p>'}
+      ${shared?'<p class="lab-clue">في الجملة الأولى «'+esc(shared.text)+'» '+esc(shared.role)+'. أين تجد الوظيفة نفسها هنا؟</p>':''}
+      ${change?`<div class="ir-change"><div><small>قبل دخول ${esc(words[0].text)}</small><b>${esc(change.before)}</b></div>
+        <span>${icon('spark')} ${esc(change.message)}</span></div>`:''}
+      <div class="ir-work">
+        <section class="ir-learn">
+          <h3>${icon('eye')} ألاحظ «${esc(word.text)}»</h3>
+          <p class="ir-question">${esc(prompt)}</p>
+          <div class="g4-steps" aria-live="polite">${labels.map((label,i)=>`<div class="${i<step?'revealed':''}"><small>${i+1} · ${label}</small><strong>${i<step?esc(values[i]):'؟'}</strong></div>`).join('')}</div>
+          ${step===3?`<p class="g4-proof">${esc(word.reason)}${change?.similarity && index===0?' وجه الشبه: '+esc(change.similarity)+'.':''}</p>`:''}
+          <div class="chip-row">
+            ${button('data-act="next"',step===3?'الكلمة التالية ←':'اكشف '+labels[step])}
+            ${reduced()?'':button('data-act="play"',timer?'إيقاف':'[play] تشغيل')}
+            ${button('data-act="reset"','إعادة الشرح')}
+            ${button('data-act="try"','أجرّب بنفسي')}</div>
+        </section>
+        <section class="g4-try"><h3>${icon('target')} أعرب «${esc(word.text)}»</h3>
+        ${fields.map((f,i)=>`<div class="skel-row"><strong>${f.label}</strong><div class="skel-opts">
+          ${f.options.map((option,j)=>{
+            const chosen=current.picks[i]===option;
+            const style=chosen?(current.checked?(option===f.answer?'ok':'bad'):'picked'):'';
+            return `<button type="button" class="skel-opt ${style}" data-field="${i}" data-option="${j}" aria-pressed="${chosen}">${esc(option)}</button>`;
+          }).join('')}</div></div>`).join('')}
+        <div class="chip-row">
+          ${done[index]?button('data-act="advance"',complete?(progress.every(Boolean)?'أراجع الجملة':'المثال التالي ←'):'أتابع الإعراب ←'):
+            `<button class="btn primary" data-act="check" ${fields.every((f,i)=>current.picks[i])?'':'disabled'}>تحقّق من إعرابي</button>`}
+          ${button('data-act="clear"','مسح الإجابة')}</div>
+        <div role="status">${current.checked?`<div class="fb-box ${solved?'ok':'bad'}">${solved?icon('check')+' أحسنت! '+esc(word.reason):'راجع '+remaining.map(f=>f.label).join(' و')+' فقط.'}</div>`:''}</div>
+        </section>
+      </div>
+      <details class="ir-recap" ${recap?'open':''}><summary>الإعراب الكامل للجملة</summary>
+        ${words.map((w,i)=>`<div><button class="btn sm" data-review="${i}">${esc(w.text)}</button>
+          <div><b>${esc(w.role)} · ${esc(w.state)} · ${esc(w.mark)}</b><p>${esc(w.reason)}</p></div></div>`).join('')}
+      </details>
+      ${frames?`<details class="g4-compare" ${compare?'open':''}><summary>أقارن أمثلة الدرس · ${esc(title)}</summary>
         <div class="chip-row">${frames.map(([label],i)=>button('data-frame="'+i+'" aria-pressed="'+(frame===i)+'"',label,frame===i)).join('')}</div>
         <div class="g4-example" aria-live="polite">${esc(frames[frame][1])}</div>
-        </div>`:''}
-      <h2>أفكّك الجملة</h2>
-      <div class="lab-samples" role="group" aria-label="اختر الجملة">${examples.map((ex,i)=>
-        button('data-example="'+i+'" aria-pressed="'+(i===selected)+'"','مثال '+(i+1),i===selected)).join('')}</div>
-      ${source===id?'':'<p class="lab-source">تدريب من درس <a href="#lesson/'+esc(source)+'">'+esc(sourceTitle)+'</a></p>'}<p class="muted">اختر كلمة ثم اكشف التحليل خطوةً خطوة أو جرّب بنفسك.</p>
-      ${shared?'<p class="lab-clue">في الجملة الأولى «'+esc(shared.text)+'» '+esc(shared.role)+'. أين تجد الوظيفة نفسها هنا؟</p>':''}
-      <div class="g4-sentence">${words.map((w,i)=>button('data-token="'+i+'" aria-pressed="'+(i===index)+'"',w.text,i===index)).join('')}</div>
-      <div class="g4-steps" aria-live="polite">${labels.map((label,i)=>`<div class="${i<step?'revealed':''}"><small>${label}</small><strong>${i<step?values[i]:'؟'}</strong></div>`).join('')}</div>
-      ${step===3?`<p class="g4-proof">${word.reason}</p>`:''}
-      <div class="chip-row">
-        ${button('data-act="next"',step===3?'الكلمة التالية ←':'اكشف '+labels[step])}
-        ${reduced()?'':button('data-act="play"',timer?'إيقاف':'[play] تشغيل')}
-        ${button('data-act="reset"','↺ إعادة الشرح')}
-        ${button('data-act="try"','أجرّب بنفسي')}</div>
-      <div class="g4-try"><h3>أعرب «${word.text}»</h3>
-      ${fields.map((f,i)=>`<div class="skel-row"><strong>${f.label}</strong><div class="skel-opts">
-        ${f.options.map((option,j)=>{
-          const chosen=current.picks[i]===option;
-          const style=chosen?(current.checked?(option===f.answer?'ok':'bad'):'picked'):'';
-          return `<button type="button" class="skel-opt ${style}" data-field="${i}" data-option="${j}" aria-pressed="${chosen}">${option}</button>`;
-        }).join('')}</div></div>`).join('')}
-      <div class="chip-row"><button class="btn primary" data-act="check" ${fields.every((f,i)=>current.picks[i])?'':'disabled'}>تحقّق من إعرابي</button>
-      ${button('data-act="clear"','مسح الإجابة')}</div>
-      <div role="status">${current.checked?`<div class="fb-box ${solved?'ok':'bad'}">${solved?'أحسنت! '+word.reason:'راجع '+fields.filter((f,i)=>f.answer!==current.picks[i]).map(f=>f.label).join(' و')+' فقط. '+word.reason}</div>`:''}</div></div>
+      </details>`:''}
     </section>`;
     root.onclick=e=>{
       const b=e.target.closest('button');
@@ -141,6 +172,28 @@ export function mountIrab(root,id,settings,initial=0) {
         if(!reduced()) root.querySelector('.g4-sentence').animate([{opacity:.25,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:240});
         return;
       }
+      if(b.dataset.review!=null || act==='advance'){
+        if(b.dataset.review!=null){
+          index=Number(b.dataset.review);
+          step=3;
+        } else if(progress.every(Boolean)){
+          const recap=root.querySelector('.ir-recap');
+          recap.open=true;
+          recap.scrollIntoView({block:'start'});
+          return;
+        } else {
+          const nextMissing=(flags,start)=>Array.from({length:flags.length},(_,i)=>(i+start+1)%flags.length).find(i=>!flags[i]);
+          if(complete){
+            selected=nextMissing(progress,selected);
+            index=0;
+          }else index=nextMissing(done,index);
+          step=0;
+        }
+        paint();
+        root.querySelector('[data-token="'+index+'"]').focus({preventScroll:true});
+        root.querySelector('.ir-top').scrollIntoView({block:'start'});
+        return;
+      }
       if(token!=null){index=Number(token);step=0;}
       if(act==='next'){
         if(step<3) step++;
@@ -156,11 +209,24 @@ export function mountIrab(root,id,settings,initial=0) {
         timer=setTimeout(tick,500);
       }
       if(act==='try'||act==='reset')step=0;
-      if(field!=null){current.picks[field]=fields[field].options[option];current.checked=false;step=0;}
+      if(field!=null){
+        const keepFeedback=current.checked&&!solved;
+        current.picks[field]=fields[field].options[option];
+        current.checked=keepFeedback && fields.some((f,i)=>f.answer!==current.picks[i]);
+        step=0;
+      }
       if(act==='check')current.checked=true;
       if(act==='clear'){current.picks=[];current.checked=false;}
       paint();
-      if(act==='try')root.querySelector('.g4-try').scrollIntoView({block:'center'});
+      if(act==='try'){
+        root.querySelector('.g4-try').scrollIntoView({block:'center'});
+        root.querySelector('[data-field]').focus({preventScroll:true});
+        return;
+      }
+      if(act==='check'&&solved){
+        root.querySelector('[data-act="advance"]').focus({preventScroll:true});
+        return;
+      }
       const selector=field!=null?`[data-field="${field}"][data-option="${option}"]`:token!=null?`[data-token="${token}"]`:`[data-act="${act}"]`;
       root.querySelector(selector)?.focus({preventScroll:true});
     };

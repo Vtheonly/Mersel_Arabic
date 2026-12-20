@@ -54,10 +54,15 @@ with sync_playwright() as p:
             route('#labs/irab/'+id);
             const module=lookup(id);
             if(!q('#guideMount .lesson-guide'))throw Error('Missing lab guide '+id);
+            if(q('.ir-guide').open||!(q('.g4-sentence').compareDocumentPosition(q('#guideMount'))&Node.DOCUMENT_POSITION_FOLLOWING) ||
+              !(q('.g4-sentence').compareDocumentPosition(q('.ir-learn'))&Node.DOCUMENT_POSITION_FOLLOWING))throw Error('Sentence order '+id);
+            q('.ir-guide summary').click();
             q('[data-guide-next]').click();
             q('[data-guide-next]').click();
             if(!q('.guide-scene').textContent.trim())throw Error('Missing explanation '+id);
+            q('.ir-guide summary').click();
             if(module.lessonData.frames){
+              q('.g4-compare summary').click();
               module.lessonData.frames.forEach(([,text],i)=>{
                 q('[data-frame="'+i+'"]').click();
                 if(q('.g4-example').textContent!==text)throw Error('Comparison '+id);
@@ -79,7 +84,12 @@ with sync_playwright() as p:
               q('[data-act=check]').click();
               if(!q('.g4-try .ok')||!q('.fb-box.ok'))throw Error(id+w.text);
             }
+            if(q('.ir-meter progress').value!==words.length)throw Error('Word progress '+id);
+            q('.ir-recap summary').click();
+            if(all('[data-review]').length!==words.length)throw Error('Recap '+id);
             if(document.documentElement.scrollWidth>innerWidth)throw Error('Lab width '+id);
+            q('[data-act=advance]').click();
+            if(!q('[data-example="1"].active')||q('.ir-meter progress').value!==0)throw Error('Advance '+id);
             route('#lesson/'+id);
             if(!q('[data-intro] .lesson-guide'))throw Error('Missing intro '+id);
             const family=all('[data-sister]');

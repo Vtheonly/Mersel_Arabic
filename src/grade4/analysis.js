@@ -154,7 +154,7 @@ function parseWords(sentence,codes) {
 const pools=new Map();
 export function examplesFor(id) {
   const base=analyse(id);
-  if(id.includes('.syntax.')) {
+  if(id.includes('.syntax.') || base.title==='التشبيه بكأن') {
     return [base,...syntaxExamples.get(base.title).map(({sentence,codes})=>({
       id,title:base.title,sentence,words:parseWords(sentence,codes)
     }))];
@@ -190,4 +190,40 @@ export function fieldsFor(word, seed) {
     options.splice((seed+j)%3,0,answer);
     return {label:labels[j],answer,options};
   });
+}
+
+// Compare only the explicitly analysed singular nominal sentences in this bank.
+export function governorChange({words}) {
+  const [head,name,predicate]=words;
+  if(words.length!==3)return null;
+  if(head.role==='حرف ناسخ' && name.role==='اسم '+head.text && name.text.endsWith('َ')){
+    const original=name.text.slice(0,-1)+'ُ';
+    const resemblance={'القَمَرَ':'الإضاءة','الثَّلْجَ':'البياض','البَحْرَ':'صفاء السطح','النُّجُومَ':'اللّمعان'};
+    return {before:original+' '+predicate.text, similarity:head.text==='كَأَنَّ'?resemblance[name.text]:null,
+      message:head.text+' نصبت اسمها «'+name.text+'» وبقي خبرها «'+predicate.text+'» مرفوعًا.'};
+  }
+  if(head.role==='فعل ماضٍ ناقص' && predicate.role==='خبر '+head.text && /ًا$/.test(predicate.text)){
+    return {before:name.text+' '+predicate.text.replace(/ًا$/,'ٌ'),
+      message:head.text+' رفع اسمه «'+name.text+'» ونصب خبره «'+predicate.text+'».'};
+  }
+  return null;
+}
+
+export function wordPrompt(words,index){
+  const w=words[index],first=words[0].text;
+  const verb=words.find(w=>w.role.startsWith('فعل'))?.text||first;
+  if(w.role==='فاعل')return 'مَن أو ما الذي قام بالفعل «'+verb+'»؟';
+  if(w.role==='مفعول به')return 'على مَن أو ماذا وقع الفعل «'+verb+'»؟';
+  if(w.role==='نائب فاعل')return 'إلى أيّ اسم أُسنِد الفعل «'+verb+'» بعد حذف الفاعل؟';
+  if(w.role==='مضاف إليه' && index)return 'إلى أيّ اسم أُضيفت كلمة «'+words[index-1].text+'»؟';
+  if(w.role==='اسم مجرور' && words[index-1]?.role==='حرف جرّ')return 'كيف أثّرت «'+words[index-1].text+'» في حركة آخر الكلمة؟';
+  if(w.role==='اسم '+first)return 'كيف تغيّرت وظيفة المبتدأ بعد دخول «'+first+'»؟';
+  if(w.role==='خبر '+first)return 'بماذا أخبرنا عن «'+words[1].text+'»؟';
+  if(w.role==='حرف ناسخ')return first==='كَأَنَّ'?'ما وجه الشبه بين «'+words[1].text+'» و«'+words[2].text+'»؟':'ما أثر هذا الحرف في المبتدأ والخبر؟';
+  if(w.role==='خبر')return 'ما الكلمة التي تُتمّ معنى المبتدأ؟';
+  if(w.role==='نعت')return 'أيّ اسم تصفه هذه الكلمة؟ قارن حركتيهما.';
+  if(w.role==='حال')return 'كيف كانت هيئة صاحب الحال وقت حدوث الفعل؟';
+  if(w.role==='فعل أمر')return 'ما المطلوب من المخاطَب؟ تأمّل آخر الفعل.';
+  if(w.role.startsWith('فعل'))return 'متى حدث الفعل؟ تأمّل آخره وما اتّصل به.';
+  return 'اقرأ الجملة كاملةً. ما دور «'+w.text+'» فيها؟';
 }
